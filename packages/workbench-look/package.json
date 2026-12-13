@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Workbench Look",
   "description": "Optional workbench patch for a JetBrains-like layout: panel actions row, popups next to the cursor, test row highlight, blame colors, hidden breadcrumbs. Every tweak has its own setting.",
   "icon": "icon.png",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {

@@ -40,12 +40,6 @@
 .part.statusbar [id="eamodio.gitlens.gitlens.blame"] {
   order: -1;
 }
-.part.statusbar [id="jjju.claude-codex-usage-monitor.claudeCodexUsage.claude"] {
-  order: -2;
-}
-.part.statusbar [id="jjju.claude-codex-usage-monitor.claudeCodexUsage.codex"] {
-  order: -3;
-}
 .part.statusbar [id^="status.languageStatus"] {
   order: -4;
 }
