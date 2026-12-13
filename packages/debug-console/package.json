@@ -8,7 +8,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lNewSkyl/ide-kit"
+    "url": "https://github.com/lNewSkyl/ide-kit",
+    "directory": "packages/debug-console"
+  },
+  "homepage": "https://github.com/lNewSkyl/ide-kit#debug-console-scroll",
+  "bugs": {
+    "url": "https://github.com/lNewSkyl/ide-kit/issues"
   },
   "engines": {
     "vscode": "^1.80.0"

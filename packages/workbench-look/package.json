@@ -8,7 +8,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lNewSkyl/ide-kit"
+    "url": "https://github.com/lNewSkyl/ide-kit",
+    "directory": "packages/workbench-look"
+  },
+  "homepage": "https://github.com/lNewSkyl/ide-kit#workbench-look",
+  "bugs": {
+    "url": "https://github.com/lNewSkyl/ide-kit/issues"
   },
   "engines": {
     "vscode": "^1.80.0"

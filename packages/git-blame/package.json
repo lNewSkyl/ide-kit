@@ -8,7 +8,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lNewSkyl/ide-kit"
+    "url": "https://github.com/lNewSkyl/ide-kit",
+    "directory": "packages/git-blame"
+  },
+  "homepage": "https://github.com/lNewSkyl/ide-kit#git-blame",
+  "bugs": {
+    "url": "https://github.com/lNewSkyl/ide-kit/issues"
   },
   "engines": {
     "vscode": "^1.80.0"

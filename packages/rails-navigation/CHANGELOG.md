@@ -1,0 +1,22 @@
+# Changelog
+
+## 0.2.4 (2026-12-14)
+
+- Cmd+click on a declaration opens Find Usages on the first click.
+
+## 0.2.3 (2026-12-14)
+
+- The usages popup no longer opens and closes at once when Ruby LSP answers slowly, for example right after startup.
+
+## 0.2.2 (2026-12-13)
+
+- A click in a previewed usage stays in that file.
+- Cmd+hover over a method declaration shows a link and the hand cursor.
+
+## 0.2.1 (2026-12-13)
+
+- A click on the highlighted match keeps the previewed file open in Usages and Choose Declaration.
+
+## 0.2.0 (2026-12-13)
+
+- First release as a standalone extension of IDE Kit.
