@@ -1,0 +1,80 @@
+{
+  "name": "git-blame",
+  "displayName": "IDE Kit: Git Blame",
+  "description": "Annotate with Git Blame and Select in Git Log from the line number context menu, like in JetBrains IDEs. Uses GitLens.",
+  "icon": "icon.png",
+  "version": "0.2.0",
+  "publisher": "ide-kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/ide-kit"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "blame",
+    "annotate",
+    "jetbrains"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ideKit.annotateBlame",
+        "title": "Annotate with Git Blame"
+      },
+      {
+        "command": "ideKit.closeAnnotations",
+        "title": "Close Annotations"
+      },
+      {
+        "command": "ideKit.selectInGitLog",
+        "title": "Select in Git Log"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "ideKit.annotateBlame",
+          "when": "false"
+        },
+        {
+          "command": "ideKit.closeAnnotations",
+          "when": "false"
+        },
+        {
+          "command": "ideKit.selectInGitLog",
+          "when": "false"
+        }
+      ],
+      "editor/lineNumber/context": [
+        {
+          "command": "ideKit.annotateBlame",
+          "when": "resource in gitlens:tabs:blameable && resource not in gitlens:tabs:annotated && !gitlens:window:annotated",
+          "group": "0_idekit@1"
+        },
+        {
+          "command": "ideKit.closeAnnotations",
+          "when": "resource in gitlens:tabs:blameable && (gitlens:window:annotated || resource in gitlens:tabs:annotated)",
+          "group": "0_idekit@1"
+        },
+        {
+          "command": "ideKit.selectInGitLog",
+          "when": "resource in gitlens:tabs:blameable",
+          "group": "0_idekit@2"
+        }
+      ]
+    }
+  },
+  "extensionDependencies": [
+    "eamodio.gitlens"
+  ]
+}

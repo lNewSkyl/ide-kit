@@ -1,0 +1,83 @@
+{
+  "name": "rails-navigation",
+  "displayName": "IDE Kit: Rails Navigation",
+  "description": "Rails-aware Cmd+click, Find Usages limited to the right model, Choose Declaration, Go to Related and Go to Test.",
+  "icon": "icon.png",
+  "version": "0.2.0",
+  "publisher": "ide-kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/ide-kit"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "rails",
+    "ruby",
+    "navigation",
+    "find usages",
+    "rubymine"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:ruby",
+    "onLanguage:haml",
+    "onLanguage:slim",
+    "onLanguage:erb"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ideKit.related.goto",
+        "title": "Go to Related Symbol…",
+        "category": "Navigate"
+      },
+      {
+        "command": "ideKit.related.test",
+        "title": "Go to Test",
+        "category": "Navigate"
+      },
+      {
+        "command": "ideKit.related.gutterClick",
+        "title": "Related Gutter Click"
+      },
+      {
+        "command": "ideKit.usages",
+        "title": "Find Usages",
+        "category": "Navigate"
+      },
+      {
+        "command": "ideKit.cmdClick",
+        "title": "Cmd+Click"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "ideKit.related.gutterClick",
+          "when": "false"
+        },
+        {
+          "command": "ideKit.cmdClick",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "key": "ctrl+alt+shift+cmd+f19",
+        "command": "ideKit.related.gutterClick"
+      },
+      {
+        "key": "ctrl+alt+shift+cmd+f18",
+        "command": "ideKit.cmdClick"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "ide-kit-rails",
+  "displayName": "IDE Kit for Rails",
+  "description": "Everything from IDE Kit plus Rails navigation, Slim / Haml / js.erb support, Rails i18n and Rails file icons.",
+  "icon": "icon.png",
+  "version": "0.2.0",
+  "publisher": "ide-kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/ide-kit"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Extension Packs"
+  ],
+  "keywords": [
+    "jetbrains",
+    "rubymine",
+    "intellij",
+    "pycharm",
+    "webstorm",
+    "rails",
+    "ruby"
+  ],
+  "extensionPack": [
+    "ide-kit.ide-kit",
+    "ide-kit.rails-navigation",
+    "ide-kit.slim-haml",
+    "ide-kit.rails-i18n",
+    "ide-kit.rails-icons",
+    "Shopify.ruby-lsp"
+  ]
+}

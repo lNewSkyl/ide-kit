@@ -1,0 +1,96 @@
+{
+  "name": "test-folders",
+  "displayName": "IDE Kit: Test Folders",
+  "description": "Test sources in green and excluded folders in grey in the explorer and tabs, with their own VCS colors, like test roots in JetBrains IDEs.",
+  "icon": "icon.png",
+  "version": "0.2.0",
+  "publisher": "ide-kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/ide-kit"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "tests",
+    "explorer",
+    "colors",
+    "jetbrains"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "colors": [
+      {
+        "id": "ideKit.excludedSources",
+        "description": "Excluded folders",
+        "defaults": {
+          "dark": "#4F575C",
+          "light": "#8C8C8C",
+          "highContrast": "#4F575C"
+        }
+      },
+      {
+        "id": "ideKit.testSources",
+        "description": "Test sources (spec, test, features)",
+        "defaults": {
+          "dark": "#6AAB73",
+          "light": "#067D17",
+          "highContrast": "#6AAB73"
+        }
+      },
+      {
+        "id": "ideKit.testModified",
+        "description": "Modified test file",
+        "defaults": {
+          "dark": "#80CBC7",
+          "light": "#0032A0",
+          "highContrast": "#80CBC7"
+        }
+      },
+      {
+        "id": "ideKit.testAdded",
+        "description": "Added test file",
+        "defaults": {
+          "dark": "#C3E88A",
+          "light": "#067D17",
+          "highContrast": "#C3E88A"
+        }
+      },
+      {
+        "id": "ideKit.testDeleted",
+        "description": "Deleted test file",
+        "defaults": {
+          "dark": "#F7766C",
+          "light": "#C7222D",
+          "highContrast": "#F7766C"
+        }
+      },
+      {
+        "id": "ideKit.testUnversioned",
+        "description": "Unversioned test file",
+        "defaults": {
+          "dark": "#F7766E",
+          "light": "#C7222D",
+          "highContrast": "#F7766E"
+        }
+      },
+      {
+        "id": "ideKit.testConflict",
+        "description": "Conflicted test file",
+        "defaults": {
+          "dark": "#FFCB6E",
+          "light": "#B05800",
+          "highContrast": "#FFCB6E"
+        }
+      }
+    ]
+  }
+}

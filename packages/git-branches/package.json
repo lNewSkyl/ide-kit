@@ -1,0 +1,52 @@
+{
+  "name": "git-branches",
+  "displayName": "IDE Kit: Git Branches",
+  "description": "RubyMine-style branches popup in the status bar: checkout, new branch, merge, rebase, compare, delete; plus Push and Update Project.",
+  "icon": "icon.png",
+  "version": "0.2.0",
+  "publisher": "ide-kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/ide-kit"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "branches",
+    "jetbrains",
+    "rubymine",
+    "intellij"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ideKit.branches",
+        "title": "Branches…",
+        "category": "Git",
+        "icon": "$(git-branch)"
+      },
+      {
+        "command": "ideKit.updateProject",
+        "title": "Update Project",
+        "category": "Git",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "ideKit.push",
+        "title": "Push…",
+        "category": "Git"
+      }
+    ]
+  }
+}

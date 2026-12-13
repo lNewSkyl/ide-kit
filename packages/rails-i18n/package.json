@@ -1,0 +1,77 @@
+{
+  "name": "rails-i18n",
+  "displayName": "IDE Kit: Rails I18n",
+  "description": "Hover, go to definition, and create or edit translations for Rails i18n keys from the editor.",
+  "icon": "icon.png",
+  "version": "0.2.0",
+  "publisher": "ide-kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/ide-kit"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "rails",
+    "i18n",
+    "locales",
+    "translations"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:ruby",
+    "onLanguage:haml",
+    "onLanguage:slim",
+    "onLanguage:erb",
+    "workspaceContains:config/locales"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ideKit.i18n.create",
+        "title": "Create I18n Translation…",
+        "category": "I18n"
+      },
+      {
+        "command": "ideKit.i18n.edit",
+        "title": "Edit I18n Translation…",
+        "category": "I18n"
+      },
+      {
+        "command": "ideKit.i18n.reload",
+        "title": "Reload Translations",
+        "category": "I18n"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "ideKit.i18n.create",
+          "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb"
+        },
+        {
+          "command": "ideKit.i18n.edit",
+          "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "ideKit.i18n.create",
+          "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb",
+          "group": "1_modification@90"
+        },
+        {
+          "command": "ideKit.i18n.edit",
+          "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb",
+          "group": "1_modification@91"
+        }
+      ]
+    }
+  }
+}

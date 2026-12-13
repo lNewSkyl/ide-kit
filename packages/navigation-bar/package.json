@@ -1,0 +1,37 @@
+{
+  "name": "navigation-bar",
+  "displayName": "IDE Kit: Navigation Bar",
+  "description": "File path and symbol breadcrumbs in the status bar with a Navigate to popup, like the JetBrains navigation bar.",
+  "icon": "icon.png",
+  "version": "0.2.0",
+  "publisher": "ide-kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/ide-kit"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "breadcrumbs",
+    "navigation bar",
+    "jetbrains"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ideKit.crumbs.pick",
+        "title": "Navigate via Navigation Bar",
+        "category": "IDE Kit"
+      }
+    ]
+  }
+}

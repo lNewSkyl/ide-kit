@@ -1,0 +1,36 @@
+{
+  "name": "search-files",
+  "displayName": "IDE Kit: Search Files",
+  "description": "A Search Files popup (Shift Shift) that previews files in one reusable tab and returns you where you started.",
+  "icon": "icon.png",
+  "version": "0.2.0",
+  "publisher": "ide-kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/ide-kit"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "search",
+    "files",
+    "jetbrains",
+    "search everywhere"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ideKit.goToFile",
+        "title": "Search Files",
+        "category": "IDE Kit"
+      }
+    ]
+  }
+}

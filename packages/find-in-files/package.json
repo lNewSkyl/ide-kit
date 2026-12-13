@@ -1,0 +1,36 @@
+{
+  "name": "find-in-files",
+  "displayName": "IDE Kit: Find in Files",
+  "description": "A JetBrains-style Find in Files popup with live preview in one reusable tab, match case, words and regex toggles.",
+  "icon": "icon.png",
+  "version": "0.2.0",
+  "publisher": "ide-kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/ide-kit"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "search",
+    "find in files",
+    "jetbrains",
+    "ripgrep"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ideKit.findInFiles",
+        "title": "Find in Files…",
+        "category": "Search"
+      }
+    ]
+  }
+}

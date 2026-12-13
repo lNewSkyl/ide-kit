@@ -1,0 +1,68 @@
+{
+  "name": "slim-haml",
+  "displayName": "IDE Kit: Slim, Haml & js.erb",
+  "description": "Ruby highlighting inside Haml and .js.erb, template locals coloring, a view outline for Slim and Haml, and haml-lint diagnostics.",
+  "icon": "icon.png",
+  "version": "0.2.0",
+  "publisher": "ide-kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/ide-kit"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "keywords": [
+    "slim",
+    "haml",
+    "erb",
+    "rails",
+    "ruby"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:haml",
+    "onLanguage:slim",
+    "onLanguage:js-erb"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "js-erb",
+        "aliases": [
+          "JavaScript (ERB)",
+          "js-erb"
+        ],
+        "extensions": [
+          ".js.erb"
+        ],
+        "configuration": "./js-erb-language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "js-erb",
+        "scopeName": "source.js.erb",
+        "path": "./syntaxes/js-erb.json",
+        "embeddedLanguages": {
+          "source.ruby": "ruby"
+        }
+      },
+      {
+        "scopeName": "text.haml.idekit-injection",
+        "path": "./syntaxes/haml-injection.json",
+        "injectTo": [
+          "text.haml"
+        ],
+        "embeddedLanguages": {
+          "source.ruby.embedded.haml": "ruby"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "rails-icons",
+  "displayName": "IDE Kit: Rails File Icons",
+  "description": "A file icon theme based on Atom Material Icons that gives specs, migrations, controllers, jobs, mailers and other Rails files their own icons by path.",
+  "icon": "icon.png",
+  "version": "0.2.0",
+  "publisher": "ide-kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/ide-kit"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "icons",
+    "icon theme",
+    "rails",
+    "material"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ideKit.projectIcons.refresh",
+        "title": "Refresh File Icons for Project",
+        "category": "IDE Kit"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "ide-kit-icons",
+        "label": "IDE Kit (Atom Material Icons)",
+        "path": "./ide-kit-icon-theme.json"
+      }
+    ]
+  }
+}
