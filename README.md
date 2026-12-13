@@ -278,6 +278,8 @@ for f in $(ls dist/*.vsix | grep -v 'ide-kit\.ide-kit') dist/ide-kit.ide-kit-0*.
 
 `scripts/build.sh` builds one `.vsix` per folder in `packages/` into `dist/`, copying the modules from `shared/` into each. Install the packs last, after the extensions they list. Restart Cursor afterwards: the first start applies the workbench patch and generates the project icons, the second shows them.
 
+Every package has its own version and `CHANGELOG.md`. Releases are tagged `<package>-v<version>`, for example `rails-navigation-v0.2.4`.
+
 ## License
 
 MIT, see [LICENSE](LICENSE). The bundled icons are from Atom Material Icons (MIT), see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
