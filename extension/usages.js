@@ -256,10 +256,10 @@ function pick(title, items, len, onCancel) {
   });
   qp.onDidHide(async () => {
     qp.dispose();
-    await previewTabs.end(accepted || null);
-    if (accepted) return;
+    const how = await previewTabs.end(accepted || null);
+    if (accepted || how === 'stay') return;
     if (onCancel) return onCancel();
-    if (previewed && back) {
+    if (previewed && back && how === 'none') {
       const ed = await vscode.window.showTextDocument(back.uri, { preview: false, selection: back.sel });
       ed.revealRange(back.sel, vscode.TextEditorRevealType.InCenterIfOutsideViewport);
     }
