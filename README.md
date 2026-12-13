@@ -6,6 +6,8 @@ Small Cursor / VS Code extensions for developers moving from RubyMine, IntelliJ 
 
 Built for Cursor on macOS. Most features also work in VS Code.
 
+<p align="center"><img src="docs/screenshots/hero.png" alt="Cursor with IDE Kit: Rails file icons, test folders and the navigation bar"></p>
+
 > This is an independent project. It is not affiliated with, endorsed or sponsored by JetBrains s.r.o. or Anysphere, Inc. JetBrains, IntelliJ IDEA, RubyMine, PyCharm and WebStorm are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc. The names are used only to describe compatibility and the workflow these extensions imitate.
 
 ## Contents
@@ -54,6 +56,8 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 `ide-kit.changes-shelf`
 
+<p align="center"><img src="docs/screenshots/changes.png" width="640" alt="Changes view with change lists, unversioned files and the commit box"></p>
+
 - **Changes view.** A RubyMine-style tree in Source Control with:
   - a commit message box (Cmd+K focuses it);
   - rollback and diff;
@@ -68,12 +72,16 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 `ide-kit.debug-console`
 
+<p align="center"><img src="docs/screenshots/debug-console.png" width="480" alt="Debug Console with scroll to top and bottom buttons"></p>
+
 - **Scroll to Top** and **Scroll to Bottom** buttons in the Debug Console toolbar.
 - The [keymap](#keymap) binds them to Cmd+Up and Cmd+Down while the Debug Console has focus.
 
 ### Find in Files
 
 `ide-kit.find-in-files`
+
+<p align="center"><img src="docs/screenshots/find-in-files.png" alt="Find in Files popup with matches and a live preview"></p>
 
 - **Find in Files** (Cmd+Shift+F); in the selected folder when the explorer has focus.
 - Match case, words and regex toggles.
@@ -82,6 +90,8 @@ Every extension works on its own: install only the ones you want. A few of them 
 ### Git Blame
 
 `ide-kit.git-blame` · requires GitLens
+
+<p align="center"><img src="docs/screenshots/git-blame.png" width="700" alt="Git blame annotations with dates and authors in the gutter"></p>
 
 - **Annotate with Git Blame** and **Close Annotations** in the line number context menu.
 - **Select in Git Log** opens the commit of the current line in the GitLens commit graph.
@@ -92,6 +102,8 @@ Every extension works on its own: install only the ones you want. A few of them 
 ### Git Branches
 
 `ide-kit.git-branches`
+
+<p align="center"><img src="docs/screenshots/git-branches.png" width="750" alt="Git Branches popup with actions, recent, local and remote branches"></p>
 
 - **Branches popup.** It opens from the branch in the status bar and lists recent, local and remote branches. It supports:
   - Smart Checkout;
@@ -114,6 +126,8 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 `ide-kit.rails-icons`
 
+<p align="center"><img src="docs/screenshots/explorer.png" width="400" alt="Explorer with Rails file icons, a green spec folder and grey excluded folders"></p>
+
 - Icon theme **"IDE Kit (Atom Material Icons)"**.
 - Specs, migrations, controllers, helpers, mailers, jobs, channels, serializers, services, locales and config files get their own icons by path.
 - The theme is generated for each opened project. To rebuild it, run `IDE Kit: Refresh File Icons for Project`.
@@ -122,6 +136,8 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 `ide-kit.rails-i18n`
 
+<p align="center"><img src="docs/screenshots/haml-i18n.png" width="700" alt="Haml view where translation keys are shown as their English text"></p>
+
 - Hover over an i18n key to see its translations.
 - Go to definition jumps to the key in `config/locales`.
 - Create or edit a translation from the editor context menu.
@@ -129,6 +145,8 @@ Every extension works on its own: install only the ones you want. A few of them 
 ### Rails Navigation
 
 `ide-kit.rails-navigation` · works best with Ruby LSP
+
+<p align="center"><img src="docs/screenshots/usages.png" width="700" alt="Find Usages popup for a model method"></p>
 
 - **Cmd+click that understands Rails.**
   - Routes helpers (`*_path`, `*_url`) jump to `config/routes.rb`.
@@ -147,6 +165,8 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 `ide-kit.search-files`
 
+<p align="center"><img src="docs/screenshots/search-files.png" width="700" alt="Search Files popup with test files highlighted"></p>
+
 - **Search Files** (Shift Shift).
 - Its popup, like those of [Find in Files](#find-in-files) and [Rails Navigation](#rails-navigation), behaves the JetBrains way:
   - one click or the arrow keys preview the result in the background, and double click or Enter opens it;
@@ -158,6 +178,8 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 `ide-kit.slim-haml`
 
+<p align="center"><img src="docs/screenshots/slim-i18n.png" width="700" alt="Slim view with syntax highlighting, translated i18n keys and a jump-to-controller icon"></p>
+
 - Ruby highlighting inside Haml filters and `.js.erb`, with template locals colored.
 - A view outline for Slim and Haml.
 - haml-lint diagnostics.
@@ -165,6 +187,8 @@ Every extension works on its own: install only the ones you want. A few of them 
 ### Test Folders
 
 `ide-kit.test-folders`
+
+<p align="center"><img src="docs/screenshots/explorer.png" width="400" alt="Explorer with a green spec folder and grey log and tmp folders"></p>
 
 - Test sources are green and excluded folders grey in the explorer and tabs, like test roots in JetBrains IDEs.
 - Modified, added and deleted test files get their own colors.
