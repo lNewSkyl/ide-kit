@@ -1,7 +1,4 @@
 *.vsix
+dist/
 .DS_Store
 node_modules/
-!test/node_modules/
-extension/ide-kit-icon-theme.json
-extension/LICENSE
-extension/THIRD_PARTY_NOTICES.md

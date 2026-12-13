@@ -1,0 +1,160 @@
+{
+  "name": "rails",
+  "displayName": "IDE Kit: Rails",
+  "description": "Rails-aware Cmd+click and Find Usages, Go to Related and Test, i18n keys, Slim/Haml/js.erb support and file icons by Rails conventions.",
+  "version": "0.1.0",
+  "publisher": "rails-ide-kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/rails-ide-kit"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:haml",
+    "onLanguage:slim",
+    "onLanguage:js-erb",
+    "onLanguage:ruby",
+    "onLanguage:erb",
+    "workspaceContains:config/locales",
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ideKit.i18n.create",
+        "title": "Create I18n Translation…",
+        "category": "I18n"
+      },
+      {
+        "command": "ideKit.i18n.edit",
+        "title": "Edit I18n Translation…",
+        "category": "I18n"
+      },
+      {
+        "command": "ideKit.i18n.reload",
+        "title": "Reload Translations",
+        "category": "I18n"
+      },
+      {
+        "command": "ideKit.related.goto",
+        "title": "Go to Related Symbol…",
+        "category": "Navigate"
+      },
+      {
+        "command": "ideKit.related.test",
+        "title": "Go to Test",
+        "category": "Navigate"
+      },
+      {
+        "command": "ideKit.related.gutterClick",
+        "title": "Related Gutter Click"
+      },
+      {
+        "command": "ideKit.usages",
+        "title": "Find Usages",
+        "category": "Navigate"
+      },
+      {
+        "command": "ideKit.cmdClick",
+        "title": "Cmd+Click"
+      },
+      {
+        "command": "ideKit.projectIcons.refresh",
+        "title": "Refresh File Icons for Project",
+        "category": "IDE Kit"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "ideKit.i18n.create",
+          "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb",
+          "group": "1_modification@90"
+        },
+        {
+          "command": "ideKit.i18n.edit",
+          "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb",
+          "group": "1_modification@91"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "ideKit.i18n.create",
+          "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb"
+        },
+        {
+          "command": "ideKit.i18n.edit",
+          "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb"
+        },
+        {
+          "command": "ideKit.related.gutterClick",
+          "when": "false"
+        },
+        {
+          "command": "ideKit.cmdClick",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "key": "ctrl+alt+shift+cmd+f19",
+        "command": "ideKit.related.gutterClick"
+      },
+      {
+        "key": "ctrl+alt+shift+cmd+f18",
+        "command": "ideKit.cmdClick"
+      }
+    ],
+    "languages": [
+      {
+        "id": "js-erb",
+        "aliases": [
+          "JavaScript (ERB)",
+          "js-erb"
+        ],
+        "extensions": [
+          ".js.erb"
+        ],
+        "configuration": "./js-erb-language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "js-erb",
+        "scopeName": "source.js.erb",
+        "path": "./syntaxes/js-erb.json",
+        "embeddedLanguages": {
+          "source.ruby": "ruby"
+        }
+      },
+      {
+        "scopeName": "text.haml.idekit-injection",
+        "path": "./syntaxes/haml-injection.json",
+        "injectTo": [
+          "text.haml"
+        ],
+        "embeddedLanguages": {
+          "source.ruby.embedded.haml": "ruby"
+        }
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "ide-kit-icons",
+        "label": "IDE Kit (Atom Material Icons)",
+        "path": "./ide-kit-icon-theme.json"
+      }
+    ]
+  },
+  "extensionDependencies": [
+    "rails-ide-kit.core"
+  ]
+}

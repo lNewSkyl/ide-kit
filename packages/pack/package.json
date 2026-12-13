@@ -1,0 +1,28 @@
+{
+  "name": "rails-ide-kit",
+  "displayName": "Rails IDE Kit",
+  "description": "RubyMine-style workflow for Rails in Cursor: search popups, VCS views, blame, navigation bar and Rails-aware navigation.",
+  "version": "0.1.0",
+  "publisher": "rails-ide-kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/rails-ide-kit"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Extension Packs"
+  ],
+  "extensionPack": [
+    "rails-ide-kit.core",
+    "rails-ide-kit.search",
+    "rails-ide-kit.vcs",
+    "rails-ide-kit.blame",
+    "rails-ide-kit.navbar",
+    "rails-ide-kit.rails",
+    "eamodio.gitlens",
+    "Shopify.ruby-lsp"
+  ]
+}

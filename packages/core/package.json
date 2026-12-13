@@ -1,0 +1,79 @@
+{
+  "name": "core",
+  "displayName": "IDE Kit: Core",
+  "description": "Shared workbench patch and feature flags for the IDE Kit extensions: panel actions row, popups next to the cursor, test row highlight, blame colors.",
+  "version": "0.1.0",
+  "publisher": "rails-ide-kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/rails-ide-kit"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ideKit.uiPatch.apply",
+        "title": "IDE Kit: Apply UI Patch"
+      },
+      {
+        "command": "ideKit.uiPatch.remove",
+        "title": "IDE Kit: Remove UI Patch"
+      }
+    ],
+    "configuration": {
+      "title": "IDE Kit",
+      "properties": {
+        "ideKit.ui.hideBreadcrumbsInViews": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hide the breadcrumbs bar above the editor for Slim, Haml and ERB views (the bottom navigation bar shows the same path)."
+        },
+        "ideKit.ui.hideBreadcrumbsInRuby": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hide the breadcrumbs bar above the editor for Ruby files (the bottom navigation bar shows the same path)."
+        },
+        "ideKit.ui.panelActionsRow": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show panel view actions (filters, run buttons) on their own row under the panel tabs instead of squeezing the tabs."
+        },
+        "ideKit.ui.popupsNearCursor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open RubyMine-style popups (usages, related files, branches, navigation bar) next to the click or caret instead of at the top of the window."
+        },
+        "ideKit.ui.testRowHighlight": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight test files with a green background in Find in Files, Search Files and usages popups."
+        },
+        "ideKit.ui.blameColors": {
+          "type": "boolean",
+          "default": true,
+          "description": "Color GitLens file blame by commit age using the RubyMine annotation palette (needs gitlens.blame.heatmap.enabled with hotColor #000000 and coldColor #ff0000)."
+        },
+        "ideKit.ui.hideRubyCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hide the Ruby LSP code lens links (Run | Run in terminal | Debug) above tests. The code lens stays enabled so the gutter run icons keep working."
+        },
+        "ideKit.uiPatch.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Patch the Cursor workbench with the RubyMine-style UI tweaks (panel actions row, popup placement, test rows, blame colors). Copies two files into the Cursor installation; Cursor may then report the installation as corrupted. Requires a restart."
+        }
+      }
+    }
+  }
+}

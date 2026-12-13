@@ -1,8 +1,20 @@
 #!/bin/sh
 set -e
 cd "$(dirname "$0")/.."
-rm -f rubymine-views.vsix
-cp extension/icon-theme.base.json extension/ide-kit-icon-theme.json
-cp LICENSE THIRD_PARTY_NOTICES.md extension/
-zip -qr rubymine-views.vsix extension.vsixmanifest '[Content_Types].xml' extension
-echo "Built rubymine-views.vsix"
+ROOT=$(pwd)
+rm -rf dist
+mkdir -p dist/stage
+for dir in packages/*/; do
+  name=$(basename "$dir")
+  stage="dist/stage/$name"
+  mkdir -p "$stage/extension"
+  rsync -a "$dir" "$stage/extension/"
+  [ -f "$dir/extension.js" ] && cp shared/*.js "$stage/extension/"
+  cp LICENSE THIRD_PARTY_NOTICES.md "$stage/extension/"
+  [ -f "$dir/icon-theme.base.json" ] && cp "$dir/icon-theme.base.json" "$stage/extension/ide-kit-icon-theme.json"
+  node "$ROOT/scripts/manifest.js" "$stage/extension/package.json" "$stage"
+  file=$(node -p "const p=require('$ROOT/$dir/package.json'); p.publisher+'.'+p.name+'-'+p.version+'.vsix'")
+  (cd "$stage" && zip -qr "$ROOT/dist/$file" extension.vsixmanifest '[Content_Types].xml' extension)
+  echo "Built dist/$file"
+done
+rm -rf dist/stage

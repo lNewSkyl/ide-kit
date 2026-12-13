@@ -1,84 +1,26 @@
 {
-  "name": "rubymine-views",
-  "displayName": "RubyMine-like view highlighting",
-  "description": "HAML filters, multi-line Ruby, JS ERB and template locals colored like RubyMine",
-  "version": "0.0.54",
-  "publisher": "local",
+  "name": "vcs",
+  "displayName": "IDE Kit: VCS",
+  "description": "Changes view with commit and rollback, Shelf, branches popup, merge conflict flow, Push and Update Project.",
+  "version": "0.1.0",
+  "publisher": "rails-ide-kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/rails-ide-kit"
+  },
   "engines": {
     "vscode": "^1.80.0"
   },
+  "categories": [
+    "Other"
+  ],
   "main": "./extension.js",
   "activationEvents": [
-    "onLanguage:haml",
-    "onLanguage:slim",
-    "onLanguage:js-erb",
-    "onLanguage:ruby",
-    "onLanguage:erb",
-    "workspaceContains:config/locales",
     "onStartupFinished"
   ],
   "contributes": {
-    "languages": [
-      {
-        "id": "js-erb",
-        "aliases": [
-          "JavaScript (ERB)",
-          "js-erb"
-        ],
-        "extensions": [
-          ".js.erb"
-        ],
-        "configuration": "./js-erb-language-configuration.json"
-      }
-    ],
-    "grammars": [
-      {
-        "language": "js-erb",
-        "scopeName": "source.js.erb",
-        "path": "./syntaxes/js-erb.json",
-        "embeddedLanguages": {
-          "source.ruby": "ruby"
-        }
-      },
-      {
-        "scopeName": "text.haml.idekit-injection",
-        "path": "./syntaxes/haml-injection.json",
-        "injectTo": [
-          "text.haml"
-        ],
-        "embeddedLanguages": {
-          "source.ruby.embedded.haml": "ruby"
-        }
-      }
-    ],
-    "iconThemes": [
-      {
-        "id": "ide-kit-icons",
-        "label": "IDE Kit (Atom Material Icons)",
-        "path": "./ide-kit-icon-theme.json"
-      }
-    ],
     "commands": [
-      {
-        "command": "ideKit.i18n.create",
-        "title": "Create I18n Translation…",
-        "category": "I18n"
-      },
-      {
-        "command": "ideKit.i18n.edit",
-        "title": "Edit I18n Translation…",
-        "category": "I18n"
-      },
-      {
-        "command": "ideKit.i18n.reload",
-        "title": "Reload Translations",
-        "category": "I18n"
-      },
-      {
-        "command": "ideKit.findInFiles",
-        "title": "Find in Files…",
-        "category": "Search"
-      },
       {
         "command": "ideKit.branches",
         "title": "Branches…",
@@ -201,36 +143,6 @@
         "category": "Shelf"
       },
       {
-        "command": "ideKit.uiPatch.apply",
-        "title": "IDE Kit: Apply UI Patch"
-      },
-      {
-        "command": "ideKit.uiPatch.remove",
-        "title": "IDE Kit: Remove UI Patch"
-      },
-      {
-        "command": "ideKit.annotateBlame",
-        "title": "Annotate with Git Blame"
-      },
-      {
-        "command": "ideKit.closeAnnotations",
-        "title": "Close Annotations"
-      },
-      {
-        "command": "ideKit.selectInGitLog",
-        "title": "Select in Git Log"
-      },
-      {
-        "command": "ideKit.crumbs.pick",
-        "title": "Navigate via Navigation Bar",
-        "category": "IDE Kit"
-      },
-      {
-        "command": "ideKit.goToFile",
-        "title": "Search Files",
-        "category": "IDE Kit"
-      },
-      {
         "command": "ideKit.conflicts.show",
         "title": "Resolve Conflicts…",
         "category": "Git",
@@ -264,61 +176,13 @@
         "icon": "$(arrow-down)"
       },
       {
-        "command": "ideKit.related.goto",
-        "title": "Go to Related Symbol…",
-        "category": "Navigate"
-      },
-      {
-        "command": "ideKit.related.test",
-        "title": "Go to Test",
-        "category": "Navigate"
-      },
-      {
-        "command": "ideKit.related.gutterClick",
-        "title": "Related Gutter Click"
-      },
-      {
         "command": "ideKit.push",
         "title": "Push…",
         "category": "Git"
-      },
-      {
-        "command": "ideKit.usages",
-        "title": "Find Usages",
-        "category": "Navigate"
-      },
-      {
-        "command": "ideKit.cmdClick",
-        "title": "Cmd+Click"
-      },
-      {
-        "command": "ideKit.projectIcons.refresh",
-        "title": "Refresh File Icons for Project",
-        "category": "IDE Kit"
       }
     ],
     "menus": {
-      "editor/context": [
-        {
-          "command": "ideKit.i18n.create",
-          "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb",
-          "group": "1_modification@90"
-        },
-        {
-          "command": "ideKit.i18n.edit",
-          "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb",
-          "group": "1_modification@91"
-        }
-      ],
       "commandPalette": [
-        {
-          "command": "ideKit.i18n.create",
-          "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb"
-        },
-        {
-          "command": "ideKit.i18n.edit",
-          "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb"
-        },
         {
           "command": "ideKit.shelf.unshelve",
           "when": "false"
@@ -360,18 +224,6 @@
           "when": "false"
         },
         {
-          "command": "ideKit.annotateBlame",
-          "when": "false"
-        },
-        {
-          "command": "ideKit.closeAnnotations",
-          "when": "false"
-        },
-        {
-          "command": "ideKit.selectInGitLog",
-          "when": "false"
-        },
-        {
           "command": "ideKit.conflicts.apply",
           "when": "isMergeEditor"
         },
@@ -382,14 +234,6 @@
         {
           "command": "ideKit.conflicts.abort",
           "when": "ideKit.gitOperation"
-        },
-        {
-          "command": "ideKit.related.gutterClick",
-          "when": "false"
-        },
-        {
-          "command": "ideKit.cmdClick",
-          "when": "false"
         }
       ],
       "view/title": [
@@ -526,25 +370,15 @@
           "when": "ideKit.ownMerge",
           "group": "navigation@-9"
         }
-      ],
-      "editor/lineNumber/context": [
-        {
-          "command": "ideKit.annotateBlame",
-          "when": "resource in gitlens:tabs:blameable && resource not in gitlens:tabs:annotated && !gitlens:window:annotated",
-          "group": "0_idekit@1"
-        },
-        {
-          "command": "ideKit.closeAnnotations",
-          "when": "resource in gitlens:tabs:blameable && (gitlens:window:annotated || resource in gitlens:tabs:annotated)",
-          "group": "0_idekit@1"
-        },
-        {
-          "command": "ideKit.selectInGitLog",
-          "when": "resource in gitlens:tabs:blameable",
-          "group": "0_idekit@2"
-        }
       ]
     },
+    "keybindings": [
+      {
+        "key": "cmd+s",
+        "command": "ideKit.conflicts.apply",
+        "when": "isMergeEditor && ideKit.ownMerge"
+      }
+    ],
     "views": {
       "scm": [
         {
@@ -560,21 +394,6 @@
         }
       ]
     },
-    "keybindings": [
-      {
-        "key": "cmd+s",
-        "command": "ideKit.conflicts.apply",
-        "when": "isMergeEditor && ideKit.ownMerge"
-      },
-      {
-        "key": "ctrl+alt+shift+cmd+f19",
-        "command": "ideKit.related.gutterClick"
-      },
-      {
-        "key": "ctrl+alt+shift+cmd+f18",
-        "command": "ideKit.cmdClick"
-      }
-    ],
     "colors": [
       {
         "id": "ideKit.excludedSources",
@@ -639,52 +458,9 @@
           "highContrast": "#FFCB6E"
         }
       }
-    ],
-    "configuration": {
-      "title": "IDE Kit",
-      "properties": {
-        "ideKit.ui.hideBreadcrumbsInViews": {
-          "type": "boolean",
-          "default": true,
-          "description": "Hide the breadcrumbs bar above the editor for Slim, Haml and ERB views (the bottom navigation bar shows the same path)."
-        },
-        "ideKit.ui.hideBreadcrumbsInRuby": {
-          "type": "boolean",
-          "default": true,
-          "description": "Hide the breadcrumbs bar above the editor for Ruby files (the bottom navigation bar shows the same path)."
-        },
-        "ideKit.ui.panelActionsRow": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show panel view actions (filters, run buttons) on their own row under the panel tabs instead of squeezing the tabs."
-        },
-        "ideKit.ui.popupsNearCursor": {
-          "type": "boolean",
-          "default": true,
-          "description": "Open RubyMine-style popups (usages, related files, branches, navigation bar) next to the click or caret instead of at the top of the window."
-        },
-        "ideKit.ui.testRowHighlight": {
-          "type": "boolean",
-          "default": true,
-          "description": "Highlight test files with a green background in Find in Files, Search Files and usages popups."
-        },
-        "ideKit.ui.blameColors": {
-          "type": "boolean",
-          "default": true,
-          "description": "Color GitLens file blame by commit age using the RubyMine annotation palette (needs gitlens.blame.heatmap.enabled with hotColor #000000 and coldColor #ff0000)."
-        },
-        "ideKit.ui.hideRubyCodeLens": {
-          "type": "boolean",
-          "default": true,
-          "description": "Hide the Ruby LSP code lens links (Run | Run in terminal | Debug) above tests. The code lens stays enabled so the gutter run icons keep working."
-        },
-        "ideKit.uiPatch.enabled": {
-          "type": "boolean",
-          "default": false,
-          "description": "Patch the Cursor workbench with the RubyMine-style UI tweaks (panel actions row, popup placement, test rows, blame colors). Copies two files into the Cursor installation; Cursor may then report the installation as corrupted. Requires a restart."
-        }
-      }
-    }
+    ]
   },
-  "license": "MIT"
+  "extensionDependencies": [
+    "rails-ide-kit.core"
+  ]
 }
