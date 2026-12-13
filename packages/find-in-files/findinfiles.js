@@ -35,7 +35,7 @@ function runSearch(root, scopeDir, query, onDone) {
     onDone([], 'ripgrep not found');
     return { kill() {} };
   }
-  const args = ['--json', '--max-columns', '400', '--max-columns-preview', '--max-count', '100'];
+  const args = ['--json', '--sort', 'path', '--max-columns', '400', '--max-columns-preview', '--max-count', '100'];
   if (!state.regex) args.push('--fixed-strings');
   if (state.wholeWord) args.push('--word-regexp');
   args.push(state.caseSensitive ? '--case-sensitive' : '--ignore-case');
@@ -68,6 +68,11 @@ function runSearch(root, scopeDir, query, onDone) {
   child.on('close', () => onDone(results, null, results.length >= MAX_RESULTS));
   child.on('error', (e) => onDone([], e.message));
   return { kill() { killed = true; child.kill(); } };
+}
+
+function ordered(results, first) {
+  const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+  return results.slice().sort((a, b) => (b.file === first) - (a.file === first) || cmp(a.file, b.file) || a.line - b.line || a.col - b.col);
 }
 
 function toItem(root, r) {
@@ -149,7 +154,8 @@ async function findInFiles(resource) {
       }
       const files = new Set(results.map((r) => r.file)).size;
       qp.title = `${title(scopeLabel)}   ${capped ? MAX_RESULTS + '+' : results.length} matches in ${files}${capped ? '+' : ''} files`;
-      qp.items = results.map((r) => toItem(root, r));
+      const first = origin && origin.document.uri.scheme === 'file' ? path.relative(root, origin.document.uri.fsPath) : null;
+      qp.items = ordered(results, first).map((r) => toItem(root, r));
     });
   };
   qp.onDidChangeValue(() => {

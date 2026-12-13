@@ -85,6 +85,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 - **Find in Files** (Cmd+Shift+F); in the selected folder when the explorer has focus.
 - Match case, words and regex toggles.
+- Results are sorted by file path, as in RubyMine, with the current file on top; in a Rails app this puts `spec/` after `app/`, `config/`, `db/` and `lib/`.
 - Results [preview the same way as Search Files](#search-files): one reusable tab, Escape returns.
 
 ### Git Blame
