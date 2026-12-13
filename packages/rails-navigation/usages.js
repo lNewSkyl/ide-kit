@@ -373,16 +373,25 @@ function moved(origin) {
 }
 
 function landed(ed, range, ms) {
-  const at = () => ed.selection.start.isEqual(range.start) && ed.selection.end.isEqual(range.end);
-  if (at()) return new Promise((r) => setTimeout(r, 60));
+  const at = (sel) => !!sel && (sel.active.isEqual(range.start) || (sel.start.isEqual(range.start) && sel.end.isEqual(range.end)));
   return new Promise((resolve) => {
+    let finished = false;
     const subs = [];
-    const done = () => { subs.forEach((d) => d.dispose()); clearTimeout(timer); setTimeout(resolve, 60); };
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      subs.forEach((d) => d.dispose());
+      clearTimeout(timer);
+      setTimeout(resolve, 60);
+    };
     subs.push(
-      vscode.window.onDidChangeTextEditorSelection((e) => { if (e.textEditor === ed && at()) done(); }),
+      vscode.window.onDidChangeTextEditorSelection((e) => { if (e.textEditor === ed && at(e.selections[0])) done(); }),
       vscode.window.onDidChangeActiveTextEditor((e) => { if (e !== ed) done(); }),
     );
     const timer = setTimeout(done, ms);
+    Promise.resolve(vscode.commands.executeCommand('vscode.executeDefinitionProvider', ed.document.uri, range.start))
+      .catch(() => null)
+      .then(() => setTimeout(done, 250));
   });
 }
 
