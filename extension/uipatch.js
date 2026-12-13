@@ -35,6 +35,8 @@ function remove() {
   for (const f of ['rubymine-ui.css', 'rubymine-ui.js']) fs.rmSync(path.join(d, f), { force: true });
 }
 
+const FLAGS = ['hideBreadcrumbsInViews', 'hideBreadcrumbsInRuby', 'panelActionsRow', 'popupsNearCursor', 'testRowHighlight', 'blameColors'];
+
 function activate(context) {
   context.subscriptions.push(
     vscode.commands.registerCommand('rubymineViews.uiPatch.apply', () => {
@@ -49,6 +51,16 @@ function activate(context) {
       vscode.commands.executeCommand('workbench.action.reloadWindow');
     }),
   );
+  const flags = vscode.window.createStatusBarItem('rubymineViews.flags', vscode.StatusBarAlignment.Left, -20000);
+  flags.name = 'RubyMine Views Flags';
+  const syncFlags = () => {
+    const cfg = vscode.workspace.getConfiguration('rubymineViews.ui');
+    const on = FLAGS.filter((f) => cfg.get(f, true));
+    flags.text = `rmflags:${on.join(',') || '-'}`;
+    flags.show();
+  };
+  syncFlags();
+  context.subscriptions.push(flags, vscode.workspace.onDidChangeConfiguration((e) => { if (e.affectsConfiguration('rubymineViews.ui')) syncFlags(); }));
   if (context.globalState.get('rubymineViews.uiPatch.disabled')) return;
   let changed = false;
   try { changed = apply(context); } catch (e) {

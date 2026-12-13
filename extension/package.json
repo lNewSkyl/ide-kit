@@ -634,6 +634,41 @@
           "highContrast": "#FFCB6E"
         }
       }
-    ]
+    ],
+    "configuration": {
+      "title": "RubyMine Views",
+      "properties": {
+        "rubymineViews.ui.hideBreadcrumbsInViews": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hide the breadcrumbs bar above the editor for Slim, Haml and ERB views (the bottom navigation bar shows the same path)."
+        },
+        "rubymineViews.ui.hideBreadcrumbsInRuby": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hide the breadcrumbs bar above the editor for Ruby files (the bottom navigation bar shows the same path)."
+        },
+        "rubymineViews.ui.panelActionsRow": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show panel view actions (filters, run buttons) on their own row under the panel tabs instead of squeezing the tabs."
+        },
+        "rubymineViews.ui.popupsNearCursor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open RubyMine-style popups (usages, related files, branches, navigation bar) next to the click or caret instead of at the top of the window."
+        },
+        "rubymineViews.ui.testRowHighlight": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight test files with a green background in Find in Files, Search Files and usages popups."
+        },
+        "rubymineViews.ui.blameColors": {
+          "type": "boolean",
+          "default": true,
+          "description": "Color GitLens file blame by commit age using the RubyMine annotation palette (needs gitlens.blame.heatmap.enabled with hotColor #000000 and coldColor #ff0000)."
+        }
+      }
+    }
   }
 }

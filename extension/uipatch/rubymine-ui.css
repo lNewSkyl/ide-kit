@@ -120,29 +120,20 @@
   padding-bottom: 4px !important;
 }
 
-.monaco-workbench .part.panel > .composite.title {
+.rm-panel-row .monaco-workbench .part.panel > .composite.title {
   overflow: visible !important;
   position: relative;
   z-index: 30;
 }
-.monaco-workbench .part.panel > .composite.title > .global-actions {
+.rm-panel-row .monaco-workbench .part.panel > .composite.title > .global-actions {
   margin-left: auto !important;
 }
-.monaco-workbench .part.panel > .composite.title > .title-actions {
+.rm-panel-row .monaco-workbench .part.panel > .composite.title > .title-actions {
   position: absolute !important;
   display: flex !important;
   align-items: center;
   justify-content: flex-end;
   background: var(--vscode-panel-background, var(--vscode-sideBar-background));
-}
-html:not(.rm-panel-row) .monaco-workbench .part.panel > .composite.title > .title-actions {
-  top: 100%;
-  right: 0;
-  height: 24px;
-  padding: 0 6px;
-  border-left: 1px solid var(--vscode-panel-border, var(--vscode-widget-border));
-  border-bottom: 1px solid var(--vscode-panel-border, var(--vscode-widget-border));
-  border-bottom-left-radius: 5px;
 }
 .rm-panel-row .monaco-workbench .part.panel > .composite.title {
   height: 61px !important;
@@ -160,15 +151,15 @@ html:not(.rm-panel-row) .monaco-workbench .part.panel > .composite.title > .titl
   box-sizing: border-box;
   border-bottom: 1px solid var(--vscode-panel-border, var(--vscode-widget-border));
 }
-.monaco-workbench .part.panel > .composite.title > .title-actions .actions-container {
+.rm-panel-row .monaco-workbench .part.panel > .composite.title > .title-actions .actions-container {
   display: block !important;
   white-space: nowrap;
   height: auto !important;
 }
-.monaco-workbench .part.panel > .composite.title > .title-actions .actions-container > .action-item {
+.rm-panel-row .monaco-workbench .part.panel > .composite.title > .title-actions .actions-container > .action-item {
   display: inline !important;
 }
-.monaco-workbench .part.panel > .composite.title > .title-actions .actions-container > .action-item > * {
+.rm-panel-row .monaco-workbench .part.panel > .composite.title > .title-actions .actions-container > .action-item > * {
   display: inline-flex !important;
   vertical-align: middle;
 }
@@ -277,4 +268,8 @@ html:not(.rm-panel-row) .monaco-workbench .part.panel > .composite.title > .titl
 .quick-input-widget .quick-input-list .monaco-list-row.focused .label-name,
 .quick-input-widget .quick-input-list .monaco-list-row.focused .label-description {
   color: #ffffff !important;
+}
+
+.part.statusbar [id$=".rubymineViews.flags"] {
+  display: none !important;
 }

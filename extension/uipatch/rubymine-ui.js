@@ -33,7 +33,7 @@
     }
     for (const row of Array.from(document.querySelectorAll('.quick-input-widget .quick-input-list .monaco-list-row'))) {
       const d = row.querySelector('.label-description');
-      toggle(row, 'rm-test-qp', !!d && (d.textContent || '').endsWith('\u200b'));
+      toggle(row, 'rm-test-qp', flag('testRowHighlight') && !!d && (d.textContent || '').endsWith('\u200b'));
     }
     for (const tab of Array.from(document.querySelectorAll('.tabs-container .tab'))) {
       const c = colorOf(tab);
@@ -138,7 +138,7 @@
     const title = widget.querySelector('.quick-input-title');
     const text = title ? title.textContent || '' : '';
     const usages = USAGES.test(text);
-    const on = widget.style.display !== 'none' && !!title && (POPUP.test(text) || usages) && !!anchor && Date.now() - anchor.t < (usages ? 15000 : 1500);
+    const on = flag('popupsNearCursor') && widget.style.display !== 'none' && !!title && (POPUP.test(text) || usages) && !!anchor && Date.now() - anchor.t < (usages ? 15000 : 1500);
     toggle(widget, 'rm-popup', on);
     const compact = on && COMPACT.test(text);
     toggle(widget, 'rm-compact', compact || (on && usages));
@@ -185,7 +185,12 @@
   }
 
   function markHeat() {
+    const on = flag('blameColors');
     for (const el of Array.from(document.querySelectorAll('.monaco-editor .view-line span[class*="ced-"]'))) {
+      if (!on) {
+        if (el.dataset.rmHeat) { el.classList.remove('rm-heat-b', 'rm-heat-s'); delete el.dataset.rmHeat; }
+        continue;
+      }
       const key = Array.from(el.classList).filter((c) => !c.startsWith('rm-heat')).join(' ');
       if (el.dataset.rmHeat === key) continue;
       el.classList.remove('rm-heat-b', 'rm-heat-s');
@@ -208,15 +213,35 @@
       const needle = ` at ${m[1]}.layoutContents `;
       Math.min = function min(a, b) {
         if (b === 35 && arguments.length === 2) {
+          if (!document.documentElement.classList.contains('rm-panel-row')) return orig(a, b);
           const st = new Error().stack;
           return orig(a, st && st.indexOf(needle) !== -1 ? 35 + ROW : 35);
         }
         return orig.apply(Math, arguments);
       };
-      document.documentElement.classList.add('rm-panel-row');
-      window.dispatchEvent(new Event('resize'));
+      panelReady = true;
+      schedule();
     }).catch(() => {});
   })();
+
+  let FL = null;
+  function readFlags() {
+    const el = document.querySelector('[id$=".rubymineViews.flags"]');
+    const m = el && /rmflags:(\S*)/.exec(el.textContent || '');
+    return m ? new Set(m[1].split(',')) : null;
+  }
+  function flag(name) {
+    return !FL || FL.has(name);
+  }
+
+  let panelReady = false;
+  function markPanelRow() {
+    const on = panelReady && flag('panelActionsRow');
+    const root = document.documentElement;
+    if (root.classList.contains('rm-panel-row') === on) return;
+    root.classList.toggle('rm-panel-row', on);
+    window.dispatchEvent(new Event('resize'));
+  }
 
   function markCrumbs() {
     let changed = false;
@@ -224,13 +249,16 @@
       const ctl = g.querySelector('.breadcrumbs-below-tabs .breadcrumbs-control');
       if (!ctl) continue;
       const label = g.querySelector('.tabs-container .tab.active .label-name');
-      const view = !!label && /\.(haml|slim|erb)$/.test((label.textContent || '').trim());
-      if (view && !ctl.classList.contains('hidden')) {
+      const name = label ? (label.textContent || '').trim() : '';
+      const view = /\.(haml|slim|erb)$/.test(name) && flag('hideBreadcrumbsInViews');
+      const ruby = /\.(rb|rake|ru|jbuilder|gemspec)$|^(Gemfile|Rakefile)$/.test(name) && flag('hideBreadcrumbsInRuby');
+      const hide = view || ruby;
+      if (hide && !ctl.classList.contains('hidden')) {
         ctl.classList.add('hidden');
         ctl.parentElement.style.display = 'none';
         g.dataset.rmCrumbs = '1';
         changed = true;
-      } else if (!view && g.dataset.rmCrumbs) {
+      } else if (!hide && g.dataset.rmCrumbs) {
         delete g.dataset.rmCrumbs;
         if (ctl.classList.contains('hidden')) {
           ctl.classList.remove('hidden');
@@ -243,6 +271,8 @@
   }
 
   function tick() {
+    FL = readFlags();
+    try { markPanelRow(); } catch (e) {}
     try { markCrumbs(); } catch (e) {}
     try { markHeat(); } catch (e) {}
     try { markMerge(); } catch (e) {}
