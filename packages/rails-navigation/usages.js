@@ -264,7 +264,10 @@ function pick(title, items, len, onCancel) {
     qp.hide();
     await open(item.hit, len);
   });
+  let hidden = false;
   qp.onDidHide(async () => {
+    if (hidden) return;
+    hidden = true;
     qp.dispose();
     for (const e of vscode.window.visibleTextEditors) e.setDecorations(highlight, []);
     const how = await previewTabs.end(accepted || null);
