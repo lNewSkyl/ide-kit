@@ -157,7 +157,7 @@ Every extension works on its own: install only the ones you want. A few of them 
   - Cmd+click on a declaration shows its usages.
 - **Choose Declaration popup.** When a method has several definitions, the one on the receiver's model wins: `Order.paid(...).recent`, `orders.paid`, `current_user.admin?`. Otherwise a RubyMine-style list opens.
 - **Find Usages** (Alt+F7).
-  - Results are grouped by file, line and code, with test files highlighted in green.
+  - Results are grouped by file, line and code, with test files highlighted in green and listed after the app code.
   - Usages of a scope or class method are limited to its own model: calls on other models with the same method name are skipped.
 - **Go to Related** (Ctrl+Cmd+Up) and **Go to Test** (Cmd+Shift+T), with gutter icons linking controllers and views.
 - The popups preview the same way as [Search Files](#search-files).
