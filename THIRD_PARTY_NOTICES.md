@@ -4,12 +4,13 @@
 
 The file and folder icons in `extension/icons/` (except `rmrelated-ctrl.svg` and `rmrelated-view.svg`, which are original) come from
 [Atom Material Icons](https://github.com/mallowigi/a-file-icon-idea) by Elior "Mallowigi" Boukhobza, used under the MIT License.
+They were taken from the plugin's own icon files, whose headers carry the notice below; the headers are left out of the copies here.
 Folder icons are recolored.
 
 ```
 The MIT License (MIT)
 
-Copyright (c) 2015-2024 Elior "Mallowigi" Boukhobza
+Copyright (c) 2015-2025 Elior "Mallowigi" Boukhobza
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
