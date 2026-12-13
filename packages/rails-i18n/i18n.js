@@ -229,6 +229,7 @@ function findCalls(document) {
       hasDefault,
       range: new vscode.Range(start, document.positionAt(end)),
       keyRange: new vscode.Range(document.positionAt(keyStart), document.positionAt(keyStart + rawKey.length)),
+      literalRange: new vscode.Range(document.positionAt(keyStart - 1), document.positionAt(keyStart + rawKey.length + (m[2] ? 0 : 1))),
       rawKey,
       key,
       full: key ? LOCALE + '.' + key : null,
@@ -260,9 +261,10 @@ function render(editor) {
     if (!found) continue;
     const touched = editor.selections.some((s) => s.start.isBeforeOrEqual(call.range.end) && s.end.isAfterOrEqual(call.range.start));
     if (touched) continue;
-    hide.push(call.range);
+    const range = call.range.isSingleLine ? call.range : call.literalRange;
+    hide.push(range);
     fold.push({
-      range: call.range,
+      range,
       renderOptions: { before: { contentText: display(found.value), color: '#878e9b', backgroundColor: '#313741', textDecoration: 'none; border-radius: 3px; padding: 0 2px;' } },
     });
   }
