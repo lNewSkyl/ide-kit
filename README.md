@@ -1,22 +1,30 @@
-<p align="center"><img src="logo/icon-256.png" width="128" alt="Rails IDE Kit logo"></p>
+<p align="center"><img src="logo/icon-256.png" width="128" alt="IDE Kit logo"></p>
 
-# Rails IDE Kit
+# IDE Kit
 
-A set of Cursor / VS Code extensions for developers moving from RubyMine and other JetBrains IDEs. It brings back RubyMine-style popups, VCS views, blame, a navigation bar and Rails-aware navigation, so muscle memory keeps working.
+Small Cursor / VS Code extensions for developers moving from RubyMine, IntelliJ IDEA, PyCharm, WebStorm and other JetBrains IDEs. Each one brings back a single JetBrains habit: the branches popup, the Changes view and Shelf, Search Files, Find in Files, the navigation bar and more. Rails developers get Rails-aware navigation, Slim / Haml support, i18n and file icons on top.
 
-Built for Cursor on macOS with Ruby LSP and GitLens. Most features also work in VS Code.
+Built for Cursor on macOS. Most features also work in VS Code.
 
-> This is an independent project. It is not affiliated with, endorsed or sponsored by JetBrains s.r.o. or Anysphere, Inc. RubyMine and JetBrains are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc. The names are used only to describe compatibility and the workflow these extensions imitate.
+> This is an independent project. It is not affiliated with, endorsed or sponsored by JetBrains s.r.o. or Anysphere, Inc. JetBrains, IntelliJ IDEA, RubyMine, PyCharm and WebStorm are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc. The names are used only to describe compatibility and the workflow these extensions imitate.
 
 ## Contents
 
 - [Extensions](#extensions)
-  - [Blame](#blame)
-  - [Core](#core)
+  - [Changes & Shelf](#changes--shelf)
+  - [Debug Console Scroll](#debug-console-scroll)
+  - [Find in Files](#find-in-files)
+  - [Git Blame](#git-blame)
+  - [Git Branches](#git-branches)
   - [Navigation Bar](#navigation-bar)
-  - [Rails](#rails)
-  - [Search](#search)
-  - [VCS](#vcs)
+  - [Rails File Icons](#rails-file-icons)
+  - [Rails I18n](#rails-i18n)
+  - [Rails Navigation](#rails-navigation)
+  - [Search Files](#search-files)
+  - [Slim, Haml & js.erb](#slim-haml--jserb)
+  - [Test Folders](#test-folders)
+  - [Workbench Look](#workbench-look)
+- [Extension packs](#extension-packs)
 - [Recommended setup](#recommended-setup)
 - [Keymap](#keymap)
 - [Build and install](#build-and-install)
@@ -24,65 +32,103 @@ Built for Cursor on macOS with Ruby LSP and GitLens. Most features also work in 
 
 ## Extensions
 
-Install the **Rails IDE Kit** extension pack (`rails-ide-kit.rails-ide-kit`) to get all of them together with GitLens and Ruby LSP, or pick only what you need. Every extension depends on Core, which is installed with it.
+Every extension works on its own: install only the ones you want. A few of them cooperate when both are installed, as noted in their sections.
 
 | Extension | ID | What it adds | For |
 | --- | --- | --- | --- |
-| [Blame](#blame) | `rails-ide-kit.blame` | Annotate with Git Blame and Select in Git Log from the line number menu | everyone, needs GitLens |
-| [Core](#core) | `rails-ide-kit.core` | Workbench UI patch, feature flags, trimming trailing whitespace on changed lines | everyone |
-| [Navigation Bar](#navigation-bar) | `rails-ide-kit.navbar` | File path breadcrumbs in the status bar with a Navigate to popup | everyone |
-| [Rails](#rails) | `rails-ide-kit.rails` | Rails-aware Cmd+click and Find Usages, Go to Related / Test, i18n, Slim / Haml / js.erb, file icons | Rails projects |
-| [Search](#search) | `rails-ide-kit.search` | Search Files and Find in Files popups with background preview | everyone |
-| [VCS](#vcs) | `rails-ide-kit.vcs` | Changes view, Shelf, branches popup, merge conflicts, Push, Update Project, test files in green | everyone |
+| [Changes & Shelf](#changes--shelf) | `ide-kit.changes-shelf` | Changes view with commit and rollback, Shelf, merge conflict flow, whitespace trim on changed lines | everyone |
+| [Debug Console Scroll](#debug-console-scroll) | `ide-kit.debug-console` | Scroll to Top / Bottom buttons in the Debug Console | everyone |
+| [Find in Files](#find-in-files) | `ide-kit.find-in-files` | Find in Files popup with live preview | everyone |
+| [Git Blame](#git-blame) | `ide-kit.git-blame` | Annotate with Git Blame and Select in Git Log from the line number menu | everyone, needs GitLens |
+| [Git Branches](#git-branches) | `ide-kit.git-branches` | Branches popup in the status bar, Push, Update Project | everyone |
+| [Navigation Bar](#navigation-bar) | `ide-kit.navigation-bar` | Path and symbol breadcrumbs in the status bar with a Navigate to popup | everyone |
+| [Rails File Icons](#rails-file-icons) | `ide-kit.rails-icons` | Icon theme with icons by Rails path conventions | Rails |
+| [Rails I18n](#rails-i18n) | `ide-kit.rails-i18n` | Hover, go to and edit translations of i18n keys | Rails |
+| [Rails Navigation](#rails-navigation) | `ide-kit.rails-navigation` | Rails-aware Cmd+click, Find Usages, Go to Related / Test | Rails |
+| [Search Files](#search-files) | `ide-kit.search-files` | Search Files popup (Shift Shift) with preview | everyone |
+| [Slim, Haml & js.erb](#slim-haml--jserb) | `ide-kit.slim-haml` | Ruby highlighting in Haml and js.erb, view outline, haml-lint | Rails |
+| [Test Folders](#test-folders) | `ide-kit.test-folders` | Test sources in green, excluded folders in grey, with their own VCS colors | everyone |
+| [Workbench Look](#workbench-look) | `ide-kit.workbench-look` | Optional JetBrains-like workbench patch with a setting per tweak | everyone |
 
-### Blame
+### Changes & Shelf
 
-`rails-ide-kit.blame` · requires GitLens
+`ide-kit.changes-shelf`
+
+- **Changes view.** A RubyMine-style tree in Source Control with:
+  - a commit message box (Cmd+K focuses it);
+  - rollback and diff;
+  - Add to VCS;
+  - delete with the Delete key;
+  - Commit and Push, through [Git Branches](#git-branches) when it is installed.
+- **Shelf.** Shelve and unshelve changes, with a recycle bin.
+- **Merge conflicts.** A RubyMine-like resolve flow for merge, rebase, cherry-pick, revert and shelf conflicts, with continue and abort. [Git Branches](#git-branches) uses it when both are installed.
+- **Trailing whitespace** is trimmed on save, only on the lines you changed.
+
+### Debug Console Scroll
+
+`ide-kit.debug-console`
+
+- **Scroll to Top** and **Scroll to Bottom** buttons in the Debug Console toolbar.
+- The [keymap](#keymap) binds them to Cmd+Up and Cmd+Down while the Debug Console has focus.
+
+### Find in Files
+
+`ide-kit.find-in-files`
+
+- **Find in Files** (Cmd+Shift+F); in the selected folder when the explorer has focus.
+- Match case, words and regex toggles.
+- Results [preview the same way as Search Files](#search-files): one reusable tab, Escape returns.
+
+### Git Blame
+
+`ide-kit.git-blame` · requires GitLens
 
 - **Annotate with Git Blame** and **Close Annotations** in the line number context menu.
 - **Select in Git Log** opens the commit of the current line in the GitLens commit graph.
 - With the [recommended settings](#recommended-setup), the blame column looks like RubyMine:
   - compact `date author` column;
-  - colored by commit age with the RubyMine Darcula palette (Core flag `ideKit.ui.blameColors`).
+  - colored by commit age (setting `ideKit.ui.blameColors` of [Workbench Look](#workbench-look)).
 
-### Core
+### Git Branches
 
-`rails-ide-kit.core`
+`ide-kit.git-branches`
 
-- **Workbench UI patch.** It styles the workbench like RubyMine.
-  - It is off until you agree: on first start Core asks, or run `IDE Kit: Apply UI Patch` (it sets `ideKit.uiPatch.enabled`).
-  - It copies `packages/core/uipatch/ide-kit-ui.{js,css}` into Cursor's workbench folder. Because of that, Cursor may show a "your installation appears to be corrupt" notice, and a Cursor update removes the patch until the next start.
-  - Run `IDE Kit: Remove UI Patch` to undo it. Use it at your own risk.
-- **Feature flags.** Every tweak can be switched off in Settings under `ideKit.ui.*`, and changes apply live:
-
-| Setting | Default | What it does |
-| --- | --- | --- |
-| `ideKit.ui.blameColors` | on | Color GitLens blame by commit age with the RubyMine palette |
-| `ideKit.ui.hideBreadcrumbsInRuby` | on | Hide the top breadcrumbs for Ruby files |
-| `ideKit.ui.hideBreadcrumbsInViews` | on | Hide the top breadcrumbs for Slim, Haml and ERB (the navigation bar shows the path) |
-| `ideKit.ui.hideRubyCodeLens` | on | Hide Ruby LSP "Run \| Run in terminal \| Debug" links above tests; gutter run icons keep working |
-| `ideKit.ui.panelActionsRow` | on | Panel actions (filters, run configuration, terminal buttons) on their own row under the panel tabs |
-| `ideKit.ui.popupsNearCursor` | on | Popups open next to the click or the status bar item instead of the top of the window |
-| `ideKit.ui.testRowHighlight` | on | Green rows for test files in Find in Files, Search Files and usages |
-
-- **Other patch tweaks.**
-  - The selected row in popups is styled.
-  - The merge editor gets arrows.
-  - Double-clicking a tab toggles zen mode (maximized editor).
-  - The status bar uses a RubyMine-like layout.
-- **Trailing whitespace** is trimmed on save, only on the lines you changed.
+- **Branches popup.** It opens from the branch in the status bar and lists recent, local and remote branches. It supports:
+  - Smart Checkout;
+  - new branch, rename and compare;
+  - merge and rebase, including checkout and rebase onto the current branch;
+  - pull with merge or rebase, and push;
+  - delete, which recognizes squash-merged branches.
+- **Push** (Cmd+Shift+K) and **Update Project** (Cmd+T).
+- Conflicts open in the resolver of [Changes & Shelf](#changes--shelf) when it is installed, otherwise in Source Control.
 
 ### Navigation Bar
 
-`rails-ide-kit.navbar`
+`ide-kit.navigation-bar`
 
 - Breadcrumbs of the current file and symbol sit in the status bar.
-- Clicking the crumbs opens a "Navigate to" popup right above them with every folder, the file and the symbols of the path: a symbol jumps to its code, a folder or the file is revealed in the explorer.
-- Works well together with the Core flags that hide the top breadcrumbs.
+- Clicking them opens a "Navigate to" popup with every folder, the file and the symbols of the path: a symbol jumps to its code, a folder or the file is revealed in the explorer.
+- Pairs well with the [Workbench Look](#workbench-look) settings that hide the top breadcrumbs.
 
-### Rails
+### Rails File Icons
 
-`rails-ide-kit.rails` · works best with Ruby LSP
+`ide-kit.rails-icons`
+
+- Icon theme **"IDE Kit (Atom Material Icons)"**.
+- Specs, migrations, controllers, helpers, mailers, jobs, channels, serializers, services, locales and config files get their own icons by path.
+- The theme is generated for each opened project. To rebuild it, run `IDE Kit: Refresh File Icons for Project`.
+
+### Rails I18n
+
+`ide-kit.rails-i18n`
+
+- Hover over an i18n key to see its translations.
+- Go to definition jumps to the key in `config/locales`.
+- Create or edit a translation from the editor context menu.
+
+### Rails Navigation
+
+`ide-kit.rails-navigation` · works best with Ruby LSP
 
 - **Cmd+click that understands Rails.**
   - Routes helpers (`*_path`, `*_url`) jump to `config/routes.rb`.
@@ -94,59 +140,79 @@ Install the **Rails IDE Kit** extension pack (`rails-ide-kit.rails-ide-kit`) to 
 - **Find Usages** (Alt+F7).
   - Results are grouped by file, line and code, with test files highlighted in green.
   - Usages of a scope or class method are limited to its own model: calls on other models with the same method name are skipped.
-  - One click previews a result, double click or Enter opens it, just like in [Search](#search).
 - **Go to Related** (Ctrl+Cmd+Up) and **Go to Test** (Cmd+Shift+T), with gutter icons linking controllers and views.
-- **I18n.** Hover, go to definition, and create or edit a translation from the context menu.
-- **Slim, Haml and `.js.erb`.**
-  - Ruby highlighting inside Haml and `.js.erb`.
-  - A view outline.
-  - Haml lint.
-- **File icon theme "IDE Kit (Atom Material Icons)".**
-  - Specs, migrations, controllers, helpers, mailers, jobs, channels, locales and config files get their RubyMine icons by path.
-  - The theme is generated for each opened project. To rebuild it, run `IDE Kit: Refresh File Icons for Project`.
+- The popups preview the same way as [Search Files](#search-files).
 
-### Search
+### Search Files
 
-`rails-ide-kit.search`
+`ide-kit.search-files`
 
-- **Search Files** (Shift Shift) and **Find in Files** (Cmd+Shift+F; in the selected folder when the explorer has focus).
-- These popups, plus the usages and Choose Declaration popups from [Rails](#rails), behave alike:
+- **Search Files** (Shift Shift).
+- Its popup, like those of [Find in Files](#find-in-files) and [Rails Navigation](#rails-navigation), behaves the JetBrains way:
   - one click or the arrow keys preview the result in the background, and double click or Enter opens it;
   - previews reuse one tab and never evict your open tabs;
   - clicking into the previewed file keeps you there;
   - Escape, or a click anywhere else, returns to where you started.
-- Test files get green rows (Core flag `ideKit.ui.testRowHighlight`).
 
-### VCS
+### Slim, Haml & js.erb
 
-`rails-ide-kit.vcs`
+`ide-kit.slim-haml`
 
-- **Changes view.** A RubyMine-style tree with:
-  - a commit message box (Cmd+K focuses it);
-  - rollback and diff;
-  - Add to VCS;
-  - delete with the Delete key.
-- **Shelf.** Shelve and unshelve changes, with a recycle bin.
-- **Branches popup.** It opens from the status bar and lists recent, local and remote branches. It supports:
-  - Smart Checkout;
-  - new branch, rename and compare;
-  - merge and rebase, including checkout and rebase onto the current branch;
-  - pull with merge or rebase, and push;
-  - delete, which recognizes squash-merged branches.
-- **Push** (Cmd+Shift+K) and **Update Project** (Cmd+T).
-- **Merge conflicts.** A RubyMine-like resolve flow with continue and abort for rebase, merge and cherry-pick.
-- **Test files in green** in the explorer and tabs, with their own colors for modified, added and deleted test files.
+- Ruby highlighting inside Haml filters and `.js.erb`, with template locals colored.
+- A view outline for Slim and Haml.
+- haml-lint diagnostics.
+
+### Test Folders
+
+`ide-kit.test-folders`
+
+- Test sources are green and excluded folders grey in the explorer and tabs, like test roots in JetBrains IDEs.
+- Modified, added and deleted test files get their own colors.
+- Folders come from the `folder-path-color.folders` setting: `custom1` marks test folders, `custom2` excluded ones.
+
+### Workbench Look
+
+`ide-kit.workbench-look`
+
+- **An optional workbench patch** that makes Cursor look closer to a JetBrains IDE.
+  - It is off until you agree: on first start the extension asks, or run `IDE Kit: Apply UI Patch` (it sets `ideKit.uiPatch.enabled`).
+  - It copies `ide-kit-ui.{js,css}` into Cursor's workbench folder. Because of that, Cursor may show a "your installation appears to be corrupt" notice, and a Cursor update removes the patch until the next start.
+  - Run `IDE Kit: Remove UI Patch` to undo it. Use it at your own risk.
+- **Settings.** Every tweak can be switched off under `ideKit.ui.*`, and changes apply live:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `ideKit.ui.blameColors` | on | Color GitLens blame by commit age with the RubyMine palette |
+| `ideKit.ui.hideBreadcrumbsInRuby` | on | Hide the top breadcrumbs for Ruby files |
+| `ideKit.ui.hideBreadcrumbsInViews` | on | Hide the top breadcrumbs for Slim, Haml and ERB |
+| `ideKit.ui.hideRubyCodeLens` | on | Hide Ruby LSP "Run \| Run in terminal \| Debug" links above tests; gutter run icons keep working |
+| `ideKit.ui.panelActionsRow` | on | Panel actions (filters, run configuration, terminal buttons) on their own row under the panel tabs |
+| `ideKit.ui.popupsNearCursor` | on | Popups open next to the click or the status bar item instead of the top of the window |
+| `ideKit.ui.testRowHighlight` | on | Green rows for test files in Find in Files, Search Files and usages |
+
+- **Other tweaks.**
+  - The selected row in popups is styled.
+  - The merge editor gets arrows.
+  - Double-clicking a tab toggles zen mode (maximized editor).
+  - The status bar uses a RubyMine-like layout.
+
+## Extension packs
+
+| Pack | ID | Installs |
+| --- | --- | --- |
+| IDE Kit | `ide-kit.ide-kit` | Changes & Shelf, Debug Console Scroll, Find in Files, Git Blame, Git Branches, Navigation Bar, Search Files, Test Folders, Workbench Look, plus GitLens |
+| IDE Kit for Rails | `ide-kit.ide-kit-rails` | The IDE Kit pack, plus Rails File Icons, Rails I18n, Rails Navigation, Slim, Haml & js.erb and Ruby LSP |
 
 ## Recommended setup
 
-1. Install [Ruby LSP](https://marketplace.visualstudio.com/items?itemName=Shopify.ruby-lsp) and [GitLens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens); the extension pack does this for you. Bookmarks is optional; the [keymap](#keymap) uses it for F3.
+1. Install [GitLens](https://open-vsx.org/extension/eamodio/gitlens), and [Ruby LSP](https://open-vsx.org/extension/Shopify/ruby-lsp) for Rails; the packs do this for you. Bookmarks is optional; the [keymap](#keymap) uses it for F3.
 2. Merge [`docs/recommended-settings.jsonc`](docs/recommended-settings.jsonc) into your user `settings.json`. It covers:
    - the icon theme and fonts;
    - the "goto" definition mode and the editor tab limit;
    - breadcrumbs;
    - GitLens blame in RubyMine style;
    - Ruby LSP test discovery, so run icons sit in the gutter instead of "Run | Run in terminal | Debug" lines above every test.
-3. Optionally copy [`docs/keybindings.json`](docs/keybindings.json) into your user `keybindings.json` for the [RubyMine keymap](#keymap).
+3. Optionally copy [`docs/keybindings.json`](docs/keybindings.json) into your user `keybindings.json` for the [JetBrains keymap](#keymap).
 
 ## Keymap
 
@@ -154,13 +220,14 @@ Install the **Rails IDE Kit** extension pack (`rails-ide-kit.rails-ide-kit`) to 
 
 | Keys | Action | Extension |
 | --- | --- | --- |
-| Shift Shift | Search Files | [Search](#search) |
-| Cmd+Shift+F | Find in Files (in the selected folder when the explorer has focus) | [Search](#search) |
-| Alt+F7 | Find Usages | [Rails](#rails) |
-| Cmd+click | Rails-aware go to declaration / usages | [Rails](#rails) |
-| Ctrl+Cmd+Up / Cmd+Shift+T | Go to Related / Go to Test | [Rails](#rails) |
-| Cmd+K / Cmd+Shift+K | Commit / Push | [VCS](#vcs) |
-| Cmd+T | Update Project | [VCS](#vcs) |
+| Shift Shift | Search Files | [Search Files](#search-files) |
+| Cmd+Shift+F | Find in Files (in the selected folder when the explorer has focus) | [Find in Files](#find-in-files) |
+| Alt+F7 | Find Usages | [Rails Navigation](#rails-navigation) |
+| Cmd+click | Rails-aware go to declaration / usages | [Rails Navigation](#rails-navigation) |
+| Ctrl+Cmd+Up / Cmd+Shift+T | Go to Related / Go to Test | [Rails Navigation](#rails-navigation) |
+| Cmd+K | Commit | [Changes & Shelf](#changes--shelf) |
+| Cmd+Shift+K / Cmd+T | Push / Update Project | [Git Branches](#git-branches) |
+| Cmd+Up / Cmd+Down in the Debug Console | Scroll to top / bottom | [Debug Console Scroll](#debug-console-scroll) |
 | Cmd+2 / Cmd+3 / Cmd+4 / Cmd+5 | Changes / Debug / Terminal / side panel | |
 | Cmd+6 | Git graph | |
 | Ctrl+R / Ctrl+D | Run / Debug | |
@@ -173,10 +240,10 @@ Install the **Rails IDE Kit** extension pack (`rails-ide-kit.rails-ide-kit`) to 
 
 ```sh
 ./scripts/build.sh
-for f in dist/rails-ide-kit.core-*.vsix dist/*.vsix; do cursor --install-extension "$f" --force; done
+for f in $(ls dist/*.vsix | grep -v 'ide-kit\.ide-kit') dist/ide-kit.ide-kit-0*.vsix dist/ide-kit.ide-kit-rails-*.vsix; do cursor --install-extension "$f" --force; done
 ```
 
-`scripts/build.sh` builds one `.vsix` per folder in `packages/` into `dist/`, copying the modules from `shared/` into each. Install Core first, because the others depend on it. Restart Cursor afterwards: the first start applies the UI patch and generates the project icons, and the second start shows them.
+`scripts/build.sh` builds one `.vsix` per folder in `packages/` into `dist/`, copying the modules from `shared/` into each. Install the packs last, after the extensions they list. Restart Cursor afterwards: the first start applies the workbench patch and generates the project icons, the second shows them.
 
 ## License
 
