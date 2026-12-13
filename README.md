@@ -1,8 +1,22 @@
-# RubyMine Views for Cursor
+# Rails IDE Kit
 
-A Cursor / VS Code extension for Rails developers moving from RubyMine. It brings back RubyMine's popups, views, navigation and look, so muscle memory keeps working.
+A set of Cursor / VS Code extensions for developers moving from RubyMine and other JetBrains IDEs. It brings back RubyMine-style popups, VCS views, blame, navigation bar and Rails-aware navigation, so muscle memory keeps working.
 
 Built for Cursor on macOS with Ruby LSP and GitLens. Most features also work in VS Code.
+
+## Extensions
+
+Install the **Rails IDE Kit** pack to get everything, or pick only what you need. Every extension depends on Core.
+
+| Extension | What it adds | For |
+| --- | --- | --- |
+| `rails-ide-kit.core` | Workbench UI patch, feature flags, trailing whitespace trimmed on changed lines | everyone |
+| `rails-ide-kit.search` | Search Files and Find in Files popups with background preview | everyone |
+| `rails-ide-kit.vcs` | Changes view, Shelf, branches popup, merge conflicts, Push, Update Project, VCS colors in the explorer | everyone |
+| `rails-ide-kit.blame` | Annotate with Git Blame, Select in Git Log (needs GitLens) | everyone |
+| `rails-ide-kit.navbar` | Navigation bar breadcrumbs in the status bar | everyone |
+| `rails-ide-kit.rails` | Rails Cmd+click, Find Usages, Go to Related / Test, i18n, Slim / Haml / js.erb, file icons | Rails |
+| `rails-ide-kit.rails-ide-kit` | Extension pack: all of the above plus GitLens and Ruby LSP | |
 
 > This is an independent project. It is not affiliated with, endorsed or sponsored by JetBrains s.r.o. or Anysphere, Inc. RubyMine and JetBrains are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc. The names are used only to describe compatibility and the workflow this extension imitates.
 
@@ -43,7 +57,7 @@ Built for Cursor on macOS with Ruby LSP and GitLens. Most features also work in 
 
 ## Editor
 
-- **File icon theme "RubyMine (Atom Material Icons)".**
+- **File icon theme "IDE Kit (Atom Material Icons)".**
   - Specs, migrations, controllers, helpers, mailers, jobs, channels, locales and config files get their RubyMine icons by path.
   - The theme is generated for each opened project; to rebuild it, run `IDE Kit: Refresh File Icons for Project`.
 - **Test files in green** in the explorer, tabs and search popups.
@@ -53,7 +67,7 @@ Built for Cursor on macOS with Ruby LSP and GitLens. Most features also work in 
 
 ## Workbench UI patch
 
-An optional patch styles the workbench like RubyMine. It is off until you agree: on first start the extension asks, or run `IDE Kit: Apply UI Patch` (it sets `ideKit.uiPatch.enabled`). It copies `extension/uipatch/ide-kit-ui.{js,css}` into Cursor's workbench folder, so Cursor may show a "your installation appears to be corrupt" notice, and a Cursor update removes it until the next start. Run `IDE Kit: Remove UI Patch` to undo it. Use it at your own risk.
+An optional patch styles the workbench like RubyMine. It is off until you agree: on first start the extension asks, or run `IDE Kit: Apply UI Patch` (it sets `ideKit.uiPatch.enabled`). It lives in Core and copies `packages/core/uipatch/ide-kit-ui.{js,css}` into Cursor's workbench folder, so Cursor may show a "your installation appears to be corrupt" notice, and a Cursor update removes it until the next start. Run `IDE Kit: Remove UI Patch` to undo it. Use it at your own risk.
 
 Every tweak can be switched off in Settings under `ideKit.ui.*`. Changes apply live.
 
@@ -100,10 +114,10 @@ The patch also:
 
 ```sh
 ./scripts/build.sh
-cursor --install-extension rubymine-views.vsix --force
+for f in dist/rails-ide-kit.core-*.vsix dist/*.vsix; do cursor --install-extension "$f" --force; done
 ```
 
-Restart Cursor afterwards: the first start applies the UI patch and generates the project icons, the second shows them.
+`scripts/build.sh` builds one `.vsix` per folder in `packages/` into `dist/`, copying the modules from `shared/` into each. Install Core first, the others depend on it. Restart Cursor afterwards: the first start applies the UI patch and generates the project icons, the second shows them.
 
 ## License
 
