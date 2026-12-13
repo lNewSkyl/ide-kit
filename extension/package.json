@@ -2,7 +2,7 @@
   "name": "rubymine-views",
   "displayName": "RubyMine-like view highlighting",
   "description": "HAML filters, multi-line Ruby, JS ERB and template locals colored like RubyMine",
-  "version": "0.0.51",
+  "version": "0.0.52",
   "publisher": "local",
   "engines": {
     "vscode": "^1.80.0"
