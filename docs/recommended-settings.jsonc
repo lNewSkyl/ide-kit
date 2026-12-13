@@ -9,8 +9,11 @@
   "editor.gotoLocation.multipleDefinitions": "goto",
   "[ruby]": {
     "editor.gotoLocation.multipleDefinitions": "goto",
-    "editor.gotoLocation.alternativeDefinitionCommand": ""
+    "editor.gotoLocation.alternativeDefinitionCommand": "",
+    "editor.codeLens": false
   },
+  "rubyLsp.featureFlags": { "fullTestDiscovery": true },
+  "testing.gutterEnabled": true,
 
   "workbench.editor.enablePreview": false,
   "workbench.editor.limit.enabled": true,

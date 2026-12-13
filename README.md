@@ -76,7 +76,7 @@ The patch also:
 ## Recommended setup
 
 1. Install [Ruby LSP](https://marketplace.visualstudio.com/items?itemName=Shopify.ruby-lsp) and [GitLens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens). Bookmarks is optional; it is used by F3 in the keymap.
-2. Merge [`docs/recommended-settings.jsonc`](docs/recommended-settings.jsonc) into your user `settings.json`. It covers the icon theme, fonts, the "goto" definition mode, the editor tab limit, breadcrumbs, and GitLens blame in RubyMine style.
+2. Merge [`docs/recommended-settings.jsonc`](docs/recommended-settings.jsonc) into your user `settings.json`. It covers the icon theme, fonts, the "goto" definition mode, the editor tab limit, breadcrumbs, GitLens blame in RubyMine style, and Ruby LSP test discovery with run icons in the gutter instead of "Run | Run in terminal | Debug" code lens lines above every test.
 3. Optionally copy [`docs/keybindings.json`](docs/keybindings.json) into your user `keybindings.json` for a RubyMine (macOS) keymap:
 
 | Keys | Action |
