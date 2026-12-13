@@ -274,7 +274,7 @@
   display: none !important;
 }
 
-.rm-hide-ruby-lens .monaco-editor[data-mode-id="ruby"] .codelens-decoration {
+.rm-hide-ruby-lens [data-mode-id="ruby"] .codelens-decoration {
   visibility: hidden !important;
   pointer-events: none !important;
 }
