@@ -1,0 +1,48 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "rdbg",
+      "name": "Rails server",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "command": "bin/rails",
+      "script": "server",
+      "args": ["-p", "3000"],
+      "env": { "RAILS_ENV": "development" },
+      "useBundler": false,
+      "askParameters": false,
+      "useTerminal": false
+    },
+    {
+      "type": "rdbg",
+      "name": "RSpec: current file",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "command": "bin/rspec",
+      "script": "${relativeFile}",
+      "useBundler": false,
+      "askParameters": false,
+      "useTerminal": false
+    },
+    {
+      "type": "rdbg",
+      "name": "RSpec: current line",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "command": "bin/rspec",
+      "script": "${relativeFile}:${lineNumber}",
+      "useBundler": false,
+      "askParameters": false,
+      "useTerminal": false
+    },
+    {
+      "type": "rdbg",
+      "name": "Attach to Docker",
+      "request": "attach",
+      "debugPort": "localhost:1234",
+      "localfsMap": "/app:${workspaceFolder}",
+      "nonstop": true
+    }
+  ]
+}

@@ -168,7 +168,9 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 - Test sources are green and excluded folders grey in the explorer and tabs, like test roots in JetBrains IDEs.
 - Modified, added and deleted test files get their own colors.
-- Folders come from the `folder-path-color.folders` setting: `custom1` marks test folders, `custom2` excluded ones.
+- Folders come from the `ideKit.testFolders.folders` setting: each entry has a `path` relative to the workspace root and a `kind`, `test` or `excluded`.
+  - By default `spec`, `test` and `features` are test folders, and `log`, `tmp`, `coverage`, `node_modules`, `.bundle`, `public/packs*`, `public/system` and `vendor/bundle|cache` are excluded.
+  - Until you set it, an existing `folder-path-color.folders` list is used instead (`custom1` = test, `custom2` = excluded).
 
 ### Workbench Look
 
@@ -201,18 +203,24 @@ Every extension works on its own: install only the ones you want. A few of them 
 | Pack | ID | Installs |
 | --- | --- | --- |
 | IDE Kit | `ide-kit.ide-kit` | Changes & Shelf, Debug Console Scroll, Find in Files, Git Blame, Git Branches, Navigation Bar, Search Files, Test Folders, Workbench Look, plus GitLens |
-| IDE Kit for Rails | `ide-kit.ide-kit-rails` | The IDE Kit pack, plus Rails File Icons, Rails I18n, Rails Navigation, Slim, Haml & js.erb and Ruby LSP |
+| IDE Kit for Rails | `ide-kit.ide-kit-rails` | The IDE Kit pack, plus Rails File Icons, Rails I18n, Rails Navigation, Slim, Haml & js.erb, Ruby LSP and the Haml and Slim language extensions |
 
 ## Recommended setup
 
-1. Install [GitLens](https://open-vsx.org/extension/eamodio/gitlens), and [Ruby LSP](https://open-vsx.org/extension/Shopify/ruby-lsp) for Rails; the packs do this for you. Bookmarks is optional; the [keymap](#keymap) uses it for F3.
-2. Merge [`docs/recommended-settings.jsonc`](docs/recommended-settings.jsonc) into your user `settings.json`. It covers:
-   - the icon theme and fonts;
-   - the "goto" definition mode and the editor tab limit;
-   - breadcrumbs;
-   - GitLens blame in RubyMine style;
-   - Ruby LSP test discovery, so run icons sit in the gutter instead of "Run | Run in terminal | Debug" lines above every test.
-3. Optionally copy [`docs/keybindings.json`](docs/keybindings.json) into your user `keybindings.json` for the [JetBrains keymap](#keymap).
+1. Install [GitLens](https://open-vsx.org/extension/eamodio/gitlens), and for Rails [Ruby LSP](https://open-vsx.org/extension/Shopify/ruby-lsp), [Haml](https://open-vsx.org/extension/karunamurti/haml) and [Slim](https://open-vsx.org/extension/sianglim/slim); the packs do this for you.
+2. Optional extensions used by the settings below:
+   - [One Dark Pro](https://open-vsx.org/extension/zhuangtongfa/material-theme), the base theme for the RubyMine-like colors;
+   - [Highlight](https://open-vsx.org/extension/fabiospampinato/vscode-highlight), which colors Rails DSL keywords (`has_many`, `before_action`, `validates`…);
+   - [Bookmarks](https://open-vsx.org/extension/alefragnani/Bookmarks), used by F3 in the [keymap](#keymap).
+3. Merge [`docs/recommended-settings.jsonc`](docs/recommended-settings.jsonc) into your user `settings.json`. It is grouped by topic:
+   - look and fonts: One Dark Pro with RubyMine Darcula colors for git status, the gutter, diffs, the merge editor, brackets and Ruby syntax;
+   - tabs, and double-click on a tab to maximize the editor;
+   - explorer, breadcrumbs and editor behavior;
+   - navigation and Ruby LSP test discovery, so run icons sit in the gutter instead of "Run | Run in terminal | Debug" lines above every test;
+   - Rails file associations and search excludes;
+   - version control, the merge editor and GitLens blame in RubyMine style.
+4. Optionally copy [`docs/keybindings.json`](docs/keybindings.json) into your user `keybindings.json` for the [JetBrains keymap](#keymap).
+5. For run configurations like in RubyMine (Ctrl+R / Ctrl+D), copy [`docs/launch.example.json`](docs/launch.example.json) into your project's `.vscode/launch.json`: Rails server, RSpec for the current file or line, and attaching to a debugger in Docker. It uses the [rdbg](https://open-vsx.org/extension/KoichiSasada/vscode-rdbg) debugger.
 
 ## Keymap
 

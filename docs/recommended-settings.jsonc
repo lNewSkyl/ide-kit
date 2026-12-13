@@ -1,35 +1,148 @@
 {
-  "workbench.iconTheme": "ide-kit-icons",
+  // Look: One Dark Pro with RubyMine Darcula accents (needs the One Dark Pro theme)
+  "workbench.colorTheme": "One Dark Pro",
+  "oneDarkPro.vivid": true,
+  "oneDarkPro.italic": false,
+
+  // Fonts
   "editor.fontFamily": "'JetBrains Mono', Menlo, monospace",
   "editor.fontSize": 13,
   "editor.lineHeight": 22,
+  "editor.fontWeight": "normal",
+  "editor.fontLigatures": false,
+  "editor.letterSpacing": 0,
+  "terminal.integrated.fontFamily": "'JetBrains Mono'",
+  "terminal.integrated.fontSize": 11,
+  "terminal.integrated.lineHeight": 1,
+  "debug.console.fontFamily": "'JetBrains Mono'",
+  "debug.console.fontSize": 11,
+  "debug.console.lineHeight": 15,
+  "debug.console.wordWrap": true,
+  "scm.inputFontFamily": "'JetBrains Mono'",
+  "scm.inputFontSize": 13,
+  "chat.editor.fontFamily": "'JetBrains Mono'",
+  "chat.editor.fontSize": 13,
+
+  // Explorer and file icons (Rails File Icons)
+  "workbench.iconTheme": "ide-kit-icons",
   "workbench.tree.indent": 14,
   "workbench.tree.expandMode": "doubleClick",
+  "explorer.autoReveal": true,
+  "explorer.decorations.colors": true,
+  "explorer.decorations.badges": true,
 
-  "editor.gotoLocation.multipleDefinitions": "goto",
-  "[ruby]": {
-    "editor.gotoLocation.multipleDefinitions": "goto",
-    "editor.gotoLocation.alternativeDefinitionCommand": "",
-    "editor.codeLens": false
-  },
-  "rubyLsp.featureFlags": { "fullTestDiscovery": true },
-  "testing.gutterEnabled": true,
-
+  // Tabs like in JetBrains IDEs
   "workbench.editor.enablePreview": false,
   "workbench.editor.limit.enabled": true,
   "workbench.editor.limit.value": 13,
   "workbench.editor.limit.excludeDirty": true,
+  "workbench.editor.wrapTabs": true,
+  "workbench.editor.pinnedTabsOnSeparateRow": true,
+  "workbench.editor.tabSizingFixedMinWidth": 80,
+  "workbench.editor.tabSizingFixedMaxWidth": 150,
+  "workbench.editor.focusRecentEditorAfterClose": false,
+  "workbench.editor.revealIfOpen": true,
+  "workbench.editor.closeOnFileDelete": true,
+  "workbench.editor.decorations.colors": true,
+  "workbench.editor.decorations.badges": false,
 
+  // Double-click a tab to maximize the editor (Workbench Look)
+  "workbench.editor.doubleClickTabToToggleEditorGroupSizes": "off",
+  "zenMode.fullScreen": false,
+  "zenMode.centerLayout": false,
+  "zenMode.hideLineNumbers": false,
+  "zenMode.hideStatusBar": false,
+  "zenMode.showTabs": "multiple",
+  "zenMode.silentNotifications": false,
+  "zenMode.restore": false,
+
+  // Breadcrumbs (Navigation Bar shows the path in the status bar)
   "breadcrumbs.enabled": true,
   "breadcrumbs.filePath": "off",
   "breadcrumbs.icons": false,
   "breadcrumbs.symbolPath": "on",
 
+  // Editor
+  "editor.dragAndDrop": false,
+  "editor.scrollBeyondLastLine": false,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.bracketPairColorization.independentColorPoolPerBracketType": false,
+  "editor.guides.bracketPairs": "active",
+  "editor.guides.indentation": true,
+  "editor.guides.highlightActiveIndentation": true,
+  "editor.inlayHints.enabled": "offUnlessPressed",
+  "problems.decorations.enabled": false,
   "files.trimTrailingWhitespace": false,
-  "git.decorations.enabled": false,
-  "git.blame.statusBarItem.enabled": false,
-  "git.openDiffOnClick": false,
+  "search.quickOpen.includeSymbols": true,
 
+  // Navigation and tests (Rails Navigation, Ruby LSP)
+  "editor.gotoLocation.multipleDefinitions": "goto",
+  "[ruby]": {
+    "editor.gotoLocation.alternativeDefinitionCommand": "",
+    "editor.gotoLocation.multipleDefinitions": "goto",
+    "editor.semanticHighlighting.enabled": true,
+    "editor.rulers": [
+      120
+    ],
+    "editor.codeLens": false
+  },
+  "rubyLsp.featureFlags": {
+    "fullTestDiscovery": true
+  },
+  "testing.gutterEnabled": true,
+  "testing.defaultGutterClickAction": "contextMenu",
+
+  // Rails files
+  "files.associations": {
+    "*.slim": "slim",
+    "*.haml": "haml",
+    "*.html.erb": "erb",
+    "Procfile*": "procfile",
+    ".env*": "dotenv",
+    "*.js.erb": "js-erb",
+    "*.jbuilder": "ruby",
+    "*.rabl": "ruby"
+  },
+  "emmet.includeLanguages": {
+    "erb": "html",
+    "slim": "html",
+    "haml": "html"
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/tmp": true,
+    "**/log": true,
+    "**/public/packs": true,
+    "**/public/packs-test": true,
+    "**/coverage": true,
+    "**/.ruby-lsp": true
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/tmp/**": true,
+    "**/log/**": true,
+    "**/public/packs*/**": true
+  },
+
+  // Version control (Changes & Shelf, Git Branches)
+  "git.decorations.enabled": false,
+  "git.openDiffOnClick": false,
+  "git.confirmSync": false,
+  "scm.diffDecorations": "all",
+  "diffEditor.ignoreTrimWhitespace": false,
+  "diffEditor.hideUnchangedRegions.enabled": true,
+  "mergeEditor.useWorkingCopy": true,
+  "mergeEditor.showCheckboxes": true,
+  "cursor.general.pinnedTitleActions": [
+    "ideKit.conflicts.apply",
+    "ideKit.conflicts.show"
+  ],
+
+  // Git Blame (GitLens)
+  "git.blame.statusBarItem.enabled": false,
+  "gitlens.codeLens.enabled": false,
+  "gitlens.currentLine.enabled": false,
+  "gitlens.keymap": "alternate",
   "gitlens.blame.toggleMode": "file",
   "gitlens.blame.avatars": false,
   "gitlens.blame.compact": false,
@@ -38,14 +151,300 @@
   "gitlens.blame.fontSize": 12,
   "gitlens.blame.fontFamily": "'JetBrains Mono', Menlo, monospace",
   "gitlens.blame.separateLines": false,
+  "gitlens.blame.highlight.enabled": true,
   "gitlens.blame.heatmap.enabled": true,
   "gitlens.blame.heatmap.location": "left",
   "gitlens.heatmap.hotColor": "#000000",
   "gitlens.heatmap.coldColor": "#ff0000",
   "gitlens.heatmap.ageThreshold": 180,
+  "gitlens.graph.layout": "editor",
+  "gitlens.views.commitDetails.files.layout": "tree",
+
+  // Debugger
+  "debug.internalConsoleOptions": "openOnSessionStart",
+
+  // Colors: git status, gutter, diff and merge editor as in RubyMine Darcula, GitLens blame gutter, bracket and indent guides
   "workbench.colorCustomizations": {
+    "gitDecoration.modifiedResourceForeground": "#80CBC4",
+    "gitDecoration.stageModifiedResourceForeground": "#80CBC4",
+    "gitDecoration.renamedResourceForeground": "#80CBC4",
+    "gitDecoration.addedResourceForeground": "#C3E887",
+    "gitDecoration.untrackedResourceForeground": "#F77669",
+    "gitDecoration.deletedResourceForeground": "#F77669",
+    "gitDecoration.stageDeletedResourceForeground": "#F77669",
+    "gitDecoration.conflictingResourceForeground": "#FFCB6B",
+    "gitDecoration.ignoredResourceForeground": "#4F575F",
+    "editorCodeLens.foreground": "#00000000",
     "gitlens.gutterForegroundColor": "#8b999f",
     "gitlens.gutterBackgroundColor": "#313335",
-    "gitlens.gutterUncommittedForegroundColor": "#8b999f"
+    "gitlens.gutterUncommittedForegroundColor": "#8b999f",
+    "[One Dark Pro]": {
+      "editor.foreground": "#bbbbbb",
+      "statusBar.debuggingBackground": "#21252b",
+      "statusBar.debuggingForeground": "#9da5b4",
+      "statusBar.debuggingBorder": "#cc6633",
+      "editorIndentGuide.background1": "#3b4048",
+      "editorIndentGuide.activeBackground1": "#c8bb93",
+      "editorLineNumber.foreground": "#495162",
+      "editorLineNumber.activeForeground": "#737984",
+      "editor.lineHighlightBackground": "#2c313c",
+      "editorBracketHighlight.foreground1": "#E8BA36",
+      "editorBracketHighlight.foreground2": "#54A857",
+      "editorIndentGuide.background2": "#3b4048",
+      "editorIndentGuide.activeBackground2": "#9cb59d",
+      "editorBracketHighlight.foreground3": "#359FF4",
+      "editorIndentGuide.background3": "#3b4048",
+      "editorIndentGuide.activeBackground3": "#93b3cc",
+      "editorBracketHighlight.foreground4": "#6E7ED9",
+      "editorIndentGuide.background4": "#3b4048",
+      "editorIndentGuide.activeBackground4": "#a4a9c4",
+      "editorBracketHighlight.foreground5": "#179387",
+      "editorIndentGuide.background5": "#3b4048",
+      "editorIndentGuide.activeBackground5": "#8aafab",
+      "editorBracketHighlight.foreground6": "#A5BE00",
+      "editorIndentGuide.background6": "#3b4048",
+      "editorIndentGuide.activeBackground6": "#b4bc83",
+      "editorBracketHighlight.unexpectedBracket.foreground": "#ef596f"
+    },
+    "editorGutter.addedBackground": "#89ca78",
+    "editorGutter.modifiedBackground": "#d19a66",
+    "editorGutter.deletedBackground": "#ef596f",
+    "editorOverviewRuler.addedForeground": "#89ca78",
+    "editorOverviewRuler.modifiedForeground": "#d19a66",
+    "editorOverviewRuler.deletedForeground": "#ef596f",
+    "minimapGutter.addedBackground": "#89ca78",
+    "minimapGutter.modifiedBackground": "#d19a66",
+    "minimapGutter.deletedBackground": "#ef596f",
+    "diffEditor.insertedLineBackground": "#2d4134",
+    "diffEditor.insertedTextBackground": "#41644b",
+    "diffEditor.removedLineBackground": "#353c46",
+    "diffEditor.removedTextBackground": "#4b5462",
+    "diffEditorGutter.insertedLineBackground": "#2d4134",
+    "diffEditorGutter.removedLineBackground": "#353c46",
+    "diffEditorOverview.insertedForeground": "#89ca78",
+    "diffEditorOverview.removedForeground": "#5c6370",
+    "diffEditor.diagonalFill": "#21252b",
+    "mergeEditor.conflictingLines.background": "#913a3a55",
+    "mergeEditor.conflict.unhandledFocused.border": "#ef596f",
+    "mergeEditor.conflict.unhandledUnfocused.border": "#913a3a",
+    "mergeEditor.change.background": "#2c495799",
+    "mergeEditor.change.word.background": "#3d6a80",
+    "sideBar.border": "#181a1f"
+  },
+
+  // Syntax colors closer to RubyMine for Ruby on top of One Dark Pro
+  "editor.tokenColorCustomizations": {
+    "[One Dark Pro]": {
+      "textMateRules": [
+        {
+          "name": "RubyMine: Keyword (class, def, end, true, nil, self)",
+          "scope": [
+            "keyword",
+            "constant.language.boolean.ruby",
+            "constant.language.nil.ruby",
+            "variable.language.self.ruby"
+          ],
+          "settings": {
+            "foreground": "#d55fde"
+          }
+        },
+        {
+          "name": "RubyMine: Constant / class name",
+          "scope": [
+            "entity.name.type.class.ruby",
+            "entity.name.type.module.ruby",
+            "entity.other.inherited-class.ruby",
+            "support.class.ruby",
+            "variable.other.constant.ruby",
+            "punctuation.separator.namespace.ruby"
+          ],
+          "settings": {
+            "foreground": "#d19a66"
+          }
+        },
+        {
+          "name": "RubyMine: Method call",
+          "scope": [
+            "meta.function-call.ruby entity.name.function.ruby"
+          ],
+          "settings": {
+            "foreground": "#bbbbbb"
+          }
+        },
+        {
+          "name": "RubyMine: Method declaration",
+          "scope": [
+            "meta.function.method.with-arguments.ruby entity.name.function.ruby",
+            "meta.function.method.without-arguments.ruby entity.name.function.ruby"
+          ],
+          "settings": {
+            "foreground": "#61afef"
+          }
+        },
+        {
+          "name": "RubyMine: Local variable",
+          "scope": [
+            "variable.ruby"
+          ],
+          "settings": {
+            "foreground": "#d19a66"
+          }
+        },
+        {
+          "name": "RubyMine: Parameter",
+          "scope": [
+            "variable.parameter.function.ruby",
+            "variable.other.block.ruby"
+          ],
+          "settings": {
+            "foreground": "#d19a66"
+          }
+        },
+        {
+          "name": "RubyMine: Instance / class / global variable",
+          "scope": [
+            "variable.other.readwrite.instance.ruby",
+            "variable.other.readwrite.class.ruby",
+            "variable.other.readwrite.global.ruby"
+          ],
+          "settings": {
+            "foreground": "#ef596f"
+          }
+        },
+        {
+          "name": "RubyMine: Symbol",
+          "scope": [
+            "constant.language.symbol.ruby",
+            "punctuation.definition.constant.ruby",
+            "constant.language.symbol.hashkey.ruby",
+            "punctuation.definition.constant.hashkey.ruby"
+          ],
+          "settings": {
+            "foreground": "#2bbac5"
+          }
+        },
+        {
+          "name": "RubyMine: String",
+          "scope": [
+            "string.quoted",
+            "string.unquoted.heredoc.ruby"
+          ],
+          "settings": {
+            "foreground": "#89ca78"
+          }
+        },
+        {
+          "name": "RubyMine: Number",
+          "scope": [
+            "constant.numeric.ruby"
+          ],
+          "settings": {
+            "foreground": "#d19a66"
+          }
+        },
+        {
+          "name": "RubyMine: Regexp / escape",
+          "scope": [
+            "string.regexp.ruby",
+            "constant.character.escape.ruby"
+          ],
+          "settings": {
+            "foreground": "#2bbac5"
+          }
+        },
+        {
+          "name": "RubyMine: Comment",
+          "scope": [
+            "comment",
+            "punctuation.definition.comment"
+          ],
+          "settings": {
+            "foreground": "#5c6370",
+            "fontStyle": ""
+          }
+        },
+        {
+          "name": "RubyMine views: HAML filter",
+          "scope": "keyword.other.filter.haml.rubymine",
+          "settings": {
+            "foreground": "#bbbbbb",
+            "fontStyle": "bold"
+          }
+        },
+        {
+          "name": "RubyMine views: HAML filter content",
+          "scope": [
+            "string.unquoted.filter-content.haml.rubymine",
+            "punctuation.section.interpolation.haml.rubymine"
+          ],
+          "settings": {
+            "foreground": "#e5c07b"
+          }
+        },
+        {
+          "name": "RubyMine views: ERB delimiters",
+          "scope": [
+            "punctuation.section.embedded.begin.erb",
+            "punctuation.section.embedded.end.erb"
+          ],
+          "settings": {
+            "foreground": "#e5c07b"
+          }
+        },
+        {
+          "name": "RubyMine: Operators",
+          "scope": [
+            "source.ruby keyword.operator",
+            "source.ruby punctuation.separator.method.ruby",
+            "text.slim keyword.operator",
+            "text.haml keyword.operator",
+            "text.html.erb keyword.operator",
+            "source.js.erb source.ruby keyword.operator",
+            "text.slim punctuation.section.embedded.ruby"
+          ],
+          "settings": {
+            "foreground": "#bbbbbb"
+          }
+        }
+      ]
+    }
+  },
+  "editor.semanticTokenColorCustomizations": {
+    "[One Dark Pro]": {
+      "enabled": true,
+      "rules": {
+        "variable:ruby": "#d19a66",
+        "parameter:ruby": "#d19a66",
+        "method:ruby": "#bbbbbb",
+        "variable.defaultLibrary:ruby": "#d55fde",
+        "variable:haml": "#d19a66",
+        "variable:slim": "#d19a66",
+        "variable:js-erb": "#d19a66"
+      }
+    }
+  },
+
+  // Rails DSL keywords (needs the "Highlight" extension, fabiospampinato.vscode-highlight)
+  "highlight.regexes": {
+    "^(\\s*)(accepts_nested_attributes_for|validates_numericality_of|validates_uniqueness_of|skip_forgery_protection|has_and_belongs_to_many|validates_inclusion_of|validates_presence_of|it_should_behave_like|prepend_before_action|validates_associated|after_destroy_commit|protect_from_forgery|append_before_action|after_update_commit|delegate_missing_to|shared_examples_for|validates_length_of|redirect_back_or_to|has_secure_password|after_create_commit|validates_format_of|skip_before_action|skip_around_action|skip_after_action|before_validation|has_many_attached|after_save_commit|after_initialize|has_one_attached|after_validation|has_secure_token|include_examples|class_attribute|include_context|alias_attribute|it_behaves_like|shared_examples|shared_context|validates_with|mattr_accessor|after_rollback|before_destroy|cattr_accessor|around_destroy|store_accessor|redirect_back|before_update|default_scope|around_update|around_create|has_rich_text|around_action|before_action|class_methods|before_create|helper_method|after_destroy|attr_readonly|after_action|after_commit|after_create|after_update|rescue_from|redirect_to|before_save|around_save|after_touch|belongs_to|collection|rate_limit|normalizes|after_save|after_find|background|respond_to|serialize|send_file|resources|fdescribe|xdescribe|attribute|validates|send_data|namespace|concerns|subject\\!|delegate|describe|validate|extended|has_many|included|resource|scenario|xcontext|fcontext|encrypts|subject|feature|concern|context|has_one|specify|given\\!|before|delete|render|member|helper|around|layout|match|after|patch|scope|store|given|mount|root|post|head|let\\!|enum|get|put|xit|fit|let|it)(?![\\w!?:])": {
+      "regexFlags": "gm",
+      "filterLanguageRegex": "ruby",
+      "decorations": [
+        {},
+        {
+          "color": "#61afef"
+        }
+      ]
+    },
+    "^(\\s*)([a-z_][A-Za-z0-9_]*)(?=\\s*(?:\\|\\||&&|\\*\\*|<<|>>|[-+*/%|&^])?=(?![=~>]))": {
+      "regexFlags": "gm",
+      "filterLanguageRegex": "ruby",
+      "decorations": [
+        {},
+        {
+          "color": "#d19a66"
+        }
+      ]
+    }
   }
 }
