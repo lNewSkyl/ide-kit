@@ -4,6 +4,8 @@ A Cursor / VS Code extension for Rails developers moving from RubyMine. It bring
 
 Built for Cursor on macOS with Ruby LSP and GitLens. Most features also work in VS Code.
 
+> This is an independent project. It is not affiliated with, endorsed or sponsored by JetBrains s.r.o. or Anysphere, Inc. RubyMine and JetBrains are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc. The names are used only to describe compatibility and the workflow this extension imitates.
+
 ## Navigation
 
 - **Cmd+click that understands Rails.**
@@ -51,7 +53,7 @@ Built for Cursor on macOS with Ruby LSP and GitLens. Most features also work in 
 
 ## Workbench UI patch
 
-An optional patch styles the workbench like RubyMine. On startup it copies `extension/uipatch/rubymine-ui.{js,css}` into Cursor's workbench folder. Restart Cursor after the first install. Run `RubyMine: Remove UI Patch` to undo it.
+An optional patch styles the workbench like RubyMine. It is off until you agree: on first start the extension asks, or run `RubyMine: Apply UI Patch` (it sets `rubymineViews.uiPatch.enabled`). It copies `extension/uipatch/rubymine-ui.{js,css}` into Cursor's workbench folder, so Cursor may show a "your installation appears to be corrupt" notice, and a Cursor update removes it until the next start. Run `RubyMine: Remove UI Patch` to undo it. Use it at your own risk.
 
 Every tweak can be switched off in Settings under `rubymineViews.ui.*`. Changes apply live.
 
@@ -102,3 +104,7 @@ cursor --install-extension rubymine-views.vsix --force
 ```
 
 Restart Cursor afterwards: the first start applies the UI patch and generates the project icons, the second shows them.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Bundled icons are from Atom Material Icons (MIT), see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
