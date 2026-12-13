@@ -1,0 +1,33 @@
+{
+  "scopeName": "text.haml.rubymine-injection",
+  "injectionSelector": "L:text.haml - comment - source - string - meta.tag.haml - js.haml - meta.embedded",
+  "patterns": [{ "include": "#filter" }, { "include": "#continuation" }],
+  "repository": {
+    "filter": {
+      "begin": "^(\\s*)(:(?:plain|escaped|preserve|cdata))\\s*$",
+      "beginCaptures": { "2": { "name": "keyword.other.filter.haml.rubymine" } },
+      "end": "^(?!\\1\\s+\\S|\\s*$)",
+      "contentName": "string.unquoted.filter-content.haml.rubymine",
+      "patterns": [{ "include": "#interpolation" }]
+    },
+    "interpolation": {
+      "begin": "#\\{",
+      "beginCaptures": { "0": { "name": "punctuation.section.interpolation.haml.rubymine" } },
+      "end": "\\}",
+      "endCaptures": { "0": { "name": "punctuation.section.interpolation.haml.rubymine" } },
+      "contentName": "source.ruby.embedded.haml",
+      "patterns": [{ "include": "#braces" }, { "include": "source.ruby" }]
+    },
+    "braces": {
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [{ "include": "#braces" }, { "include": "source.ruby" }]
+    },
+    "continuation": {
+      "begin": "^\\s*(?:-|==?|!=|&=|~)(?=.*[,(\\[]\\s*$)",
+      "end": "(?<=[^,(\\[\\s])\\s*$|^\\s*$",
+      "contentName": "source.ruby.embedded.haml",
+      "patterns": [{ "include": "source.ruby" }]
+    }
+  }
+}
