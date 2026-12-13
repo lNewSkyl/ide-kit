@@ -15,7 +15,7 @@ for dir in packages/*/; do
   [ -f "$dir/icon-theme.base.json" ] && cp "$dir/icon-theme.base.json" "$stage/extension/ide-kit-icon-theme.json"
   node "$ROOT/scripts/manifest.js" "$stage/extension/package.json" "$stage"
   file=$(node -p "const p=require('$ROOT/$dir/package.json'); p.publisher+'.'+p.name+'-'+p.version+'.vsix'")
-  (cd "$stage" && zip -qr "$ROOT/dist/$file" extension.vsixmanifest '[Content_Types].xml' extension)
+  (cd "$stage" && zip -qrX -D "$ROOT/dist/$file" extension.vsixmanifest '[Content_Types].xml' extension)
   echo "Built dist/$file"
 done
 rm -rf dist/stage
