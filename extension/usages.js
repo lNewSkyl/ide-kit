@@ -2,6 +2,7 @@ const vscode = require('vscode');
 const fs = require('fs');
 const path = require('path');
 const cp = require('child_process');
+const previewTabs = require('./previewtabs');
 
 const WORD = /[A-Za-z_][A-Za-z0-9_]*[?!]?/;
 const GLOBS = ['*.rb', '*.rake', '*.slim', '*.haml', '*.erb', '*.jbuilder', '*.builder', '*.ru'];
@@ -184,20 +185,22 @@ function pick(title, items, len, onCancel) {
     previewed = true;
     const a = new vscode.Position(item.hit.line, item.hit.col);
     try {
-      const ed = await vscode.window.showTextDocument(vscode.Uri.file(item.hit.file), { preview: true, preserveFocus: true, selection: new vscode.Selection(a, a.translate(0, len)) });
-      ed.revealRange(new vscode.Range(a, a), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
+      const uri = vscode.Uri.file(item.hit.file);
+      const ed = await previewTabs.show(uri, () => vscode.window.showTextDocument(uri, { preview: true, preserveFocus: true, selection: new vscode.Selection(a, a.translate(0, len)) }));
+      if (ed) ed.revealRange(new vscode.Range(a, a), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
     } catch {}
   });
   qp.onDidAccept(async () => {
     const item = qp.activeItems[0];
     if (!item || !item.hit) return;
     if (Date.now() - activeAt < 50 && Date.now() - shownAt > 200) return;
-    accepted = true;
+    accepted = vscode.Uri.file(item.hit.file);
     qp.hide();
     await open(item.hit, len);
   });
   qp.onDidHide(async () => {
     qp.dispose();
+    await previewTabs.end(accepted || null);
     if (accepted) return;
     if (onCancel) return onCancel();
     if (previewed && back) {

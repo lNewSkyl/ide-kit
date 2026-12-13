@@ -2,6 +2,7 @@ const vscode = require('vscode');
 const cp = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const previewTabs = require('./previewtabs');
 
 const RG_CANDIDATES = ['/opt/homebrew/bin/rg', '/usr/local/bin/rg', path.join(vscode.env.appRoot, 'node_modules/@cursor/ripgrep-darwin-arm64/bin/rg'), path.join(vscode.env.appRoot, 'node_modules/@vscode/ripgrep/bin/rg')];
 const EXCLUDE = ['.git', 'node_modules', 'log', 'tmp', 'coverage', 'js-coverage', '.bundle', 'vendor/bundle', 'vendor/cache', 'public/packs', 'public/packs-test', 'public/system', '*.lock'];
@@ -95,7 +96,8 @@ async function preview(item) {
   const { line, col, len } = item.result;
   const range = new vscode.Range(line, col, line, col + len);
   try {
-    const editor = await vscode.window.showTextDocument(item.uri, { preview: true, preserveFocus: true, selection: range });
+    const editor = await previewTabs.show(item.uri, () => vscode.window.showTextDocument(item.uri, { preview: true, preserveFocus: true, selection: range }));
+    if (!editor) return;
     editor.setDecorations(highlight, [range]);
     editor.revealRange(range, vscode.TextEditorRevealType.InCenterIfOutsideViewport);
   } catch {}
@@ -117,6 +119,7 @@ async function findInFiles(resource) {
   const origin = vscode.window.activeTextEditor;
   const selected = origin && !origin.selection.isEmpty && origin.selection.isSingleLine ? origin.document.getText(origin.selection) : '';
 
+  let accepted = null;
   const qp = vscode.window.createQuickPick();
   qp.matchOnDescription = false;
   qp.matchOnDetail = false;
@@ -171,6 +174,7 @@ async function findInFiles(resource) {
     const item = qp.activeItems[0];
     if (!item || !item.result) return;
     if (Date.now() - activeAt < 50) return;
+    accepted = item.uri;
     qp.hide();
     const { line, col, len } = item.result;
     const range = new vscode.Range(line, col, line, col + len);
@@ -181,6 +185,7 @@ async function findInFiles(resource) {
     if (search) search.kill();
     clearHighlights();
     qp.dispose();
+    previewTabs.end(accepted);
   });
   qp.show();
   if (qp.value) run();

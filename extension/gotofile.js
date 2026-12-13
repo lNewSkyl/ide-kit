@@ -1,6 +1,7 @@
 const vscode = require('vscode');
 const cp = require('child_process');
 const path = require('path');
+const previewTabs = require('./previewtabs');
 const { rgPath } = require('./findinfiles');
 
 function listFiles(root) {
@@ -55,6 +56,7 @@ async function goToFile() {
   const recent = recentFiles(root).map((rel) => toItem(root, rel));
   let all = null;
   let activeAt = 0;
+  let accepted = null;
   let shown = vscode.window.activeTextEditor && vscode.window.activeTextEditor.document.uri.toString();
   const refresh = () => {
     if (!qp.value) qp.items = recent.length ? [{ label: 'Recent Files', kind: vscode.QuickPickItemKind.Separator }, ...recent] : [];
@@ -66,16 +68,20 @@ async function goToFile() {
     const item = items[0];
     if (!item || !item.uri || item.uri.toString() === shown) return;
     shown = item.uri.toString();
-    show(item.uri, true);
+    previewTabs.show(item.uri, () => show(item.uri, true));
   });
   qp.onDidAccept(async () => {
     const item = qp.activeItems[0];
     if (!item || !item.uri) return;
     if (Date.now() - activeAt < 50) return;
+    accepted = item.uri;
     qp.hide();
     await show(item.uri, false);
   });
-  qp.onDidHide(() => qp.dispose());
+  qp.onDidHide(() => {
+    qp.dispose();
+    previewTabs.end(accepted);
+  });
   refresh();
   qp.busy = true;
   qp.show();
