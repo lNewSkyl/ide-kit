@@ -281,7 +281,7 @@ function pick(title, items, len, onCancel) {
   qp.show();
 }
 
-async function showUsages() {
+async function showUsages(ready) {
   const ed = vscode.window.activeTextEditor;
   if (!ed) return;
   const folder = vscode.workspace.getWorkspaceFolder(ed.document.uri);
@@ -291,6 +291,7 @@ async function showUsages() {
   if (!sym) return;
   const here = (h) => h.file === ed.document.uri.fsPath && h.line === sym.range.start.line && h.col === sym.range.start.character;
   const hits = (await find(root, sym, ed.document.uri.fsPath, ed.document)).filter((h) => !here(h));
+  if (ready && typeof ready.then === 'function') await ready;
   if (hits.length === 1) {
     await open(hits[0], sym.name.length);
     return;
@@ -371,6 +372,20 @@ function moved(origin) {
   return !!cur && (cur.document.uri.toString() !== origin.uri || cur.selection.active.line !== origin.line);
 }
 
+function landed(ed, range, ms) {
+  const at = () => ed.selection.start.isEqual(range.start) && ed.selection.end.isEqual(range.end);
+  if (at()) return new Promise((r) => setTimeout(r, 60));
+  return new Promise((resolve) => {
+    const subs = [];
+    const done = () => { subs.forEach((d) => d.dispose()); clearTimeout(timer); setTimeout(resolve, 60); };
+    subs.push(
+      vscode.window.onDidChangeTextEditorSelection((e) => { if (e.textEditor === ed && at()) done(); }),
+      vscode.window.onDidChangeActiveTextEditor((e) => { if (e !== ed) done(); }),
+    );
+    const timer = setTimeout(done, ms);
+  });
+}
+
 function settle(origin) {
   if (moved(origin)) return new Promise((r) => setTimeout(r, 60));
   return new Promise((resolve) => {
@@ -388,7 +403,7 @@ async function cmdClick() {
   const doc = ed.document;
   const pos = ed.selection.active;
   const sym = doc.languageId === 'ruby' ? symbolAt(doc, pos) : null;
-  if (sym && sym.decl) return showUsages();
+  if (sym && sym.decl) return showUsages(landed(ed, sym.range, 4000));
   const range = doc.getWordRangeAtPosition(pos, WORD);
   if (!range) return;
   const folder = vscode.workspace.getWorkspaceFolder(doc.uri);
