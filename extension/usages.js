@@ -1,0 +1,340 @@
+const vscode = require('vscode');
+const fs = require('fs');
+const path = require('path');
+const cp = require('child_process');
+
+const WORD = /[A-Za-z_][A-Za-z0-9_]*[?!]?/;
+const GLOBS = ['*.rb', '*.rake', '*.slim', '*.haml', '*.erb', '*.jbuilder', '*.builder', '*.ru'];
+const EXCLUDE = ['!db/**', '!tmp/**', '!log/**', '!node_modules/**', '!public/**', '!coverage/**', '!vendor/**', '!.git/**', '!.ruby-lsp/**', '!storage/**'];
+const LIMIT = 2000;
+
+function rgPath() {
+  const base = vscode.env.appRoot;
+  const candidates = [
+    path.join(base, 'node_modules/@cursor/ripgrep-darwin-arm64/bin/rg'),
+    path.join(base, 'node_modules/@vscode/ripgrep/bin/rg'),
+    path.join(base, 'node_modules.asar.unpacked/@vscode/ripgrep/bin/rg'),
+  ];
+  return candidates.find((p) => fs.existsSync(p)) || 'rg';
+}
+
+function escape(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function rg(root, pattern, paths = ['.']) {
+  const args = ['--json', '-P', '--no-config', '--max-columns', '400', '--max-count', '200'];
+  for (const g of [...GLOBS, ...EXCLUDE]) args.push('-g', g);
+  args.push('-e', pattern, '--', ...paths);
+  return new Promise((resolve) => {
+    cp.execFile(rgPath(), args, { cwd: root, maxBuffer: 256 * 1024 * 1024 }, (err, stdout) => {
+      const out = [];
+      for (const line of (stdout || '').split('\n')) {
+        if (!line.startsWith('{"type":"match"')) continue;
+        const m = JSON.parse(line).data;
+        const text = m.lines.text || '';
+        for (const sub of m.submatches) {
+          const before = Buffer.from(text).subarray(0, sub.start).toString();
+          out.push({ file: path.join(root, m.path.text), line: m.line_number - 1, col: before.length, text: text.replace(/\r?\n$/, ''), before });
+        }
+      }
+      resolve(out);
+    });
+  });
+}
+
+function namespaceAt(doc, line) {
+  const chain = [];
+  let indent = Infinity;
+  for (let i = line; i >= 0; i -= 1) {
+    const m = /^(\s*)(?:class|module)\s+([A-Z][\w:]*)/.exec(doc.lineAt(i).text);
+    if (m && m[1].length < indent) {
+      indent = m[1].length;
+      chain.unshift(...m[2].split('::'));
+      if (indent === 0) break;
+    }
+  }
+  return chain;
+}
+
+function symbolAt(doc, pos) {
+  const range = doc.getWordRangeAtPosition(pos, WORD);
+  if (!range) return null;
+  const name = doc.getText(range);
+  const text = doc.lineAt(pos.line).text;
+  const before = text.slice(0, range.start.character);
+  if (/^[A-Z]/.test(name)) {
+    const decl = /^\s*(?:class|module)\s+([A-Z][\w:]*)$/.exec(before + name);
+    let chain;
+    if (decl) {
+      chain = namespaceAt(doc, pos.line);
+    } else {
+      const q = /((?:[A-Z]\w*::)*)$/.exec(before)[1];
+      chain = [...q.split('::').filter(Boolean), name];
+    }
+    return { kind: 'const', name, chain, range, decl: !!decl };
+  }
+  const decl = /^\s*def\s+(?:self\.)?$/.test(before);
+  return { kind: 'method', name, range, decl };
+}
+
+function constOk(hit, sym) {
+  if (/^\s*(?:class|module)\s+$/.test(hit.before.replace(/(?:[A-Z]\w*::)*$/, ''))) return false;
+  const q = /((?:[A-Z]\w*::)*)$/.exec(hit.before)[1].split('::').filter(Boolean);
+  if (!q.length) return true;
+  const want = [...q, sym.name];
+  const chain = sym.chain;
+  if (want.length > chain.length) return false;
+  return want.every((p, i) => chain[chain.length - want.length + i] === p);
+}
+
+function methodOk(hit) {
+  return !/(?:^|[^\w])def\s+(?:self\.)?$/.test(hit.before) && !/^\s*#/.test(hit.text);
+}
+
+async function methodScope(root, file, doc) {
+  const rel = path.relative(root, file).split(path.sep).join('/');
+  const m = /^app\/controllers\/(.+)_controller\.rb$/.exec(rel);
+  if (!m || /^(application|concerns\/)/.test(m[1]) || !doc) return ['.'];
+  const chain = namespaceAt(doc, 0);
+  const klass = chain[chain.length - 1];
+  const scope = [rel, `app/views/${m[1]}`, `spec/controllers/${m[1]}_controller_spec.rb`, `spec/requests/${m[1]}`, `spec/requests/${m[1]}_spec.rb`];
+  if (klass) {
+    const subs = await rg(root, `<\\s*(?:\\w+::)*${escape(klass)}\\b`, ['app/controllers']);
+    for (const h of subs) {
+      const r = path.relative(root, h.file).split(path.sep).join('/');
+      scope.push(r);
+      const s = /^app\/controllers\/(.+)_controller\.rb$/.exec(r);
+      if (s) scope.push(`app/views/${s[1]}`, `spec/controllers/${s[1]}_controller_spec.rb`);
+    }
+  }
+  return [...new Set(scope)].filter((p) => fs.existsSync(path.join(root, p)));
+}
+
+async function find(root, sym, file, doc) {
+  const n = escape(sym.name);
+  const pattern = sym.kind === 'const' ? `(?<![\\w])${n}(?![\\w])` : `(?<![\\w@$])${n}(?![\\w?!])`;
+  const paths = sym.kind === 'method' && file ? await methodScope(root, file, doc) : ['.'];
+  const hits = await rg(root, pattern, paths);
+  return hits.filter((h) => (sym.kind === 'const' ? constOk(h, sym) : methodOk(h)));
+}
+
+function isTest(file) {
+  return /(^|\/)(spec|test)\//.test(file);
+}
+
+async function open(hit, len) {
+  const doc = await vscode.workspace.openTextDocument(vscode.Uri.file(hit.file));
+  const ed = await vscode.window.showTextDocument(doc, { preview: false });
+  const a = new vscode.Position(hit.line, hit.col);
+  ed.selection = new vscode.Selection(a, a.translate(0, len));
+  ed.revealRange(new vscode.Range(a, a), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
+}
+
+const TEST_MARK = '\u200b';
+
+function header(doc, sym, rel) {
+  if (sym.kind === 'const') {
+    const kind = sym.decl ? (/^\s*module\b/.test(doc.lineAt(sym.range.start.line).text) ? 'Module' : 'Class') : 'Class';
+    return `${kind} ${sym.chain.join('::')}`;
+  }
+  if (!sym.decl) return `Method ${sym.name}`;
+  const owner = namespaceAt(doc, sym.range.start.line).join('::');
+  return `Method ${sym.name} (${owner ? owner + ' in ' : ''}${rel(doc.uri.fsPath)})`;
+}
+
+function usageItems(hits, root, len) {
+  const rel = (f) => path.relative(root, f);
+  const width = String(Math.max(...hits.map((h) => h.line + 1))).length;
+  return hits.map((h) => {
+    const code = h.text.replace(/^\s+/, '');
+    const shift = h.text.length - code.length;
+    const num = String(h.line + 1).padEnd(width + 3, ' ');
+    const start = num.length + Math.max(0, h.col - shift);
+    const text = num + (code.length > 200 ? code.slice(0, 200) + '…' : code);
+    return {
+      label: path.basename(h.file),
+      description: text + (isTest(h.file) ? TEST_MARK : ''),
+      iconPath: vscode.ThemeIcon.File,
+      resourceUri: vscode.Uri.file(h.file),
+      highlights: { description: [[start, Math.min(text.length, start + len)]] },
+      tooltip: rel(h.file),
+      hit: h,
+    };
+  });
+}
+
+function pick(title, items, len, onCancel) {
+  const origin = vscode.window.activeTextEditor;
+  const back = origin ? { uri: origin.document.uri, sel: origin.selection } : null;
+  const qp = vscode.window.createQuickPick();
+  qp.title = title;
+  qp.placeholder = 'Filter by text or file name';
+  qp.matchOnDescription = true;
+  qp.sortByLabel = false;
+  qp.items = items;
+  let accepted = false;
+  let previewed = false;
+  let activeAt = 0;
+  const shownAt = Date.now();
+  qp.onDidChangeActive(async (sel) => {
+    activeAt = Date.now();
+    const item = sel[0];
+    if (!item || !item.hit || Date.now() - shownAt < 200) return;
+    previewed = true;
+    const a = new vscode.Position(item.hit.line, item.hit.col);
+    try {
+      const ed = await vscode.window.showTextDocument(vscode.Uri.file(item.hit.file), { preview: true, preserveFocus: true, selection: new vscode.Selection(a, a.translate(0, len)) });
+      ed.revealRange(new vscode.Range(a, a), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
+    } catch {}
+  });
+  qp.onDidAccept(async () => {
+    const item = qp.activeItems[0];
+    if (!item || !item.hit) return;
+    if (Date.now() - activeAt < 50 && Date.now() - shownAt > 200) return;
+    accepted = true;
+    qp.hide();
+    await open(item.hit, len);
+  });
+  qp.onDidHide(async () => {
+    qp.dispose();
+    if (accepted) return;
+    if (onCancel) return onCancel();
+    if (previewed && back) {
+      const ed = await vscode.window.showTextDocument(back.uri, { preview: false, selection: back.sel });
+      ed.revealRange(back.sel, vscode.TextEditorRevealType.InCenterIfOutsideViewport);
+    }
+  });
+  qp.show();
+}
+
+async function showUsages() {
+  const ed = vscode.window.activeTextEditor;
+  if (!ed) return;
+  const folder = vscode.workspace.getWorkspaceFolder(ed.document.uri);
+  if (!folder) return;
+  const root = folder.uri.fsPath;
+  const sym = symbolAt(ed.document, ed.selection.active);
+  if (!sym) return;
+  const here = (h) => h.file === ed.document.uri.fsPath && h.line === sym.range.start.line && h.col === sym.range.start.character;
+  const hits = (await find(root, sym, ed.document.uri.fsPath, ed.document)).filter((h) => !here(h));
+  if (hits.length === 1) {
+    await open(hits[0], sym.name.length);
+    return;
+  }
+  if (!hits.length) {
+    vscode.window.setStatusBarMessage(`No usages of ${sym.name} found`, 4000);
+    return;
+  }
+  hits.sort((a, b) => isTest(a.file) - isTest(b.file) || a.file.localeCompare(b.file) || a.line - b.line);
+  const rel = (f) => path.relative(root, f);
+  pick(`${header(ed.document, sym, rel)}   ${hits.length} usage${hits.length === 1 ? '' : 's'}`, usageItems(hits.slice(0, LIMIT), root, sym.name.length), sym.name.length);
+}
+
+function lineOf(file, line, cache) {
+  if (!cache.has(file)) {
+    let lines = [];
+    try { lines = fs.readFileSync(file, 'utf8').split('\n'); } catch {}
+    cache.set(file, lines);
+  }
+  return cache.get(file)[line] || '';
+}
+
+function receiverModel(doc, range) {
+  const before = doc.lineAt(range.start.line).text.slice(0, range.start.character);
+  const m = /(@?[A-Za-z_]\w*[?!]?)\s*&?\.\s*$/.exec(before);
+  if (!m) return null;
+  return m[1].replace(/^@+/, '').replace(/^current_/, '').replace(/[?!]$/, '');
+}
+
+function preferred(root, hits, model) {
+  if (!model) return [];
+  const file = path.join(root, 'app/models', `${model}.rb`);
+  let src = '';
+  try { src = fs.readFileSync(file, 'utf8'); } catch { return []; }
+  const mods = new Set([...src.matchAll(/^\s*(?:include|extend|prepend)\s+([\w:]+)/gm)].map((m) => m[1].split('::').pop()));
+  const camel = (f) => path.basename(f, '.rb').split('_').map((p) => p[0].toUpperCase() + p.slice(1)).join('');
+  return hits.filter((h) => h.file === file || (mods.has(camel(h.file)) && /\/concerns\//.test(h.file)));
+}
+
+function moved(origin) {
+  const cur = vscode.window.activeTextEditor;
+  return !!cur && (cur.document.uri.toString() !== origin.uri || cur.selection.active.line !== origin.line);
+}
+
+function settle(origin) {
+  if (moved(origin)) return new Promise((r) => setTimeout(r, 60));
+  return new Promise((resolve) => {
+    const subs = [];
+    const done = () => { subs.forEach((d) => d.dispose()); clearTimeout(timer); setTimeout(resolve, 60); };
+    const check = () => { if (moved(origin)) done(); };
+    subs.push(vscode.window.onDidChangeActiveTextEditor(check), vscode.window.onDidChangeTextEditorSelection(check));
+    const timer = setTimeout(done, 1500);
+  });
+}
+
+async function cmdClick() {
+  const ed = vscode.window.activeTextEditor;
+  if (!ed) return;
+  const doc = ed.document;
+  const pos = ed.selection.active;
+  const sym = doc.languageId === 'ruby' ? symbolAt(doc, pos) : null;
+  if (sym && sym.decl) return showUsages();
+  const range = doc.getWordRangeAtPosition(pos, WORD);
+  if (!range) return;
+  const folder = vscode.workspace.getWorkspaceFolder(doc.uri);
+  const root = folder ? folder.uri.fsPath : path.dirname(doc.uri.fsPath);
+  const origin = { uri: doc.uri.toString(), line: pos.line };
+  const rel = await require('./navigate').relationTarget(doc, pos).catch(() => null);
+  if (rel && rel.length === 1) {
+    await settle(origin);
+    const t = rel[0];
+    const cur = vscode.window.activeTextEditor;
+    if (!cur || cur.document.uri.fsPath !== t.uri.fsPath || cur.selection.active.line !== t.range.line) {
+      await open({ file: t.uri.fsPath, line: t.range.line, col: t.range.character }, 0);
+    }
+    return;
+  }
+  const res = (await vscode.commands.executeCommand('vscode.executeDefinitionProvider', doc.uri, pos)) || [];
+  const seen = new Set();
+  const cache = new Map();
+  const hits = [];
+  for (const l of res) {
+    const uri = l.targetUri || l.uri;
+    const r = l.targetSelectionRange || l.targetRange || l.range;
+    if (!uri || uri.scheme !== 'file' || !r) continue;
+    const key = `${uri.fsPath}:${r.start.line}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    hits.push({ file: uri.fsPath, line: r.start.line, col: r.start.character, text: lineOf(uri.fsPath, r.start.line, cache) });
+  }
+  if (hits.length < 2) return;
+  await settle(origin);
+  const name = doc.getText(range);
+  const best = preferred(root, hits, receiverModel(doc, range));
+  if (best.length === 1) {
+    await open(best[0], 0);
+    return;
+  }
+  const back = async () => {
+    if (!moved(origin)) return;
+    const ed = await vscode.window.showTextDocument(doc.uri, { preview: false, selection: new vscode.Selection(pos, pos) });
+    ed.revealRange(new vscode.Range(pos, pos), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
+  };
+  const rank = new Set(best);
+  hits.sort((a, b) => rank.has(b) - rank.has(a) || isTest(a.file) - isTest(b.file) || a.file.localeCompare(b.file) || a.line - b.line);
+  for (const h of hits) {
+    const i = h.text.indexOf(name, Math.max(0, h.col - 1));
+    if (i >= 0) h.col = i;
+  }
+  pick(`Choose Declaration of ${name}   ${hits.length} results`, usageItems(hits, root, name.length), 0, back);
+}
+
+function activate(context) {
+  context.subscriptions.push(
+    vscode.commands.registerCommand('rubymineViews.usages', showUsages),
+    vscode.commands.registerCommand('rubymineViews.cmdClick', cmdClick),
+  );
+}
+
+module.exports = { activate, symbolAt, find, constOk, namespaceAt, TEST_MARK };
