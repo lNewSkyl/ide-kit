@@ -1,0 +1,280 @@
+.explorer-folders-view .monaco-list-row.rm-test-row:not(.selected) {
+  background-color: #293a24;
+}
+.explorer-folders-view .monaco-list-row.rm-test-row:not(.selected):hover {
+  background-color: #304529;
+}
+.explorer-folders-view .monaco-list-row.rm-plain .monaco-icon-label .label-name {
+  color: var(--vscode-sideBar-foreground, var(--vscode-foreground)) !important;
+}
+.explorer-folders-view .monaco-list-row.rm-excl-row:not(.selected) {
+  background-color: #3d3026;
+}
+.explorer-folders-view .monaco-list-row.rm-excl-row:not(.selected):hover {
+  background-color: #463829;
+}
+.tabs-container .tab.rm-plain-tab .monaco-icon-label .label-name {
+  color: var(--vscode-tab-inactiveForeground) !important;
+}
+.tabs-container .tab.rm-plain-tab.active .monaco-icon-label .label-name {
+  color: var(--vscode-tab-activeForeground) !important;
+}
+.tabs-container .tab.rm-test-tab {
+  background-color: #293a24 !important;
+}
+.tabs-container .tab.rm-test-tab:hover {
+  background-color: #304529 !important;
+}
+.tabs-container .tab.rm-test-tab.active {
+  background-color: #33492d !important;
+}
+.tabs-container .tab.rm-excl-tab {
+  background-color: #3d3026 !important;
+}
+.tabs-container .tab.rm-excl-tab:hover {
+  background-color: #463829 !important;
+}
+.tabs-container .tab.rm-excl-tab.active {
+  background-color: #4a3a2c !important;
+}
+.part.statusbar [id="eamodio.gitlens.gitlens.blame"] {
+  order: -1;
+}
+.part.statusbar [id="jjju.claude-codex-usage-monitor.claudeCodexUsage.claude"] {
+  order: -2;
+}
+.part.statusbar [id="jjju.claude-codex-usage-monitor.claudeCodexUsage.codex"] {
+  order: -3;
+}
+.part.statusbar [id^="status.languageStatus"] {
+  order: -4;
+}
+.part.statusbar [id="status.editor.mode"] {
+  order: -5;
+}
+.part.statusbar [id="status.notifications"] {
+  order: -6;
+}
+.part.statusbar [id$=".rubymineViews.crumbs"] {
+  position: absolute !important;
+  left: var(--rm-crumbs-left, 0px);
+  max-width: var(--rm-crumbs-max, 600px) !important;
+  padding-left: 0 !important;
+  overflow: hidden;
+}
+.part.statusbar [id$=".rubymineViews.crumbs"] .statusbar-item-label {
+  margin-left: 0 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.quick-input-widget.rm-find .quick-input-list .monaco-icon-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.quick-input-widget.rm-find .quick-input-list .monaco-icon-label-container {
+  display: flex !important;
+  width: 100%;
+}
+.quick-input-widget.rm-find .quick-input-list .monaco-icon-name-container {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.quick-input-widget.rm-find .quick-input-list .monaco-icon-description-container {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding-left: 16px;
+}
+.quick-input-widget.rm-find .quick-input-list .label-description {
+  opacity: 0.6;
+}
+
+.merge-editor .code-view.rm-in-left>.container{flex-direction:row-reverse}
+.merge-editor .code-view.rm-in-left .merge-accept-gutter-marker{margin-left:0;width:24px}
+.merge-editor .code-view.rm-in-left .merge-accept-gutter-marker .background{left:2px;transform:scaleX(-1)}
+.merge-editor .code-view.rm-in-left .merge-accept-gutter-marker .checkbox{left:2px}
+.merge-editor .code-view.rm-in-left .accept-conflict-group[aria-checked="false"],.merge-editor .code-view.rm-in-right .accept-conflict-group[aria-checked="false"]{background:var(--vscode-editor-background)!important;border-color:transparent!important;color:var(--vscode-editor-foreground)!important;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.merge-editor .code-view.rm-in-left .accept-conflict-group[aria-checked="false"]:hover,.merge-editor .code-view.rm-in-right .accept-conflict-group[aria-checked="false"]:hover{background:var(--vscode-toolbar-hoverBackground)!important}
+.merge-editor .code-view.rm-in-left .accept-conflict-group[aria-checked="false"]::before,.merge-editor .code-view.rm-in-right .accept-conflict-group[aria-checked="false"]::before{font:600 17px/16px -apple-system,BlinkMacSystemFont,sans-serif!important;width:16px;height:16px;text-align:center}
+.merge-editor .code-view.rm-in-left .accept-conflict-group[aria-checked="false"]::before{content:"\00bb"!important}
+.merge-editor .code-view.rm-in-right .accept-conflict-group[aria-checked="false"]::before{content:"\00ab"!important}
+
+.quick-input-widget.rm-popup {
+  top: var(--rm-top) !important;
+  left: var(--rm-left) !important;
+  width: var(--rm-width) !important;
+  margin-left: 0 !important;
+  transform: none !important;
+}
+
+.quick-input-widget.rm-compact .quick-input-header {
+  height: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+}
+.quick-input-widget.rm-compact .quick-input-title {
+  padding-bottom: 4px !important;
+}
+
+.monaco-workbench .part.panel > .composite.title {
+  overflow: visible !important;
+  position: relative;
+  z-index: 30;
+}
+.monaco-workbench .part.panel > .composite.title > .global-actions {
+  margin-left: auto !important;
+}
+.monaco-workbench .part.panel > .composite.title > .title-actions {
+  position: absolute !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  background: var(--vscode-panel-background, var(--vscode-sideBar-background));
+}
+html:not(.rm-panel-row) .monaco-workbench .part.panel > .composite.title > .title-actions {
+  top: 100%;
+  right: 0;
+  height: 24px;
+  padding: 0 6px;
+  border-left: 1px solid var(--vscode-panel-border, var(--vscode-widget-border));
+  border-bottom: 1px solid var(--vscode-panel-border, var(--vscode-widget-border));
+  border-bottom-left-radius: 5px;
+}
+.rm-panel-row .monaco-workbench .part.panel > .composite.title {
+  height: 61px !important;
+  align-items: flex-start !important;
+}
+.rm-panel-row .monaco-workbench .part.panel > .composite.title > :not(.title-actions) {
+  height: 35px !important;
+}
+.rm-panel-row .monaco-workbench .part.panel > .composite.title > .title-actions {
+  top: 35px;
+  left: 0;
+  right: 0;
+  height: 26px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--vscode-panel-border, var(--vscode-widget-border));
+}
+.monaco-workbench .part.panel > .composite.title > .title-actions .actions-container {
+  display: block !important;
+  white-space: nowrap;
+  height: auto !important;
+}
+.monaco-workbench .part.panel > .composite.title > .title-actions .actions-container > .action-item {
+  display: inline !important;
+}
+.monaco-workbench .part.panel > .composite.title > .title-actions .actions-container > .action-item > * {
+  display: inline-flex !important;
+  vertical-align: middle;
+}
+
+.quick-input-widget .quick-input-list .monaco-list-row.rm-test-qp:not(.focused):not(.selected) {
+  background-color: #293a24 !important;
+}
+.quick-input-widget .quick-input-list .monaco-list-row.rm-test-qp:not(.focused):not(.selected):hover {
+  background-color: #304529 !important;
+}
+.quick-input-widget.rm-usages .quick-input-title {
+  justify-content: flex-start;
+  text-align: left;
+  font-weight: 600;
+  padding: 6px 12px 4px !important;
+}
+.quick-input-widget.rm-usages .quick-input-list .monaco-list-row {
+  border-radius: 0 !important;
+}
+.quick-input-widget.rm-usages .quick-input-list .monaco-icon-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.quick-input-widget.rm-usages .quick-input-list .monaco-icon-label-container {
+  display: flex !important;
+  width: 100%;
+}
+.quick-input-widget.rm-usages .quick-input-list .monaco-icon-name-container {
+  flex: 0 0 230px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.quick-input-widget.rm-usages .quick-input-list .monaco-icon-description-container {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-left: 12px;
+}
+.quick-input-widget.rm-usages .quick-input-list .label-description {
+  opacity: 1 !important;
+  margin-left: 0 !important;
+  white-space: pre;
+  font-family: var(--vscode-editor-font-family);
+  font-size: 12px;
+  color: var(--vscode-foreground);
+}
+.quick-input-widget.rm-usages .quick-input-list .label-description .highlight {
+  font-weight: 700;
+  color: inherit !important;
+}
+
+.monaco-editor .view-line .rm-heat-b::before,
+.monaco-editor .view-line .rm-heat-s {
+  background-color: var(--rm-heat) !important;
+  border-color: transparent !important;
+}
+.quick-input-widget .quick-input-list .monaco-list-row.rm-test-qp.focused,
+.quick-input-widget .quick-input-list .monaco-list-row.rm-test-qp.selected {
+  background-color: #3f6b35 !important;
+  outline: 1px solid #5f9a52 !important;
+  outline-offset: -1px;
+}
+
+.quick-input-widget.rm-usages .quick-input-titlebar .quick-input-left-action-bar {
+  flex: 0 0 0 !important;
+  min-width: 0 !important;
+}
+.quick-input-widget.rm-usages .quick-input-titlebar .quick-input-title {
+  flex: 1 1 auto !important;
+  text-align: left !important;
+}
+.quick-input-widget.rm-usages .quick-input-list .quick-input-list-rows > .quick-input-list-row .monaco-icon-label .monaco-icon-label-container {
+  display: flex !important;
+  align-items: center;
+}
+.quick-input-widget.rm-usages .quick-input-list .quick-input-list-rows > .quick-input-list-row .monaco-icon-label .monaco-icon-label-container > .monaco-icon-name-container {
+  flex: 0 0 240px !important;
+  width: 240px !important;
+  max-width: 240px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.quick-input-widget.rm-usages .quick-input-list .quick-input-list-rows > .quick-input-list-row .monaco-icon-label .monaco-icon-label-container > .monaco-icon-description-container {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  margin-left: 10px !important;
+}
+.quick-input-widget.rm-usages .quick-input-list .quick-input-list-rows > .quick-input-list-row .monaco-icon-label .monaco-icon-label-container > .monaco-icon-description-container > .label-description {
+  margin-left: 0 !important;
+}
+.quick-input-widget .quick-input-list .monaco-list-row.focused:not(.rm-test-qp),
+.quick-input-widget .quick-input-list .monaco-list-row.selected:not(.rm-test-qp) {
+  background-color: #2e4a78 !important;
+  outline: 1px solid #4b73b3 !important;
+  outline-offset: -1px;
+}
+.quick-input-widget .quick-input-list .monaco-list-row:not(.focused):not(.selected):not(.rm-test-qp):hover {
+  background-color: #2b3240 !important;
+}
+.quick-input-widget .quick-input-list .monaco-list-row.focused .label-name,
+.quick-input-widget .quick-input-list .monaco-list-row.focused .label-description {
+  color: #ffffff !important;
+}
