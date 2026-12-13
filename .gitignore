@@ -3,3 +3,5 @@
 node_modules/
 !test/node_modules/
 extension/rubymine-icon-theme.json
+extension/LICENSE
+extension/THIRD_PARTY_NOTICES.md
