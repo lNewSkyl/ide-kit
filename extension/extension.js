@@ -223,6 +223,7 @@ function activate(context) {
   require('./usages').activate(context);
   require('./navigate').activate(context);
   require('./previewtabs').activate(context);
+  require('./projecticons').activate(context);
   require('./uipatch').activate(context);
   require('./crumbs').activate(context);
   require('./gotofile').activate(context);

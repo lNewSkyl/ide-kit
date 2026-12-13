@@ -2,3 +2,4 @@
 .DS_Store
 node_modules/
 !test/node_modules/
+extension/rubymine-icon-theme.json

@@ -290,6 +290,11 @@
       {
         "command": "rubymineViews.cmdClick",
         "title": "Cmd+Click"
+      },
+      {
+        "command": "rubymineViews.projectIcons.refresh",
+        "title": "Refresh File Icons for Project",
+        "category": "RubyMine Views"
       }
     ],
     "menus": {
