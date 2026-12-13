@@ -75,8 +75,17 @@ function symbolAt(doc, pos) {
     }
     return { kind: 'const', name, chain, range, decl: !!decl };
   }
-  const decl = /^\s*def\s+(?:self\.)?$/.test(before);
-  return { kind: 'method', name, range, decl };
+  const def = /^\s*def\s+(self\.)?$/.exec(before);
+  const dsl = /^\s*(scope|alias_method|alias_attribute|define_method|enum)\s*\(?\s*:$/.exec(before) || /^\s*(attr_reader|attr_writer|attr_accessor|delegate|store_accessor|attribute)\s*\(?\s*(?::\w+[?!]?\s*,\s*)*:$/.exec(before);
+  const decl = !!def || !!dsl;
+  const sym = { kind: 'method', name, range, decl };
+  if (decl) {
+    const chain = namespaceAt(doc, pos.line);
+    sym.owner = chain[chain.length - 1];
+    sym.file = doc.uri.fsPath;
+    sym.classLevel = !!(def && def[1]) || !!(dsl && dsl[1] === 'scope');
+  }
+  return sym;
 }
 
 function constOk(hit, sym) {
@@ -116,8 +125,55 @@ async function find(root, sym, file, doc) {
   const n = escape(sym.name);
   const pattern = sym.kind === 'const' ? `(?<![\\w])${n}(?![\\w])` : `(?<![\\w@$])${n}(?![\\w?!])`;
   const paths = sym.kind === 'method' && file ? await methodScope(root, file, doc) : ['.'];
-  const hits = await rg(root, pattern, paths);
-  return hits.filter((h) => (sym.kind === 'const' ? constOk(h, sym) : methodOk(h)));
+  const hits = (await rg(root, pattern, paths)).filter((h) => (sym.kind === 'const' ? constOk(h, sym) : methodOk(h)));
+  if (sym.kind !== 'method' || !sym.owner) return hits;
+  const files = [...new Set(hits.map((h) => h.file))];
+  const mentions = sym.classLevel && files.length ? new Set((await rgFiles(root, `\\b${escape(sym.owner)}\\b`, files)).map((f) => path.resolve(root, f))) : new Set();
+  const own = new Set(hits.filter((h) => h.file !== sym.file && DECL.test(h.before)).map((h) => h.file));
+  return hits.filter((h) => ownerOk(h, sym, mentions, own));
+}
+
+const DECL = /^\s*(?:def\s+(?:self\.)?|(?:scope|alias_method|alias_attribute|define_method|attr_reader|attr_writer|attr_accessor|delegate|store_accessor|attribute)\s*\(?\s*(?::\w+[?!]?\s*,\s*)*:)$/;
+const described = new Map();
+
+function describedClass(file) {
+  if (!described.has(file)) {
+    let name = null;
+    try {
+      const m = /^\s*(?:RSpec\.)?describe\s+((?:[A-Z]\w*::)*[A-Z]\w*)/m.exec(fs.readFileSync(file, 'utf8').slice(0, 4000));
+      if (m) name = m[1].split('::').pop();
+    } catch {}
+    described.set(file, name);
+  }
+  return described.get(file);
+}
+
+function ownerOk(hit, sym, mentions, own) {
+  if (hit.file === sym.file) return true;
+  const before = hit.before;
+  if (DECL.test(before)) return false;
+  const recv = /([A-Z]\w*(?:::[A-Z]\w*)*|described_class)\s*&?\.\s*$/.exec(before) || /\b(?:allow|expect)\(\s*([A-Z]\w*(?:::[A-Z]\w*)*|described_class)\s*\)[^()]*\(\s*:$/.exec(before);
+  if (recv) {
+    const name = recv[1] === 'described_class' ? describedClass(hit.file) : recv[1].split('::').pop();
+    return !name || name === sym.owner;
+  }
+  if (own.has(hit.file)) return false;
+  if (/^\s*describe\s+['"][.#]/.test(before)) {
+    const d = describedClass(hit.file);
+    if (d) return d === sym.owner;
+  }
+  if (!sym.classLevel) return true;
+  return mentions.has(hit.file);
+}
+
+function rgFiles(root, pattern, files) {
+  return new Promise((resolve) => {
+    const bin = rgPath();
+    if (!bin) return resolve(files);
+    cp.execFile(bin, ['-l', '-P', '--no-config', '-e', pattern, '--', ...files], { cwd: root, maxBuffer: 16 * 1024 * 1024 }, (err, out) => {
+      resolve((out || '').split('\n').filter(Boolean));
+    });
+  });
 }
 
 function isTest(file) {
@@ -243,11 +299,47 @@ function lineOf(file, line, cache) {
   return cache.get(file)[line] || '';
 }
 
+function chainRoot(before) {
+  let i = before.length;
+  const skipWs = () => { while (i > 0 && /\s/.test(before[i - 1])) i--; };
+  let root = null;
+  for (;;) {
+    skipWs();
+    if (before[i - 1] !== '.') return root;
+    i--;
+    if (before[i - 1] === '&') i--;
+    skipWs();
+    if (before[i - 1] === ')') {
+      let depth = 0;
+      while (i > 0) {
+        const ch = before[--i];
+        if (ch === ')') depth++;
+        else if (ch === '(' && --depth === 0) break;
+      }
+      if (depth) return root;
+    }
+    const m = /(@{0,2}[A-Za-z_][\w:]*[?!]?)$/.exec(before.slice(0, i));
+    if (!m) return root;
+    root = m[1];
+    i -= m[1].length;
+  }
+}
+
+function snake(w) {
+  return w.replace(/::/g, '/').replace(/([a-z\d])([A-Z])/g, '$1_$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2').toLowerCase();
+}
+
 function receiverModel(doc, range) {
   const before = doc.lineAt(range.start.line).text.slice(0, range.start.character);
-  const m = /(@?[A-Za-z_]\w*[?!]?)\s*&?\.\s*$/.exec(before);
-  if (!m) return null;
-  return m[1].replace(/^@+/, '').replace(/^current_/, '').replace(/[?!]$/, '');
+  const root = chainRoot(before);
+  if (!root) {
+    const rel = doc.uri.fsPath.split(path.sep).join('/');
+    const m = /\/app\/models\/(.+)\.rb$/.exec(rel);
+    return m && !m[1].startsWith('concerns/') ? m[1] : null;
+  }
+  if (/^[A-Z]/.test(root)) return snake(root);
+  const name = root.replace(/^@+/, '').replace(/^current_/, '').replace(/[?!]$/, '');
+  return require('./navigate').singular(name);
 }
 
 function preferred(root, hits, model) {
@@ -340,4 +432,4 @@ function activate(context) {
   );
 }
 
-module.exports = { activate, symbolAt, find, constOk, namespaceAt, TEST_MARK };
+module.exports = { activate, receiverModel, chainRoot, symbolAt, find, constOk, namespaceAt, TEST_MARK };

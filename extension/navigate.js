@@ -403,4 +403,4 @@ function activate(ctx) {
   }, 30000);
 }
 
-module.exports = { relationTarget, activate, resolve, parseRoutes, loadRoutes, _set: (c) => { context = c; } };
+module.exports = { singular, relationTarget, activate, resolve, parseRoutes, loadRoutes, _set: (c) => { context = c; } };
