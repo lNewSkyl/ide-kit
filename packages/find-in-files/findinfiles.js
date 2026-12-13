@@ -92,7 +92,7 @@ async function preview(item) {
   const { line, col, len } = item.result;
   const range = new vscode.Range(line, col, line, col + len);
   try {
-    const editor = await previewTabs.show(item.uri, () => vscode.window.showTextDocument(item.uri, { preview: true, preserveFocus: true, selection: range }));
+    const editor = await previewTabs.show(item.uri, () => vscode.window.showTextDocument(item.uri, { preview: true, preserveFocus: true, selection: new vscode.Range(line, 0, line, 0) }));
     if (!editor) return;
     editor.setDecorations(highlight, [range]);
     editor.revealRange(range, vscode.TextEditorRevealType.InCenterIfOutsideViewport);

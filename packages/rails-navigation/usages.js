@@ -189,6 +189,12 @@ async function open(hit, len) {
 }
 
 const TEST_MARK = '\u200b';
+const highlight = vscode.window.createTextEditorDecorationType({
+  backgroundColor: new vscode.ThemeColor('editor.findMatchHighlightBackground'),
+  borderColor: new vscode.ThemeColor('editor.findMatchBorder'),
+  borderStyle: 'solid',
+  borderWidth: '1px',
+});
 
 function header(doc, sym, rel) {
   if (sym.kind === 'const') {
@@ -242,8 +248,12 @@ function pick(title, items, len, onCancel) {
     const a = new vscode.Position(item.hit.line, item.hit.col);
     try {
       const uri = vscode.Uri.file(item.hit.file);
-      const ed = await previewTabs.show(uri, () => vscode.window.showTextDocument(uri, { preview: true, preserveFocus: true, selection: new vscode.Selection(a, a.translate(0, len)) }));
-      if (ed) ed.revealRange(new vscode.Range(a, a), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
+      const start = new vscode.Position(item.hit.line, 0);
+      const ed = await previewTabs.show(uri, () => vscode.window.showTextDocument(uri, { preview: true, preserveFocus: true, selection: new vscode.Selection(start, start) }));
+      if (ed) {
+        ed.setDecorations(highlight, len ? [new vscode.Range(a, a.translate(0, len))] : []);
+        ed.revealRange(new vscode.Range(a, a), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
+      }
     } catch {}
   });
   qp.onDidAccept(async () => {
@@ -256,6 +266,7 @@ function pick(title, items, len, onCancel) {
   });
   qp.onDidHide(async () => {
     qp.dispose();
+    for (const e of vscode.window.visibleTextEditors) e.setDecorations(highlight, []);
     const how = await previewTabs.end(accepted || null);
     if (accepted || how === 'stay') return;
     if (onCancel) return onCancel();
@@ -427,6 +438,7 @@ async function cmdClick() {
 
 function activate(context) {
   context.subscriptions.push(
+    highlight,
     vscode.commands.registerCommand('ideKit.usages', showUsages),
     vscode.commands.registerCommand('ideKit.cmdClick', cmdClick),
   );
