@@ -237,7 +237,7 @@ async function done(info) {
   if (op === 'merge') {
     const a = await vscode.window.showInformationMessage(`${prefix}All merge conflicts are resolved.`, 'Commit Merge', 'Edit Message…');
     if (a === 'Commit Merge') await continueOp();
-    else if (a) await vscode.commands.executeCommand('rubymineViews.changes.focusMessage');
+    else if (a) await vscode.commands.executeCommand('ideKit.changes.focusMessage');
     return;
   }
   if (op) {
@@ -411,16 +411,16 @@ function update() {
     if (!statusItem) return;
     const n = (await gitConflicts()).length + shelf().getPending().length;
     const op = await operation();
-    vscode.commands.executeCommand('setContext', 'rubymineViews.gitOperation', op || '');
+    vscode.commands.executeCommand('setContext', 'ideKit.gitOperation', op || '');
     if (n) {
       statusItem.text = `$(git-merge) ${n} conflict${n === 1 ? '' : 's'}`;
       statusItem.tooltip = 'Resolve Conflicts…';
-      statusItem.command = 'rubymineViews.conflicts.show';
+      statusItem.command = 'ideKit.conflicts.show';
       statusItem.show();
     } else if (op) {
       statusItem.text = `$(debug-pause) ${OPS[op]} in progress`;
       statusItem.tooltip = `Continue or abort the ${op}`;
-      statusItem.command = 'rubymineViews.conflicts.operation';
+      statusItem.command = 'ideKit.conflicts.operation';
       statusItem.show();
     } else statusItem.hide();
     require('./branches').updateStatus();
@@ -429,20 +429,20 @@ function update() {
 }
 
 function activate(context) {
-  statusItem = vscode.window.createStatusBarItem('rubymineViews.conflicts', vscode.StatusBarAlignment.Left, 9000);
+  statusItem = vscode.window.createStatusBarItem('ideKit.conflicts', vscode.StatusBarAlignment.Left, 9000);
   statusItem.name = 'Conflicts';
   statusItem.backgroundColor = new vscode.ThemeColor('statusBarItem.warningBackground');
   context.subscriptions.push(
     statusItem,
     vscode.workspace.registerTextDocumentContentProvider(SCHEME, provider),
-    vscode.commands.registerCommand('rubymineViews.conflicts.show', () => show()),
-    vscode.commands.registerCommand('rubymineViews.conflicts.apply', apply),
-    vscode.commands.registerCommand('rubymineViews.conflicts.operation', operationMenu),
-    vscode.commands.registerCommand('rubymineViews.conflicts.continue', continueOp),
-    vscode.commands.registerCommand('rubymineViews.conflicts.abort', abortOp),
+    vscode.commands.registerCommand('ideKit.conflicts.show', () => show()),
+    vscode.commands.registerCommand('ideKit.conflicts.apply', apply),
+    vscode.commands.registerCommand('ideKit.conflicts.operation', operationMenu),
+    vscode.commands.registerCommand('ideKit.conflicts.continue', continueOp),
+    vscode.commands.registerCommand('ideKit.conflicts.abort', abortOp),
   );
   const syncActive = async () => {
-    vscode.commands.executeCommand('setContext', 'rubymineViews.ownMerge', !!(await ownMergeTab()));
+    vscode.commands.executeCommand('setContext', 'ideKit.ownMerge', !!(await ownMergeTab()));
   };
   syncNow = syncActive;
   syncActive();

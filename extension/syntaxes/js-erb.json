@@ -3,7 +3,7 @@
   "scopeName": "source.js.erb",
   "patterns": [{ "include": "source.js" }],
   "injections": {
-    "L:source.js.erb - (comment.block.erb | meta.embedded.erb.rubymine)": {
+    "L:source.js.erb - (comment.block.erb | meta.embedded.erb.idekit)": {
       "patterns": [{ "include": "#comment" }, { "include": "#tag" }]
     }
   },
@@ -20,7 +20,7 @@
       "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.erb" } },
       "end": "-?%>",
       "endCaptures": { "0": { "name": "punctuation.section.embedded.end.erb" } },
-      "name": "meta.embedded.erb.rubymine",
+      "name": "meta.embedded.erb.idekit",
       "contentName": "source.ruby",
       "patterns": [
         { "match": "#.*?(?=-?%>)", "name": "comment.line.number-sign.ruby" },

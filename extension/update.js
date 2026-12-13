@@ -61,7 +61,7 @@ async function updateProject() {
 }
 
 function activate(context) {
-  context.subscriptions.push(vscode.commands.registerCommand('rubymineViews.updateProject', updateProject));
+  context.subscriptions.push(vscode.commands.registerCommand('ideKit.updateProject', updateProject));
 }
 
 module.exports = { activate };

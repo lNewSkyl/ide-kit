@@ -94,12 +94,12 @@ async function pick() {
 }
 
 function activate(context) {
-  item = vscode.window.createStatusBarItem('rubymineViews.crumbs', vscode.StatusBarAlignment.Left, -10000);
+  item = vscode.window.createStatusBarItem('ideKit.crumbs', vscode.StatusBarAlignment.Left, -10000);
   item.name = 'Navigation Bar';
-  item.command = 'rubymineViews.crumbs.pick';
+  item.command = 'ideKit.crumbs.pick';
   context.subscriptions.push(
     item,
-    vscode.commands.registerCommand('rubymineViews.crumbs.pick', pick),
+    vscode.commands.registerCommand('ideKit.crumbs.pick', pick),
     vscode.window.onDidChangeActiveTextEditor(() => schedule(0)),
     vscode.window.onDidChangeTextEditorSelection(() => schedule(120)),
     vscode.workspace.onDidChangeTextDocument((e) => {

@@ -55,14 +55,14 @@
 .part.statusbar [id="status.notifications"] {
   order: -6;
 }
-.part.statusbar [id$=".rubymineViews.crumbs"] {
+.part.statusbar [id$=".ideKit.crumbs"] {
   position: absolute !important;
   left: var(--rm-crumbs-left, 0px);
   max-width: var(--rm-crumbs-max, 600px) !important;
   padding-left: 0 !important;
   overflow: hidden;
 }
-.part.statusbar [id$=".rubymineViews.crumbs"] .statusbar-item-label {
+.part.statusbar [id$=".ideKit.crumbs"] .statusbar-item-label {
   margin-left: 0 !important;
   white-space: nowrap;
   overflow: hidden;
@@ -270,7 +270,7 @@
   color: #ffffff !important;
 }
 
-.part.statusbar [id$=".rubymineViews.flags"] {
+.part.statusbar [id$=".ideKit.flags"] {
   display: none !important;
 }
 

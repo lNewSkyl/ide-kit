@@ -92,7 +92,7 @@ async function goToFile() {
 }
 
 function activate(context) {
-  context.subscriptions.push(vscode.commands.registerCommand('rubymineViews.goToFile', goToFile));
+  context.subscriptions.push(vscode.commands.registerCommand('ideKit.goToFile', goToFile));
 }
 
 module.exports = { activate };

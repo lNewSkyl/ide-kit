@@ -24,7 +24,7 @@ const foldType = vscode.window.createTextEditorDecorationType({});
 const callCache = new Map();
 
 function log(message) {
-  if (!output) output = vscode.window.createOutputChannel('I18n (RubyMine-like)');
+  if (!output) output = vscode.window.createOutputChannel('I18n (IDE Kit)');
   output.appendLine(message);
 }
 
@@ -568,7 +568,7 @@ function activate(context) {
           md.appendMarkdown(`[${path.basename(found.file)}${pos ? ':' + (pos.line + 1) : ''}](${target})`);
         } else {
           const args = encodeURIComponent(JSON.stringify([{ position: { line: position.line, character: position.character } }]));
-          md.appendMarkdown(`Missing translation. [Create…](command:rubymineViews.i18n.create?${args})`);
+          md.appendMarkdown(`Missing translation. [Create…](command:ideKit.i18n.create?${args})`);
         }
         return new vscode.Hover(md, call.range);
       },
@@ -591,31 +591,31 @@ function activate(context) {
           const a = new vscode.CodeAction('Create I18n translation', vscode.CodeActionKind.QuickFix);
           a.diagnostics = [d];
           a.isPreferred = true;
-          a.command = { command: 'rubymineViews.i18n.create', title: 'Create I18n translation', arguments: [{ position: { line: d.range.start.line, character: d.range.start.character } }] };
+          a.command = { command: 'ideKit.i18n.create', title: 'Create I18n translation', arguments: [{ position: { line: d.range.start.line, character: d.range.start.character } }] };
           actions.push(a);
         }
         const call = callAt(document, range.start);
         if (call && lookup(call.full)) {
           const a = new vscode.CodeAction('Edit I18n translation', vscode.CodeActionKind.RefactorRewrite);
-          a.command = { command: 'rubymineViews.i18n.edit', title: 'Edit I18n translation' };
+          a.command = { command: 'ideKit.i18n.edit', title: 'Edit I18n translation' };
           actions.push(a);
         } else if (!call && (!range.isEmpty || stringAt(document, range.start))) {
           const a = new vscode.CodeAction('Extract to I18n translation', vscode.CodeActionKind.RefactorExtract);
-          a.command = { command: 'rubymineViews.i18n.create', title: 'Extract to I18n translation' };
+          a.command = { command: 'ideKit.i18n.create', title: 'Extract to I18n translation' };
           actions.push(a);
         }
         return actions;
       },
     }, { providedCodeActionKinds: [vscode.CodeActionKind.QuickFix, vscode.CodeActionKind.RefactorRewrite, vscode.CodeActionKind.RefactorExtract] }),
-    vscode.commands.registerCommand('rubymineViews.i18n.create', (args) => {
+    vscode.commands.registerCommand('ideKit.i18n.create', (args) => {
       const editor = vscode.window.activeTextEditor;
       if (editor) return createOrEdit(editor, args).catch((e) => vscode.window.showErrorMessage(e.message));
     }),
-    vscode.commands.registerCommand('rubymineViews.i18n.edit', () => {
+    vscode.commands.registerCommand('ideKit.i18n.edit', () => {
       const editor = vscode.window.activeTextEditor;
       if (editor) return edit(editor).catch((e) => vscode.window.showErrorMessage(e.message));
     }),
-    vscode.commands.registerCommand('rubymineViews.i18n.reload', () => load(context)),
+    vscode.commands.registerCommand('ideKit.i18n.reload', () => load(context)),
   );
   load(context);
 }

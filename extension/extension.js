@@ -228,9 +228,9 @@ function activate(context) {
   require('./crumbs').activate(context);
   require('./gotofile').activate(context);
   context.subscriptions.push(
-    vscode.commands.registerCommand('rubymineViews.annotateBlame', (arg) => vscode.commands.executeCommand('gitlens.toggleFileBlame', arg && arg.uri ? arg.uri : undefined)),
-    vscode.commands.registerCommand('rubymineViews.closeAnnotations', () => vscode.commands.executeCommand('gitlens.clearFileAnnotations')),
-    vscode.commands.registerCommand('rubymineViews.selectInGitLog', selectInGitLog),
+    vscode.commands.registerCommand('ideKit.annotateBlame', (arg) => vscode.commands.executeCommand('gitlens.toggleFileBlame', arg && arg.uri ? arg.uri : undefined)),
+    vscode.commands.registerCommand('ideKit.closeAnnotations', () => vscode.commands.executeCommand('gitlens.clearFileAnnotations')),
+    vscode.commands.registerCommand('ideKit.selectInGitLog', selectInGitLog),
   );
   const selector = ['haml', 'slim', 'js-erb'].map((language) => ({ language }));
   context.subscriptions.push(

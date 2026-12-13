@@ -41,7 +41,7 @@
         }
       },
       {
-        "scopeName": "text.haml.rubymine-injection",
+        "scopeName": "text.haml.idekit-injection",
         "path": "./syntaxes/haml-injection.json",
         "injectTo": [
           "text.haml"
@@ -53,495 +53,495 @@
     ],
     "iconThemes": [
       {
-        "id": "rubymine-atom-icons",
-        "label": "RubyMine (Atom Material Icons)",
-        "path": "./rubymine-icon-theme.json"
+        "id": "ide-kit-icons",
+        "label": "IDE Kit (Atom Material Icons)",
+        "path": "./ide-kit-icon-theme.json"
       }
     ],
     "commands": [
       {
-        "command": "rubymineViews.i18n.create",
+        "command": "ideKit.i18n.create",
         "title": "Create I18n Translation…",
         "category": "I18n"
       },
       {
-        "command": "rubymineViews.i18n.edit",
+        "command": "ideKit.i18n.edit",
         "title": "Edit I18n Translation…",
         "category": "I18n"
       },
       {
-        "command": "rubymineViews.i18n.reload",
+        "command": "ideKit.i18n.reload",
         "title": "Reload Translations",
         "category": "I18n"
       },
       {
-        "command": "rubymineViews.findInFiles",
+        "command": "ideKit.findInFiles",
         "title": "Find in Files…",
         "category": "Search"
       },
       {
-        "command": "rubymineViews.branches",
+        "command": "ideKit.branches",
         "title": "Branches…",
         "category": "Git",
         "icon": "$(git-branch)"
       },
       {
-        "command": "rubymineViews.shelf.shelve",
+        "command": "ideKit.shelf.shelve",
         "title": "Shelve Changes…",
         "category": "Shelf",
         "icon": "$(package)"
       },
       {
-        "command": "rubymineViews.shelf.unshelve",
+        "command": "ideKit.shelf.unshelve",
         "title": "Unshelve",
         "category": "Shelf",
         "icon": "$(arrow-down)"
       },
       {
-        "command": "rubymineViews.shelf.delete",
+        "command": "ideKit.shelf.delete",
         "title": "Delete",
         "category": "Shelf",
         "icon": "$(trash)"
       },
       {
-        "command": "rubymineViews.shelf.restore",
+        "command": "ideKit.shelf.restore",
         "title": "Restore from Recycled",
         "category": "Shelf",
         "icon": "$(discard)"
       },
       {
-        "command": "rubymineViews.shelf.diff",
+        "command": "ideKit.shelf.diff",
         "title": "Show Diff",
         "category": "Shelf",
         "icon": "$(diff)"
       },
       {
-        "command": "rubymineViews.shelf.refresh",
+        "command": "ideKit.shelf.refresh",
         "title": "Refresh",
         "category": "Shelf",
         "icon": "$(refresh)"
       },
       {
-        "command": "rubymineViews.shelf.toggleRecycled",
+        "command": "ideKit.shelf.toggleRecycled",
         "title": "Show/Hide Recycled",
         "category": "Shelf",
         "icon": "$(history)"
       },
       {
-        "command": "rubymineViews.changes.diff",
+        "command": "ideKit.changes.diff",
         "title": "Show Diff",
         "category": "Changes",
         "icon": "$(diff)"
       },
       {
-        "command": "rubymineViews.changes.rollback",
+        "command": "ideKit.changes.rollback",
         "title": "Rollback…",
         "category": "Changes",
         "icon": "$(discard)"
       },
       {
-        "command": "rubymineViews.changes.rollbackAll",
+        "command": "ideKit.changes.rollbackAll",
         "title": "Rollback All Changes…",
         "category": "Changes",
         "icon": "$(discard)"
       },
       {
-        "command": "rubymineViews.changes.addToVcs",
+        "command": "ideKit.changes.addToVcs",
         "title": "Add to VCS",
         "category": "Changes",
         "icon": "$(add)"
       },
       {
-        "command": "rubymineViews.changes.delete",
+        "command": "ideKit.changes.delete",
         "title": "Delete…",
         "category": "Changes"
       },
       {
-        "command": "rubymineViews.changes.refresh",
+        "command": "ideKit.changes.refresh",
         "title": "Refresh",
         "category": "Changes",
         "icon": "$(refresh)"
       },
       {
-        "command": "rubymineViews.changes.focusMessage",
+        "command": "ideKit.changes.focusMessage",
         "title": "Commit…",
         "category": "Changes"
       },
       {
-        "command": "rubymineViews.shelf.resolveConflicts",
+        "command": "ideKit.shelf.resolveConflicts",
         "title": "Resolve Conflicts…",
         "icon": "$(git-merge)"
       },
       {
-        "command": "rubymineViews.changes.jumpToSource",
+        "command": "ideKit.changes.jumpToSource",
         "title": "Jump to Source",
         "category": "Changes"
       },
       {
-        "command": "rubymineViews.changes.collapseAll",
+        "command": "ideKit.changes.collapseAll",
         "title": "Collapse All",
         "category": "Changes",
         "icon": "$(collapse-all)"
       },
       {
-        "command": "rubymineViews.changes.expandAll",
+        "command": "ideKit.changes.expandAll",
         "title": "Expand All",
         "category": "Changes",
         "icon": "$(expand-all)"
       },
       {
-        "command": "rubymineViews.changes.show",
+        "command": "ideKit.changes.show",
         "title": "Show Changes",
         "category": "Changes"
       },
       {
-        "command": "rubymineViews.shelf.applyMerge",
+        "command": "ideKit.shelf.applyMerge",
         "title": "Apply Merge",
         "icon": "$(check)",
         "category": "Shelf"
       },
       {
-        "command": "rubymineViews.uiPatch.apply",
-        "title": "RubyMine: Apply UI Patch"
+        "command": "ideKit.uiPatch.apply",
+        "title": "IDE Kit: Apply UI Patch"
       },
       {
-        "command": "rubymineViews.uiPatch.remove",
-        "title": "RubyMine: Remove UI Patch"
+        "command": "ideKit.uiPatch.remove",
+        "title": "IDE Kit: Remove UI Patch"
       },
       {
-        "command": "rubymineViews.annotateBlame",
+        "command": "ideKit.annotateBlame",
         "title": "Annotate with Git Blame"
       },
       {
-        "command": "rubymineViews.closeAnnotations",
+        "command": "ideKit.closeAnnotations",
         "title": "Close Annotations"
       },
       {
-        "command": "rubymineViews.selectInGitLog",
+        "command": "ideKit.selectInGitLog",
         "title": "Select in Git Log"
       },
       {
-        "command": "rubymineViews.crumbs.pick",
+        "command": "ideKit.crumbs.pick",
         "title": "Navigate via Navigation Bar",
-        "category": "RubyMine"
+        "category": "IDE Kit"
       },
       {
-        "command": "rubymineViews.goToFile",
+        "command": "ideKit.goToFile",
         "title": "Search Files",
-        "category": "RubyMine"
+        "category": "IDE Kit"
       },
       {
-        "command": "rubymineViews.conflicts.show",
+        "command": "ideKit.conflicts.show",
         "title": "Resolve Conflicts…",
         "category": "Git",
         "icon": "$(git-merge)"
       },
       {
-        "command": "rubymineViews.conflicts.apply",
+        "command": "ideKit.conflicts.apply",
         "title": "Apply",
         "category": "Merge",
         "icon": "$(check)"
       },
       {
-        "command": "rubymineViews.conflicts.operation",
+        "command": "ideKit.conflicts.operation",
         "title": "Merge / Rebase in Progress…",
         "category": "Git"
       },
       {
-        "command": "rubymineViews.conflicts.continue",
+        "command": "ideKit.conflicts.continue",
         "title": "Continue Rebase / Merge / Cherry-Pick",
         "category": "Git"
       },
       {
-        "command": "rubymineViews.conflicts.abort",
+        "command": "ideKit.conflicts.abort",
         "title": "Abort Rebase / Merge / Cherry-Pick",
         "category": "Git"
       },
       {
-        "command": "rubymineViews.updateProject",
+        "command": "ideKit.updateProject",
         "title": "Update Project",
         "category": "Git",
         "icon": "$(arrow-down)"
       },
       {
-        "command": "rubymineViews.related.goto",
+        "command": "ideKit.related.goto",
         "title": "Go to Related Symbol…",
         "category": "Navigate"
       },
       {
-        "command": "rubymineViews.related.test",
+        "command": "ideKit.related.test",
         "title": "Go to Test",
         "category": "Navigate"
       },
       {
-        "command": "rubymineViews.related.gutterClick",
+        "command": "ideKit.related.gutterClick",
         "title": "Related Gutter Click"
       },
       {
-        "command": "rubymineViews.push",
+        "command": "ideKit.push",
         "title": "Push…",
         "category": "Git"
       },
       {
-        "command": "rubymineViews.usages",
+        "command": "ideKit.usages",
         "title": "Find Usages",
         "category": "Navigate"
       },
       {
-        "command": "rubymineViews.cmdClick",
+        "command": "ideKit.cmdClick",
         "title": "Cmd+Click"
       },
       {
-        "command": "rubymineViews.projectIcons.refresh",
+        "command": "ideKit.projectIcons.refresh",
         "title": "Refresh File Icons for Project",
-        "category": "RubyMine Views"
+        "category": "IDE Kit"
       }
     ],
     "menus": {
       "editor/context": [
         {
-          "command": "rubymineViews.i18n.create",
+          "command": "ideKit.i18n.create",
           "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb",
           "group": "1_modification@90"
         },
         {
-          "command": "rubymineViews.i18n.edit",
+          "command": "ideKit.i18n.edit",
           "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb",
           "group": "1_modification@91"
         }
       ],
       "commandPalette": [
         {
-          "command": "rubymineViews.i18n.create",
+          "command": "ideKit.i18n.create",
           "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb"
         },
         {
-          "command": "rubymineViews.i18n.edit",
+          "command": "ideKit.i18n.edit",
           "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb"
         },
         {
-          "command": "rubymineViews.shelf.unshelve",
+          "command": "ideKit.shelf.unshelve",
           "when": "false"
         },
         {
-          "command": "rubymineViews.shelf.delete",
+          "command": "ideKit.shelf.delete",
           "when": "false"
         },
         {
-          "command": "rubymineViews.shelf.restore",
+          "command": "ideKit.shelf.restore",
           "when": "false"
         },
         {
-          "command": "rubymineViews.shelf.diff",
+          "command": "ideKit.shelf.diff",
           "when": "false"
         },
         {
-          "command": "rubymineViews.changes.diff",
+          "command": "ideKit.changes.diff",
           "when": "false"
         },
         {
-          "command": "rubymineViews.changes.rollback",
+          "command": "ideKit.changes.rollback",
           "when": "false"
         },
         {
-          "command": "rubymineViews.changes.addToVcs",
+          "command": "ideKit.changes.addToVcs",
           "when": "false"
         },
         {
-          "command": "rubymineViews.changes.delete",
+          "command": "ideKit.changes.delete",
           "when": "false"
         },
         {
-          "command": "rubymineViews.changes.jumpToSource",
+          "command": "ideKit.changes.jumpToSource",
           "when": "false"
         },
         {
-          "command": "rubymineViews.shelf.applyMerge",
+          "command": "ideKit.shelf.applyMerge",
           "when": "false"
         },
         {
-          "command": "rubymineViews.annotateBlame",
+          "command": "ideKit.annotateBlame",
           "when": "false"
         },
         {
-          "command": "rubymineViews.closeAnnotations",
+          "command": "ideKit.closeAnnotations",
           "when": "false"
         },
         {
-          "command": "rubymineViews.selectInGitLog",
+          "command": "ideKit.selectInGitLog",
           "when": "false"
         },
         {
-          "command": "rubymineViews.conflicts.apply",
+          "command": "ideKit.conflicts.apply",
           "when": "isMergeEditor"
         },
         {
-          "command": "rubymineViews.conflicts.continue",
-          "when": "rubymineViews.gitOperation"
+          "command": "ideKit.conflicts.continue",
+          "when": "ideKit.gitOperation"
         },
         {
-          "command": "rubymineViews.conflicts.abort",
-          "when": "rubymineViews.gitOperation"
+          "command": "ideKit.conflicts.abort",
+          "when": "ideKit.gitOperation"
         },
         {
-          "command": "rubymineViews.related.gutterClick",
+          "command": "ideKit.related.gutterClick",
           "when": "false"
         },
         {
-          "command": "rubymineViews.cmdClick",
+          "command": "ideKit.cmdClick",
           "when": "false"
         }
       ],
       "view/title": [
         {
-          "command": "rubymineViews.shelf.shelve",
-          "when": "view == rubymineViews.shelf",
+          "command": "ideKit.shelf.shelve",
+          "when": "view == ideKit.shelf",
           "group": "navigation@1"
         },
         {
-          "command": "rubymineViews.shelf.toggleRecycled",
-          "when": "view == rubymineViews.shelf",
+          "command": "ideKit.shelf.toggleRecycled",
+          "when": "view == ideKit.shelf",
           "group": "navigation@2"
         },
         {
-          "command": "rubymineViews.shelf.refresh",
-          "when": "view == rubymineViews.shelf",
+          "command": "ideKit.shelf.refresh",
+          "when": "view == ideKit.shelf",
           "group": "navigation@3"
         },
         {
-          "command": "rubymineViews.shelf.resolveConflicts",
-          "when": "view == rubymineViews.shelf",
+          "command": "ideKit.shelf.resolveConflicts",
+          "when": "view == ideKit.shelf",
           "group": "navigation@0"
         },
         {
-          "command": "rubymineViews.changes.refresh",
-          "when": "view == rubymineViews.changes",
+          "command": "ideKit.changes.refresh",
+          "when": "view == ideKit.changes",
           "group": "navigation@1"
         },
         {
-          "command": "rubymineViews.shelf.shelve",
-          "when": "view == rubymineViews.changes",
+          "command": "ideKit.shelf.shelve",
+          "when": "view == ideKit.changes",
           "group": "navigation@3"
         },
         {
-          "command": "rubymineViews.changes.expandAll",
-          "when": "view == rubymineViews.changes",
+          "command": "ideKit.changes.expandAll",
+          "when": "view == ideKit.changes",
           "group": "navigation@4"
         },
         {
-          "command": "rubymineViews.changes.collapseAll",
-          "when": "view == rubymineViews.changes",
+          "command": "ideKit.changes.collapseAll",
+          "when": "view == ideKit.changes",
           "group": "navigation@5"
         },
         {
-          "command": "rubymineViews.changes.rollbackAll",
-          "when": "view == rubymineViews.changes",
+          "command": "ideKit.changes.rollbackAll",
+          "when": "view == ideKit.changes",
           "group": "navigation@2"
         }
       ],
       "view/item/context": [
         {
-          "command": "rubymineViews.shelf.unshelve",
-          "when": "view == rubymineViews.shelf && viewItem =~ /^shelf(File|Recycled)?$/",
+          "command": "ideKit.shelf.unshelve",
+          "when": "view == ideKit.shelf && viewItem =~ /^shelf(File|Recycled)?$/",
           "group": "inline@1"
         },
         {
-          "command": "rubymineViews.shelf.unshelve",
-          "when": "view == rubymineViews.shelf && viewItem =~ /^shelf(File|Recycled)?$/",
+          "command": "ideKit.shelf.unshelve",
+          "when": "view == ideKit.shelf && viewItem =~ /^shelf(File|Recycled)?$/",
           "group": "1_main@1"
         },
         {
-          "command": "rubymineViews.shelf.restore",
-          "when": "view == rubymineViews.shelf && viewItem == shelfRecycled",
+          "command": "ideKit.shelf.restore",
+          "when": "view == ideKit.shelf && viewItem == shelfRecycled",
           "group": "1_main@2"
         },
         {
-          "command": "rubymineViews.shelf.delete",
-          "when": "view == rubymineViews.shelf && viewItem =~ /^shelf(Recycled)?$/",
+          "command": "ideKit.shelf.delete",
+          "when": "view == ideKit.shelf && viewItem =~ /^shelf(Recycled)?$/",
           "group": "2_danger@1"
         }
       ],
       "scm/title": [
         {
-          "command": "rubymineViews.shelf.shelve",
+          "command": "ideKit.shelf.shelve",
           "when": "scmProvider == git",
           "group": "navigation@9"
         }
       ],
       "webview/context": [
         {
-          "command": "rubymineViews.changes.diff",
-          "when": "webviewId == 'rubymineViews.changes' && webviewSection == 'rmFile' && rmStatus != 'conflict' && rmStatus != 'shelf conflict'",
+          "command": "ideKit.changes.diff",
+          "when": "webviewId == 'ideKit.changes' && webviewSection == 'rmFile' && rmStatus != 'conflict' && rmStatus != 'shelf conflict'",
           "group": "1_diff@1"
         },
         {
-          "command": "rubymineViews.changes.jumpToSource",
-          "when": "webviewId == 'rubymineViews.changes' && webviewSection == 'rmFile' && rmStatus != 'deleted'",
+          "command": "ideKit.changes.jumpToSource",
+          "when": "webviewId == 'ideKit.changes' && webviewSection == 'rmFile' && rmStatus != 'deleted'",
           "group": "1_diff@2"
         },
         {
-          "command": "rubymineViews.changes.rollback",
-          "when": "webviewId == 'rubymineViews.changes' && webviewSection == 'rmFile' && rmStatus != 'unversioned' && rmStatus != 'shelf conflict' && rmStatus != 'conflict'",
+          "command": "ideKit.changes.rollback",
+          "when": "webviewId == 'ideKit.changes' && webviewSection == 'rmFile' && rmStatus != 'unversioned' && rmStatus != 'shelf conflict' && rmStatus != 'conflict'",
           "group": "2_vcs@1"
         },
         {
-          "command": "rubymineViews.changes.addToVcs",
-          "when": "webviewId == 'rubymineViews.changes' && webviewSection == 'rmFile' && rmStatus == 'unversioned'",
+          "command": "ideKit.changes.addToVcs",
+          "when": "webviewId == 'ideKit.changes' && webviewSection == 'rmFile' && rmStatus == 'unversioned'",
           "group": "2_vcs@2"
         },
         {
-          "command": "rubymineViews.shelf.shelve",
-          "when": "webviewId == 'rubymineViews.changes'",
+          "command": "ideKit.shelf.shelve",
+          "when": "webviewId == 'ideKit.changes'",
           "group": "2_vcs@3"
         },
         {
-          "command": "rubymineViews.conflicts.show",
-          "when": "webviewId == 'rubymineViews.changes' && webviewSection == 'rmFile' && (rmStatus == 'shelf conflict' || rmStatus == 'conflict')",
+          "command": "ideKit.conflicts.show",
+          "when": "webviewId == 'ideKit.changes' && webviewSection == 'rmFile' && (rmStatus == 'shelf conflict' || rmStatus == 'conflict')",
           "group": "1_diff@0"
         },
         {
-          "command": "rubymineViews.changes.delete",
-          "when": "webviewId == 'rubymineViews.changes' && webviewSection == 'rmFile' && rmStatus != 'deleted'",
+          "command": "ideKit.changes.delete",
+          "when": "webviewId == 'ideKit.changes' && webviewSection == 'rmFile' && rmStatus != 'deleted'",
           "group": "3_file@1"
         },
         {
-          "command": "rubymineViews.changes.refresh",
-          "when": "webviewId == 'rubymineViews.changes'",
+          "command": "ideKit.changes.refresh",
+          "when": "webviewId == 'ideKit.changes'",
           "group": "4_view@1"
         },
         {
-          "command": "rubymineViews.changes.rollbackAll",
-          "when": "webviewId == 'rubymineViews.changes' && (webviewSection == 'rmGroup' && rmGroup == 'changes' || webviewSection == 'rmDir' || webviewSection == 'rmFile')",
+          "command": "ideKit.changes.rollbackAll",
+          "when": "webviewId == 'ideKit.changes' && (webviewSection == 'rmGroup' && rmGroup == 'changes' || webviewSection == 'rmDir' || webviewSection == 'rmFile')",
           "group": "2_vcs@5"
         }
       ],
       "editor/title": [
         {
-          "command": "rubymineViews.conflicts.apply",
-          "when": "rubymineViews.ownMerge",
+          "command": "ideKit.conflicts.apply",
+          "when": "ideKit.ownMerge",
           "group": "navigation@-10"
         },
         {
-          "command": "rubymineViews.conflicts.show",
-          "when": "rubymineViews.ownMerge",
+          "command": "ideKit.conflicts.show",
+          "when": "ideKit.ownMerge",
           "group": "navigation@-9"
         }
       ],
       "editor/lineNumber/context": [
         {
-          "command": "rubymineViews.annotateBlame",
+          "command": "ideKit.annotateBlame",
           "when": "resource in gitlens:tabs:blameable && resource not in gitlens:tabs:annotated && !gitlens:window:annotated",
-          "group": "0_rubymine@1"
+          "group": "0_idekit@1"
         },
         {
-          "command": "rubymineViews.closeAnnotations",
+          "command": "ideKit.closeAnnotations",
           "when": "resource in gitlens:tabs:blameable && (gitlens:window:annotated || resource in gitlens:tabs:annotated)",
-          "group": "0_rubymine@1"
+          "group": "0_idekit@1"
         },
         {
-          "command": "rubymineViews.selectInGitLog",
+          "command": "ideKit.selectInGitLog",
           "when": "resource in gitlens:tabs:blameable",
-          "group": "0_rubymine@2"
+          "group": "0_idekit@2"
         }
       ]
     },
@@ -549,12 +549,12 @@
       "scm": [
         {
           "type": "webview",
-          "id": "rubymineViews.changes",
+          "id": "ideKit.changes",
           "name": "Changes",
           "icon": "$(git-commit)"
         },
         {
-          "id": "rubymineViews.shelf",
+          "id": "ideKit.shelf",
           "name": "Shelf",
           "icon": "$(package)"
         }
@@ -563,21 +563,21 @@
     "keybindings": [
       {
         "key": "cmd+s",
-        "command": "rubymineViews.conflicts.apply",
-        "when": "isMergeEditor && rubymineViews.ownMerge"
+        "command": "ideKit.conflicts.apply",
+        "when": "isMergeEditor && ideKit.ownMerge"
       },
       {
         "key": "ctrl+alt+shift+cmd+f19",
-        "command": "rubymineViews.related.gutterClick"
+        "command": "ideKit.related.gutterClick"
       },
       {
         "key": "ctrl+alt+shift+cmd+f18",
-        "command": "rubymineViews.cmdClick"
+        "command": "ideKit.cmdClick"
       }
     ],
     "colors": [
       {
-        "id": "rubymineViews.excludedSources",
+        "id": "ideKit.excludedSources",
         "description": "Excluded folders",
         "defaults": {
           "dark": "#4F575C",
@@ -586,7 +586,7 @@
         }
       },
       {
-        "id": "rubymineViews.testSources",
+        "id": "ideKit.testSources",
         "description": "Test sources (spec, test, features)",
         "defaults": {
           "dark": "#6AAB73",
@@ -595,7 +595,7 @@
         }
       },
       {
-        "id": "rubymineViews.testModified",
+        "id": "ideKit.testModified",
         "description": "Modified test file",
         "defaults": {
           "dark": "#80CBC7",
@@ -604,7 +604,7 @@
         }
       },
       {
-        "id": "rubymineViews.testAdded",
+        "id": "ideKit.testAdded",
         "description": "Added test file",
         "defaults": {
           "dark": "#C3E88A",
@@ -613,7 +613,7 @@
         }
       },
       {
-        "id": "rubymineViews.testDeleted",
+        "id": "ideKit.testDeleted",
         "description": "Deleted test file",
         "defaults": {
           "dark": "#F7766C",
@@ -622,7 +622,7 @@
         }
       },
       {
-        "id": "rubymineViews.testUnversioned",
+        "id": "ideKit.testUnversioned",
         "description": "Unversioned test file",
         "defaults": {
           "dark": "#F7766E",
@@ -631,7 +631,7 @@
         }
       },
       {
-        "id": "rubymineViews.testConflict",
+        "id": "ideKit.testConflict",
         "description": "Conflicted test file",
         "defaults": {
           "dark": "#FFCB6E",
@@ -641,44 +641,44 @@
       }
     ],
     "configuration": {
-      "title": "RubyMine Views",
+      "title": "IDE Kit",
       "properties": {
-        "rubymineViews.ui.hideBreadcrumbsInViews": {
+        "ideKit.ui.hideBreadcrumbsInViews": {
           "type": "boolean",
           "default": true,
           "description": "Hide the breadcrumbs bar above the editor for Slim, Haml and ERB views (the bottom navigation bar shows the same path)."
         },
-        "rubymineViews.ui.hideBreadcrumbsInRuby": {
+        "ideKit.ui.hideBreadcrumbsInRuby": {
           "type": "boolean",
           "default": true,
           "description": "Hide the breadcrumbs bar above the editor for Ruby files (the bottom navigation bar shows the same path)."
         },
-        "rubymineViews.ui.panelActionsRow": {
+        "ideKit.ui.panelActionsRow": {
           "type": "boolean",
           "default": true,
           "description": "Show panel view actions (filters, run buttons) on their own row under the panel tabs instead of squeezing the tabs."
         },
-        "rubymineViews.ui.popupsNearCursor": {
+        "ideKit.ui.popupsNearCursor": {
           "type": "boolean",
           "default": true,
           "description": "Open RubyMine-style popups (usages, related files, branches, navigation bar) next to the click or caret instead of at the top of the window."
         },
-        "rubymineViews.ui.testRowHighlight": {
+        "ideKit.ui.testRowHighlight": {
           "type": "boolean",
           "default": true,
           "description": "Highlight test files with a green background in Find in Files, Search Files and usages popups."
         },
-        "rubymineViews.ui.blameColors": {
+        "ideKit.ui.blameColors": {
           "type": "boolean",
           "default": true,
           "description": "Color GitLens file blame by commit age using the RubyMine annotation palette (needs gitlens.blame.heatmap.enabled with hotColor #000000 and coldColor #ff0000)."
         },
-        "rubymineViews.ui.hideRubyCodeLens": {
+        "ideKit.ui.hideRubyCodeLens": {
           "type": "boolean",
           "default": true,
           "description": "Hide the Ruby LSP code lens links (Run | Run in terminal | Debug) above tests. The code lens stays enabled so the gutter run icons keep working."
         },
-        "rubymineViews.uiPatch.enabled": {
+        "ideKit.uiPatch.enabled": {
           "type": "boolean",
           "default": false,
           "description": "Patch the Cursor workbench with the RubyMine-style UI tweaks (panel actions row, popup placement, test rows, blame colors). Copies two files into the Cursor installation; Cursor may then report the installation as corrupted. Requires a restart."

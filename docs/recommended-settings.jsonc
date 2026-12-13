@@ -1,5 +1,5 @@
 {
-  "workbench.iconTheme": "rubymine-atom-icons",
+  "workbench.iconTheme": "ide-kit-icons",
   "editor.fontFamily": "'JetBrains Mono', Menlo, monospace",
   "editor.fontSize": 13,
   "editor.lineHeight": 22,

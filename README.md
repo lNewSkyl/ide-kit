@@ -45,7 +45,7 @@ Built for Cursor on macOS with Ruby LSP and GitLens. Most features also work in 
 
 - **File icon theme "RubyMine (Atom Material Icons)".**
   - Specs, migrations, controllers, helpers, mailers, jobs, channels, locales and config files get their RubyMine icons by path.
-  - The theme is generated for each opened project; to rebuild it, run `RubyMine Views: Refresh File Icons for Project`.
+  - The theme is generated for each opened project; to rebuild it, run `IDE Kit: Refresh File Icons for Project`.
 - **Test files in green** in the explorer, tabs and search popups.
 - **Slim, Haml and `.js.erb`.** Ruby highlighting inside Haml and `.js.erb`, a view outline, and Haml lint.
 - **I18n.** Hover, go to definition, and create or edit a translation from the context menu.
@@ -53,19 +53,19 @@ Built for Cursor on macOS with Ruby LSP and GitLens. Most features also work in 
 
 ## Workbench UI patch
 
-An optional patch styles the workbench like RubyMine. It is off until you agree: on first start the extension asks, or run `RubyMine: Apply UI Patch` (it sets `rubymineViews.uiPatch.enabled`). It copies `extension/uipatch/rubymine-ui.{js,css}` into Cursor's workbench folder, so Cursor may show a "your installation appears to be corrupt" notice, and a Cursor update removes it until the next start. Run `RubyMine: Remove UI Patch` to undo it. Use it at your own risk.
+An optional patch styles the workbench like RubyMine. It is off until you agree: on first start the extension asks, or run `IDE Kit: Apply UI Patch` (it sets `ideKit.uiPatch.enabled`). It copies `extension/uipatch/ide-kit-ui.{js,css}` into Cursor's workbench folder, so Cursor may show a "your installation appears to be corrupt" notice, and a Cursor update removes it until the next start. Run `IDE Kit: Remove UI Patch` to undo it. Use it at your own risk.
 
-Every tweak can be switched off in Settings under `rubymineViews.ui.*`. Changes apply live.
+Every tweak can be switched off in Settings under `ideKit.ui.*`. Changes apply live.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `rubymineViews.ui.hideBreadcrumbsInViews` | on | Hide the top breadcrumbs for Slim, Haml and ERB (the navigation bar shows the path) |
-| `rubymineViews.ui.hideBreadcrumbsInRuby` | on | Hide the top breadcrumbs for Ruby files |
-| `rubymineViews.ui.panelActionsRow` | on | Panel actions (filters, run configuration, terminal buttons) on their own row under the panel tabs |
-| `rubymineViews.ui.popupsNearCursor` | on | Popups open next to the click or the status bar item instead of the top of the window |
-| `rubymineViews.ui.testRowHighlight` | on | Green rows for test files in Find in Files, Search Files and usages |
-| `rubymineViews.ui.blameColors` | on | Colour GitLens blame by commit age with the RubyMine palette |
-| `rubymineViews.ui.hideRubyCodeLens` | on | Hide Ruby LSP "Run \| Run in terminal \| Debug" links above tests; gutter run icons keep working |
+| `ideKit.ui.hideBreadcrumbsInViews` | on | Hide the top breadcrumbs for Slim, Haml and ERB (the navigation bar shows the path) |
+| `ideKit.ui.hideBreadcrumbsInRuby` | on | Hide the top breadcrumbs for Ruby files |
+| `ideKit.ui.panelActionsRow` | on | Panel actions (filters, run configuration, terminal buttons) on their own row under the panel tabs |
+| `ideKit.ui.popupsNearCursor` | on | Popups open next to the click or the status bar item instead of the top of the window |
+| `ideKit.ui.testRowHighlight` | on | Green rows for test files in Find in Files, Search Files and usages |
+| `ideKit.ui.blameColors` | on | Colour GitLens blame by commit age with the RubyMine palette |
+| `ideKit.ui.hideRubyCodeLens` | on | Hide Ruby LSP "Run \| Run in terminal \| Debug" links above tests; gutter run icons keep working |
 
 The patch also:
 - styles the selected row in popups;

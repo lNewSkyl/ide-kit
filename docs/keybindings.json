@@ -5,7 +5,7 @@
   },
   {
     "key": "cmd+2",
-    "command": "rubymineViews.changes.show",
+    "command": "ideKit.changes.show",
     "when": "activeViewlet != 'workbench.view.scm'"
   },
   {
@@ -223,12 +223,12 @@
   },
   {
     "key": "cmd+shift+f",
-    "command": "rubymineViews.findInFiles",
+    "command": "ideKit.findInFiles",
     "when": "!explorerResourceIsFolder || !filesExplorerFocus"
   },
   {
     "key": "cmd+shift+f",
-    "command": "rubymineViews.findInFiles",
+    "command": "ideKit.findInFiles",
     "when": "explorerResourceIsFolder && filesExplorerFocus"
   },
   {
@@ -237,7 +237,7 @@
   },
   {
     "key": "shift shift",
-    "command": "rubymineViews.goToFile"
+    "command": "ideKit.goToFile"
   },
   {
     "key": "cmd+shift+f12",
@@ -245,31 +245,31 @@
   },
   {
     "key": "cmd+t",
-    "command": "rubymineViews.updateProject"
+    "command": "ideKit.updateProject"
   },
   {
     "key": "cmd+shift+t",
-    "command": "rubymineViews.related.test",
+    "command": "ideKit.related.test",
     "when": "editorTextFocus"
   },
   {
     "key": "ctrl+cmd+up",
-    "command": "rubymineViews.related.goto",
+    "command": "ideKit.related.goto",
     "when": "editorTextFocus"
   },
   {
     "key": "cmd+k",
-    "command": "rubymineViews.changes.focusMessage",
+    "command": "ideKit.changes.focusMessage",
     "when": "!terminalFocus"
   },
   {
     "key": "cmd+shift+k",
-    "command": "rubymineViews.push",
+    "command": "ideKit.push",
     "when": "!terminalFocus"
   },
   {
     "key": "alt+f7",
-    "command": "rubymineViews.usages",
+    "command": "ideKit.usages",
     "when": "editorTextFocus && editorLangId == 'ruby'"
   },
   {

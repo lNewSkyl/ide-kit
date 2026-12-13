@@ -282,9 +282,9 @@ function activate(context) {
     vscode.window.onDidChangeVisibleTextEditors(refresh),
     vscode.workspace.onDidSaveTextDocument(refresh),
     vscode.workspace.onDidChangeTextDocument((e) => { if (vscode.window.visibleTextEditors.some((ed) => ed.document === e.document)) refresh(); }),
-    vscode.commands.registerCommand('rubymineViews.related.goto', gotoRelated),
-    vscode.commands.registerCommand('rubymineViews.related.test', gotoTest),
-    vscode.commands.registerCommand('rubymineViews.related.gutterClick', gutterClick),
+    vscode.commands.registerCommand('ideKit.related.goto', gotoRelated),
+    vscode.commands.registerCommand('ideKit.related.test', gotoTest),
+    vscode.commands.registerCommand('ideKit.related.gutterClick', gutterClick),
   );
 }
 

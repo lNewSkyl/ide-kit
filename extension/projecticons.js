@@ -3,7 +3,7 @@ const cp = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
-const STATE = 'rubymineViews.projectIcons';
+const STATE = 'ideKit.projectIcons';
 
 const RULES = [
   [/(^|\/)spec\/.*_spec\.rb$/, 'testruby'],
@@ -94,20 +94,20 @@ async function refresh(context) {
   const names = {};
   for (const map of Object.values(projects)) Object.assign(names, map);
   base.fileNames = { ...names, ...base.fileNames };
-  const target = path.join(dir, 'rubymine-icon-theme.json');
+  const target = path.join(dir, 'ide-kit-icon-theme.json');
   const text = JSON.stringify(base, null, 1);
   let current = '';
   try { current = fs.readFileSync(target, 'utf8'); } catch {}
   if (current === text) return;
   fs.writeFileSync(target, text);
   const active = vscode.workspace.getConfiguration('workbench').get('iconTheme');
-  if (active !== 'rubymine-atom-icons') return;
-  const pick = await vscode.window.showInformationMessage('RubyMine file icons were updated for this project. Reload the window to see them.', 'Reload Window');
+  if (active !== 'ide-kit-icons') return;
+  const pick = await vscode.window.showInformationMessage('IDE Kit file icons were updated for this project. Reload the window to see them.', 'Reload Window');
   if (pick) vscode.commands.executeCommand('workbench.action.reloadWindow');
 }
 
 function activate(context) {
-  context.subscriptions.push(vscode.commands.registerCommand('rubymineViews.projectIcons.refresh', () => refresh(context)));
+  context.subscriptions.push(vscode.commands.registerCommand('ideKit.projectIcons.refresh', () => refresh(context)));
   setTimeout(() => refresh(context).catch(() => {}), 3000);
 }
 

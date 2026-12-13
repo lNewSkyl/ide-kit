@@ -101,7 +101,7 @@ function fileNode(shelf, f, index) {
   item.description = `${status}  ${path.dirname(f.path)}`;
   item.resourceUri = vscode.Uri.file(path.join(root(), f.path));
   item.contextValue = 'shelfFile';
-  item.command = { command: 'rubymineViews.shelf.diff', title: 'Show Diff', arguments: [{ shelf, file: f, index }] };
+  item.command = { command: 'ideKit.shelf.diff', title: 'Show Diff', arguments: [{ shelf, file: f, index }] };
   return { item, shelf, file: f, index };
 }
 
@@ -427,22 +427,22 @@ function activate(context) {
   extContext = context;
   context.subscriptions.push(vscode.workspace.onDidSaveTextDocument(onSaved));
   provider = new Provider();
-  const view = vscode.window.createTreeView('rubymineViews.shelf', { treeDataProvider: provider, showCollapseAll: true });
+  const view = vscode.window.createTreeView('ideKit.shelf', { treeDataProvider: provider, showCollapseAll: true });
   const r = root();
   const watcher = r && vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(r, '.idea/shelf/*.xml'));
   context.subscriptions.push(
     view,
     vscode.workspace.registerTextDocumentContentProvider(SCHEME, contentProvider),
     vscode.workspace.registerTextDocumentContentProvider(MERGE_SCHEME, { provideTextDocumentContent: mergeText }),
-    vscode.commands.registerCommand('rubymineViews.shelf.resolveConflicts', () => require('./conflicts').show()),
-    vscode.commands.registerCommand('rubymineViews.shelf.applyMerge', () => require('./conflicts').apply()),
-    vscode.commands.registerCommand('rubymineViews.shelf.shelve', shelve),
-    vscode.commands.registerCommand('rubymineViews.shelf.unshelve', unshelve),
-    vscode.commands.registerCommand('rubymineViews.shelf.delete', deleteShelf),
-    vscode.commands.registerCommand('rubymineViews.shelf.restore', restoreShelf),
-    vscode.commands.registerCommand('rubymineViews.shelf.diff', showDiff),
-    vscode.commands.registerCommand('rubymineViews.shelf.refresh', () => provider.refresh()),
-    vscode.commands.registerCommand('rubymineViews.shelf.toggleRecycled', () => { showRecycled = !showRecycled; provider.refresh(); }),
+    vscode.commands.registerCommand('ideKit.shelf.resolveConflicts', () => require('./conflicts').show()),
+    vscode.commands.registerCommand('ideKit.shelf.applyMerge', () => require('./conflicts').apply()),
+    vscode.commands.registerCommand('ideKit.shelf.shelve', shelve),
+    vscode.commands.registerCommand('ideKit.shelf.unshelve', unshelve),
+    vscode.commands.registerCommand('ideKit.shelf.delete', deleteShelf),
+    vscode.commands.registerCommand('ideKit.shelf.restore', restoreShelf),
+    vscode.commands.registerCommand('ideKit.shelf.diff', showDiff),
+    vscode.commands.registerCommand('ideKit.shelf.refresh', () => provider.refresh()),
+    vscode.commands.registerCommand('ideKit.shelf.toggleRecycled', () => { showRecycled = !showRecycled; provider.refresh(); }),
   );
   if (watcher) context.subscriptions.push(watcher, watcher.onDidCreate(() => provider.refresh()), watcher.onDidChange(() => provider.refresh()), watcher.onDidDelete(() => provider.refresh()));
   const closeStale = async () => {

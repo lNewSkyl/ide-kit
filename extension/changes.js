@@ -69,17 +69,27 @@ async function reload() {
 async function syncMergeMessage() {
   if (!panel) return;
   const msg = await require('./conflicts').mergeMessage();
-  if (!msg || context.workspaceState.get('rubymineViews.commitMessage', '')) return;
-  await context.workspaceState.update('rubymineViews.commitMessage', msg);
+  if (!msg || context.workspaceState.get('ideKit.commitMessage', '')) return;
+  await context.workspaceState.update('ideKit.commitMessage', msg);
   panel.webview.postMessage({ type: 'message', message: msg });
+}
+
+function activeIconTheme() {
+  const id = vscode.workspace.getConfiguration('workbench').get('iconTheme');
+  for (const ext of vscode.extensions.all) {
+    const themes = (ext.packageJSON.contributes && ext.packageJSON.contributes.iconThemes) || [];
+    const t = themes.find((x) => x.id === id);
+    if (t) return path.join(ext.extensionPath, t.path);
+  }
+  return null;
 }
 
 function loadIconTheme() {
   if (iconTheme) return iconTheme;
   try {
-    const dir = context.extensionPath;
-    const th = JSON.parse(fs.readFileSync(path.join(dir, 'rubymine-icon-theme.json'), 'utf8'));
-    iconTheme = { th, dir };
+    const file = activeIconTheme();
+    const th = JSON.parse(fs.readFileSync(file, 'utf8'));
+    iconTheme = { th, dir: path.dirname(file) };
   } catch {
     iconTheme = { th: { iconDefinitions: {}, fileNames: {}, fileExtensions: {}, folderNames: {} }, dir: context.extensionPath };
   }
@@ -282,7 +292,7 @@ async function commit({ message, amend, push }) {
     fs.rmSync(msgFile, { force: true });
   }
   const head = (await out(['log', '-1', '--format=%h %s'])).trim();
-  await context.workspaceState.update('rubymineViews.commitMessage', '');
+  await context.workspaceState.update('ideKit.commitMessage', '');
   await refreshScm();
   await reload();
   vscode.window.showInformationMessage(op === 'merge' ? `Merge committed: ${head}` : `${list.length} file(s) committed: ${head}`);
@@ -504,13 +514,13 @@ const viewProvider = {
   resolveWebviewView(wv) {
     panel = wv;
     const codiconDir = vscode.Uri.file('/Applications/Cursor.app/Contents/Resources/app/out/media');
-    wv.webview.options = { enableScripts: true, localResourceRoots: [vscode.Uri.file(context.extensionPath), codiconDir] };
+    wv.webview.options = { enableScripts: true, localResourceRoots: [vscode.Uri.file(context.extensionPath), vscode.Uri.file(loadIconTheme().dir), codiconDir] };
     wv.webview.html = html(wv.webview);
     wv.onDidDispose(() => { panel = undefined; });
     wv.webview.onDidReceiveMessage(async (m) => {
       try {
         if (m.type === 'ready') {
-          wv.webview.postMessage({ type: 'message', message: context.workspaceState.get('rubymineViews.commitMessage', '') });
+          wv.webview.postMessage({ type: 'message', message: context.workspaceState.get('ideKit.commitMessage', '') });
           post();
         }
         if (m.type === 'selection') selection = m.paths;
@@ -525,11 +535,11 @@ const viewProvider = {
         if (m.type === 'add') await addToVcs({ path: m.path });
         if (m.type === 'delete') await deleteFiles();
         if (m.type === 'merge') await require('./conflicts').openAny(m.path);
-        if (m.type === 'message') context.workspaceState.update('rubymineViews.commitMessage', m.message);
+        if (m.type === 'message') context.workspaceState.update('ideKit.commitMessage', m.message);
         if (m.type === 'amend' && !m.message.trim()) {
           const last = (await out(['log', '-1', '--format=%B'])).trim();
           wv.webview.postMessage({ type: 'amendFill', message: last });
-          context.workspaceState.update('rubymineViews.commitMessage', last);
+          context.workspaceState.update('ideKit.commitMessage', last);
         }
         if (m.type === 'commit' && (await commit(m))) wv.webview.postMessage({ type: 'committed' });
       } catch (e) {
@@ -545,23 +555,23 @@ function activate(ctx) {
   const schedule = () => { clearTimeout(timer); timer = setTimeout(reload, 300); };
   const msg = (type) => () => panel && panel.webview.postMessage({ type });
   ctx.subscriptions.push(
-    vscode.window.registerWebviewViewProvider('rubymineViews.changes', viewProvider, { webviewOptions: { retainContextWhenHidden: true } }),
+    vscode.window.registerWebviewViewProvider('ideKit.changes', viewProvider, { webviewOptions: { retainContextWhenHidden: true } }),
     vscode.workspace.registerTextDocumentContentProvider(EMPTY, { provideTextDocumentContent: () => '' }),
-    vscode.commands.registerCommand('rubymineViews.changes.diff', diff),
-    vscode.commands.registerCommand('rubymineViews.changes.rollback', rollback),
-    vscode.commands.registerCommand('rubymineViews.changes.rollbackAll', rollbackAll),
-    vscode.commands.registerCommand('rubymineViews.changes.addToVcs', addToVcs),
-    vscode.commands.registerCommand('rubymineViews.changes.delete', deleteFiles),
-    vscode.commands.registerCommand('rubymineViews.changes.jumpToSource', jumpToSource),
-    vscode.commands.registerCommand('rubymineViews.changes.refresh', () => reload()),
-    vscode.commands.registerCommand('rubymineViews.changes.collapseAll', msg('collapseAll')),
-    vscode.commands.registerCommand('rubymineViews.changes.expandAll', msg('expandAll')),
-    vscode.commands.registerCommand('rubymineViews.changes.show', async () => {
-      await vscode.commands.executeCommand('rubymineViews.changes.focus');
+    vscode.commands.registerCommand('ideKit.changes.diff', diff),
+    vscode.commands.registerCommand('ideKit.changes.rollback', rollback),
+    vscode.commands.registerCommand('ideKit.changes.rollbackAll', rollbackAll),
+    vscode.commands.registerCommand('ideKit.changes.addToVcs', addToVcs),
+    vscode.commands.registerCommand('ideKit.changes.delete', deleteFiles),
+    vscode.commands.registerCommand('ideKit.changes.jumpToSource', jumpToSource),
+    vscode.commands.registerCommand('ideKit.changes.refresh', () => reload()),
+    vscode.commands.registerCommand('ideKit.changes.collapseAll', msg('collapseAll')),
+    vscode.commands.registerCommand('ideKit.changes.expandAll', msg('expandAll')),
+    vscode.commands.registerCommand('ideKit.changes.show', async () => {
+      await vscode.commands.executeCommand('ideKit.changes.focus');
       if (panel) panel.webview.postMessage({ type: 'focusTree' });
     }),
-    vscode.commands.registerCommand('rubymineViews.changes.focusMessage', async () => {
-      await vscode.commands.executeCommand('rubymineViews.changes.focus');
+    vscode.commands.registerCommand('ideKit.changes.focusMessage', async () => {
+      await vscode.commands.executeCommand('ideKit.changes.focus');
       if (panel) panel.webview.postMessage({ type: 'focusMessage' });
     }),
     vscode.workspace.onDidSaveTextDocument(schedule),

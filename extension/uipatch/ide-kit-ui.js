@@ -64,7 +64,7 @@
     const editor = document.querySelector('.part.editor');
     const bar = document.querySelector('.part.statusbar');
     if (!editor || !bar) return;
-    const item = bar.querySelector('[id$=".rubymineViews.crumbs"]');
+    const item = bar.querySelector('[id$=".ideKit.crumbs"]');
     if (!item) return;
     const base = (item.offsetParent || bar).getBoundingClientRect().left;
     let start = editor.getBoundingClientRect().left;
@@ -226,7 +226,7 @@
 
   let FL = null;
   function readFlags() {
-    const el = document.querySelector('[id$=".rubymineViews.flags"]');
+    const el = document.querySelector('[id$=".ideKit.flags"]');
     const m = el && /rmflags:(\S*)/.exec(el.textContent || '');
     return m ? new Set(m[1].split(',')) : null;
   }

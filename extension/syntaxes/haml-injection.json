@@ -1,20 +1,20 @@
 {
-  "scopeName": "text.haml.rubymine-injection",
+  "scopeName": "text.haml.idekit-injection",
   "injectionSelector": "L:text.haml - comment - source - string - meta.tag.haml - js.haml - meta.embedded",
   "patterns": [{ "include": "#filter" }, { "include": "#continuation" }],
   "repository": {
     "filter": {
       "begin": "^(\\s*)(:(?:plain|escaped|preserve|cdata))\\s*$",
-      "beginCaptures": { "2": { "name": "keyword.other.filter.haml.rubymine" } },
+      "beginCaptures": { "2": { "name": "keyword.other.filter.haml.idekit" } },
       "end": "^(?!\\1\\s+\\S|\\s*$)",
-      "contentName": "string.unquoted.filter-content.haml.rubymine",
+      "contentName": "string.unquoted.filter-content.haml.idekit",
       "patterns": [{ "include": "#interpolation" }]
     },
     "interpolation": {
       "begin": "#\\{",
-      "beginCaptures": { "0": { "name": "punctuation.section.interpolation.haml.rubymine" } },
+      "beginCaptures": { "0": { "name": "punctuation.section.interpolation.haml.idekit" } },
       "end": "\\}",
-      "endCaptures": { "0": { "name": "punctuation.section.interpolation.haml.rubymine" } },
+      "endCaptures": { "0": { "name": "punctuation.section.interpolation.haml.idekit" } },
       "contentName": "source.ruby.embedded.haml",
       "patterns": [{ "include": "#braces" }, { "include": "source.ruby" }]
     },

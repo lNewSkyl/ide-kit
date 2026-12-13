@@ -194,7 +194,7 @@ async function findInFiles(resource) {
 function activate(context) {
   context.subscriptions.push(
     highlight,
-    vscode.commands.registerCommand('rubymineViews.findInFiles', findInFiles)
+    vscode.commands.registerCommand('ideKit.findInFiles', findInFiles)
   );
 }
 

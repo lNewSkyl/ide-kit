@@ -1,6 +1,6 @@
 const vscode = require('vscode');
 
-const PENDING = 'rubymineViews.previewTabs.limitRestore';
+const PENDING = 'ideKit.previewTabs.limitRestore';
 let context = null;
 let session = null;
 

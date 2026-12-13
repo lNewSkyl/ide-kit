@@ -8,7 +8,7 @@ let statusItem;
 const SEP = vscode.QuickPickItemKind.Separator;
 
 function favorites() {
-  const own = context.workspaceState.get('rubymineViews.favoriteBranches');
+  const own = context.workspaceState.get('ideKit.favoriteBranches');
   if (own) return new Set(own);
   const set = new Set();
   try {
@@ -22,7 +22,7 @@ function favorites() {
 async function setFavorite(name, on) {
   const set = favorites();
   if (on) set.add(name); else set.delete(name);
-  await context.workspaceState.update('rubymineViews.favoriteBranches', [...set]);
+  await context.workspaceState.update('ideKit.favoriteBranches', [...set]);
 }
 
 async function current() {
@@ -162,8 +162,8 @@ async function showBranches() {
     if (item.run) return item.run();
     if (item.action === 'new') return newBranch(await current(), showBranches);
     if (item.action === 'revision') return checkoutRevision(showBranches);
-    if (item.action === 'update') return vscode.commands.executeCommand('rubymineViews.updateProject');
-    if (item.action === 'commit') return vscode.commands.executeCommand('rubymineViews.changes.focusMessage');
+    if (item.action === 'update') return vscode.commands.executeCommand('ideKit.updateProject');
+    if (item.action === 'commit') return vscode.commands.executeCommand('ideKit.changes.focusMessage');
     if (item.action === 'push') return pushCurrent();
     if (item.branch) return branchActions(item.branch, showBranches);
   });
@@ -378,19 +378,19 @@ async function updateStatus() {
 
 function activate(ctx) {
   context = ctx;
-  statusItem = vscode.window.createStatusBarItem('rubymineViews.branch', vscode.StatusBarAlignment.Left, 10000);
-  statusItem.name = 'Git Branches (RubyMine)';
-  statusItem.command = 'rubymineViews.branches';
+  statusItem = vscode.window.createStatusBarItem('ideKit.branch', vscode.StatusBarAlignment.Left, 10000);
+  statusItem.name = 'Git Branches (IDE Kit)';
+  statusItem.command = 'ideKit.branches';
   statusItem.tooltip = 'Git Branches';
-  statusItem.accessibilityInformation = { label: 'RubyMine Branches', role: 'button' };
+  statusItem.accessibilityInformation = { label: 'IDE Kit Branches', role: 'button' };
   const watcher = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(root() || '', '.git/HEAD'));
   ctx.subscriptions.push(
     statusItem,
     watcher,
     watcher.onDidChange(updateStatus),
     watcher.onDidCreate(updateStatus),
-    vscode.commands.registerCommand('rubymineViews.branches', showBranches),
-    vscode.commands.registerCommand('rubymineViews.push', pushCurrent),
+    vscode.commands.registerCommand('ideKit.branches', showBranches),
+    vscode.commands.registerCommand('ideKit.push', pushCurrent),
   );
   updateStatus();
 }

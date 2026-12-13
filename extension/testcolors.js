@@ -3,7 +3,7 @@ const path = require('path');
 const { root, out } = require('./gitutil');
 
 const GIT = { M: 'gitDecoration.modifiedResourceForeground', R: 'gitDecoration.renamedResourceForeground', A: 'gitDecoration.addedResourceForeground', D: 'gitDecoration.deletedResourceForeground', '?': 'gitDecoration.untrackedResourceForeground', C: 'gitDecoration.conflictingResourceForeground' };
-const TEST = { M: 'rubymineViews.testModified', R: 'rubymineViews.testModified', A: 'rubymineViews.testAdded', D: 'rubymineViews.testDeleted', '?': 'rubymineViews.testUnversioned', C: 'rubymineViews.testConflict' };
+const TEST = { M: 'ideKit.testModified', R: 'ideKit.testModified', A: 'ideKit.testAdded', D: 'ideKit.testDeleted', '?': 'ideKit.testUnversioned', C: 'ideKit.testConflict' };
 const BADGE = { M: 'M', R: 'R', A: 'A', D: 'D', '?': 'U', C: '!' };
 const TIP = { M: 'Modified', R: 'Renamed', A: 'Added', D: 'Deleted', '?': 'Unversioned', C: 'Conflict' };
 
@@ -37,10 +37,10 @@ function activate(context) {
         const test = hit && hit.color === 'custom1';
         return { badge: BADGE[st], tooltip: TIP[st], color: new vscode.ThemeColor(test ? TEST[st] : GIT[st]), propagate: st !== '?' };
       }
-      if (hit && hit.color === 'custom2') return { color: new vscode.ThemeColor('rubymineViews.excludedSources'), tooltip: hit.tooltip };
+      if (hit && hit.color === 'custom2') return { color: new vscode.ThemeColor('ideKit.excludedSources'), tooltip: hit.tooltip };
       if (ignored.some((p) => rel === p || rel.startsWith(p + '/'))) return { color: new vscode.ThemeColor('gitDecoration.ignoredResourceForeground'), tooltip: 'Ignored' };
       if (!hit) return undefined;
-      return { color: new vscode.ThemeColor('rubymineViews.testSources'), tooltip: hit.tooltip };
+      return { color: new vscode.ThemeColor('ideKit.testSources'), tooltip: hit.tooltip };
     },
   };
   const loadIgnored = async () => {

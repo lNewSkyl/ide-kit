@@ -427,8 +427,8 @@ async function cmdClick() {
 
 function activate(context) {
   context.subscriptions.push(
-    vscode.commands.registerCommand('rubymineViews.usages', showUsages),
-    vscode.commands.registerCommand('rubymineViews.cmdClick', cmdClick),
+    vscode.commands.registerCommand('ideKit.usages', showUsages),
+    vscode.commands.registerCommand('ideKit.cmdClick', cmdClick),
   );
 }
 
