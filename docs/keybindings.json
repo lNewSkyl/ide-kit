@@ -213,12 +213,12 @@
   },
   {
     "key": "cmd+up",
-    "command": "replScroll.top",
+    "command": "ideKit.debugConsole.scrollTop",
     "when": "inDebugRepl || focusedView == 'workbench.panel.repl.view'"
   },
   {
     "key": "cmd+down",
-    "command": "replScroll.bottom",
+    "command": "ideKit.debugConsole.scrollBottom",
     "when": "inDebugRepl || focusedView == 'workbench.panel.repl.view'"
   },
   {

@@ -1,0 +1,56 @@
+{
+  "name": "debug-console",
+  "displayName": "IDE Kit: Debug Console Scroll",
+  "description": "Scroll to Top and Scroll to Bottom buttons in the Debug Console toolbar, so long debugger output is easy to jump through.",
+  "icon": "icon.png",
+  "version": "0.2.0",
+  "publisher": "ide-kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/ide-kit"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Other"
+  ],
+  "keywords": [
+    "debug console",
+    "repl",
+    "scroll",
+    "jetbrains"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ideKit.debugConsole.scrollTop",
+        "title": "Debug Console: Scroll to Top",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "ideKit.debugConsole.scrollBottom",
+        "title": "Debug Console: Scroll to Bottom",
+        "icon": "$(arrow-down)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "ideKit.debugConsole.scrollTop",
+          "when": "view == workbench.panel.repl.view",
+          "group": "navigation@1"
+        },
+        {
+          "command": "ideKit.debugConsole.scrollBottom",
+          "when": "view == workbench.panel.repl.view",
+          "group": "navigation@2"
+        }
+      ]
+    }
+  }
+}
