@@ -1,9 +1,9 @@
 {
   "name": "ide-kit",
   "displayName": "IDE Kit",
-  "description": "JetBrains-style workflow in Cursor and VS Code: branches popup, Changes and Shelf, blame, Search Files, Find in Files, navigation bar, test folders, Debug Console scroll buttons and an optional workbench look.",
+  "description": "JetBrains-style workflow in Cursor and VS Code: branches popup, Changes and Shelf, blame, Search Files, Find in Files, navigation bar, test folders and Debug Console scroll buttons.",
   "icon": "icon.png",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -36,7 +36,6 @@
     "ide-kit.find-in-files",
     "ide-kit.navigation-bar",
     "ide-kit.debug-console",
-    "ide-kit.workbench-look",
     "ide-kit.test-folders",
     "eamodio.gitlens"
   ]

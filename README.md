@@ -50,7 +50,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 | [Search Files](#search-files) | `ide-kit.search-files` | Search Files popup (Shift Shift) with preview | everyone |
 | [Slim, Haml & js.erb](#slim-haml--jserb) | `ide-kit.slim-haml` | Ruby highlighting in Haml and js.erb, view outline, haml-lint | Rails |
 | [Test Folders](#test-folders) | `ide-kit.test-folders` | Test sources in green, excluded folders in grey, with their own VCS colors | everyone |
-| [Workbench Look](#workbench-look) | `ide-kit.workbench-look` | Optional JetBrains-like workbench patch with a setting per tweak | everyone |
+| [Workbench Look](#workbench-look) | `ide-kit.workbench-look` | Optional JetBrains-like workbench patch with a setting per tweak; modifies Cursor's files, not in the packs | everyone |
 
 ### Changes & Shelf
 
@@ -154,12 +154,12 @@ Every extension works on its own: install only the ones you want. A few of them 
   - Relations (`has_many :authors, class_name: 'User'`, `through:`, `source:`) jump to the model class.
   - Constants resolve to the class in the Rails autoload path.
   - It also handles methods, columns, partials, FactoryBot factories and traits, i18n keys and gem methods.
-  - Cmd+click on a declaration shows its usages.
+  - Cmd+click on a declaration shows its usages (needs [Workbench Look](#workbench-look)).
 - **Choose Declaration popup.** When a method has several definitions, the one on the receiver's model wins: `Order.paid(...).recent`, `orders.paid`, `current_user.admin?`. Otherwise a RubyMine-style list opens.
 - **Find Usages** (Alt+F7).
   - Results are grouped by file, line and code, with test files highlighted in green and listed after the app code.
   - Usages of a scope or class method are limited to its own model: calls on other models with the same method name are skipped.
-- **Go to Related** (Ctrl+Cmd+Up) and **Go to Test** (Cmd+Shift+T), with gutter icons linking controllers and views.
+- **Go to Related** (Ctrl+Cmd+Up) and **Go to Test** (Cmd+Shift+T), with gutter icons linking controllers and views; clicking an icon needs [Workbench Look](#workbench-look).
 - The popups preview the same way as [Search Files](#search-files).
 
 ### Search Files
@@ -202,9 +202,15 @@ Every extension works on its own: install only the ones you want. A few of them 
 `ide-kit.workbench-look`
 
 - **An optional workbench patch** that makes Cursor look closer to a JetBrains IDE.
+  - **Read before enabling.** It copies `ide-kit-ui.{js,css}` into Cursor's workbench folder and adds them to `workbench.html`. Cursor's End User License Agreement (section 1.3 "Use Restrictions", shipped as `LICENSE.txt` inside Cursor.app) does not allow modifying the software, so enabling the patch may breach it. The decision and the risk are yours.
   - It is off until you agree: on first start the extension asks, or run `IDE Kit: Apply UI Patch` (it sets `ideKit.uiPatch.enabled`).
-  - It copies `ide-kit-ui.{js,css}` into Cursor's workbench folder. Because of that, Cursor may show a "your installation appears to be corrupt" notice, and a Cursor update removes the patch until the next start.
-  - Run `IDE Kit: Remove UI Patch` to undo it. Use it at your own risk.
+  - Cursor may show a "your installation appears to be corrupt" notice, and a Cursor update removes the patch until the next start.
+  - Run `IDE Kit: Remove UI Patch` to undo it.
+  - It is not part of the extension packs: install `ide-kit.workbench-look` on its own.
+- **What it adds to the other extensions.**
+  - Cmd+click on a method declaration opens [Find Usages](#rails-navigation); a click on a Related gutter icon opens the related file.
+  - In the Find in Files and usages popups one click previews a result and a second click opens it.
+  - Green rows for test files in the popups, and blame colored by commit age.
 - **Settings.** Every tweak can be switched off under `ideKit.ui.*`, and changes apply live:
 
 | Setting | Default | What it does |
@@ -227,7 +233,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 | Pack | ID | Installs |
 | --- | --- | --- |
-| IDE Kit | `ide-kit.ide-kit` | Changes & Shelf, Debug Console Scroll, Find in Files, Git Blame, Git Branches, Navigation Bar, Search Files, Test Folders, Workbench Look, plus GitLens |
+| IDE Kit | `ide-kit.ide-kit` | Changes & Shelf, Debug Console Scroll, Find in Files, Git Blame, Git Branches, Navigation Bar, Search Files, Test Folders, plus GitLens |
 | IDE Kit for Rails | `ide-kit.ide-kit-rails` | The IDE Kit pack, plus Rails File Icons, Rails I18n, Rails Navigation, Slim, Haml & js.erb, Ruby LSP and the Haml and Slim language extensions |
 
 ## Recommended setup

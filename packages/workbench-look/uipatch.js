@@ -75,7 +75,7 @@ function activate(context) {
     if (context.globalState.get('ideKit.uiPatch.asked')) return;
     context.globalState.update('ideKit.uiPatch.asked', true);
     vscode.window.showInformationMessage(
-      'IDE Kit can patch the Cursor workbench (panel actions row, popup placement, green test rows, blame colors). It copies two files into the Cursor installation and Cursor may report it as corrupted. Enable it?',
+      'IDE Kit can patch the Cursor workbench (panel actions row, popup placement, green test rows, blame colors). It copies two files into the Cursor installation, so Cursor may report it as corrupted, and Cursor\'s license (EULA section 1.3) does not allow modifying the software. Enable it at your own risk?',
       'Enable UI Patch', 'Not Now',
     ).then((a) => a === 'Enable UI Patch' && vscode.commands.executeCommand('ideKit.uiPatch.apply'));
     return;

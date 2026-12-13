@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 (2026-12-14)
+
+- The description, the README and the first-start prompt say plainly that the patch modifies Cursor's installed files, which Cursor's license does not allow.
+
 ## 0.2.1 (2026-12-14)
 
 - The status bar layout no longer orders items of an unrelated third-party extension.
