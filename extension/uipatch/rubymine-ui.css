@@ -273,3 +273,8 @@
 .part.statusbar [id$=".rubymineViews.flags"] {
   display: none !important;
 }
+
+.rm-hide-ruby-lens .monaco-editor[data-mode-id="ruby"] .codelens-decoration {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

@@ -35,7 +35,7 @@ function remove() {
   for (const f of ['rubymine-ui.css', 'rubymine-ui.js']) fs.rmSync(path.join(d, f), { force: true });
 }
 
-const FLAGS = ['hideBreadcrumbsInViews', 'hideBreadcrumbsInRuby', 'panelActionsRow', 'popupsNearCursor', 'testRowHighlight', 'blameColors'];
+const FLAGS = ['hideBreadcrumbsInViews', 'hideBreadcrumbsInRuby', 'panelActionsRow', 'popupsNearCursor', 'testRowHighlight', 'blameColors', 'hideRubyCodeLens'];
 
 function activate(context) {
   context.subscriptions.push(

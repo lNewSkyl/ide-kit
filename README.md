@@ -63,6 +63,7 @@ Every tweak can be switched off in Settings under `rubymineViews.ui.*`. Changes 
 | `rubymineViews.ui.popupsNearCursor` | on | Popups open next to the click or the status bar item instead of the top of the window |
 | `rubymineViews.ui.testRowHighlight` | on | Green rows for test files in Find in Files, Search Files and usages |
 | `rubymineViews.ui.blameColors` | on | Colour GitLens blame by commit age with the RubyMine palette |
+| `rubymineViews.ui.hideRubyCodeLens` | on | Hide Ruby LSP "Run \| Run in terminal \| Debug" links above tests; gutter run icons keep working |
 
 The patch also:
 - styles the selected row in popups;

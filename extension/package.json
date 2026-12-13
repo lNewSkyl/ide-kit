@@ -672,6 +672,11 @@
           "type": "boolean",
           "default": true,
           "description": "Color GitLens file blame by commit age using the RubyMine annotation palette (needs gitlens.blame.heatmap.enabled with hotColor #000000 and coldColor #ff0000)."
+        },
+        "rubymineViews.ui.hideRubyCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hide the Ruby LSP code lens links (Run | Run in terminal | Debug) above tests. The code lens stays enabled so the gutter run icons keep working."
         }
       }
     }

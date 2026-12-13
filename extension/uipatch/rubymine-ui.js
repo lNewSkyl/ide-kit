@@ -272,6 +272,7 @@
 
   function tick() {
     FL = readFlags();
+    document.documentElement.classList.toggle('rm-hide-ruby-lens', flag('hideRubyCodeLens'));
     try { markPanelRow(); } catch (e) {}
     try { markCrumbs(); } catch (e) {}
     try { markHeat(); } catch (e) {}
