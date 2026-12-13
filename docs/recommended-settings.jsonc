@@ -1,0 +1,48 @@
+{
+  "workbench.iconTheme": "rubymine-atom-icons",
+  "editor.fontFamily": "'JetBrains Mono', Menlo, monospace",
+  "editor.fontSize": 13,
+  "editor.lineHeight": 22,
+  "workbench.tree.indent": 14,
+  "workbench.tree.expandMode": "doubleClick",
+
+  "editor.gotoLocation.multipleDefinitions": "goto",
+  "[ruby]": {
+    "editor.gotoLocation.multipleDefinitions": "goto",
+    "editor.gotoLocation.alternativeDefinitionCommand": ""
+  },
+
+  "workbench.editor.enablePreview": false,
+  "workbench.editor.limit.enabled": true,
+  "workbench.editor.limit.value": 13,
+  "workbench.editor.limit.excludeDirty": true,
+
+  "breadcrumbs.enabled": true,
+  "breadcrumbs.filePath": "off",
+  "breadcrumbs.icons": false,
+  "breadcrumbs.symbolPath": "on",
+
+  "files.trimTrailingWhitespace": false,
+  "git.decorations.enabled": false,
+  "git.blame.statusBarItem.enabled": false,
+  "git.openDiffOnClick": false,
+
+  "gitlens.blame.toggleMode": "file",
+  "gitlens.blame.avatars": false,
+  "gitlens.blame.compact": false,
+  "gitlens.blame.format": "${date|8-} ${author|10-}",
+  "gitlens.blame.dateFormat": "DD.MM.YY",
+  "gitlens.blame.fontSize": 12,
+  "gitlens.blame.fontFamily": "'JetBrains Mono', Menlo, monospace",
+  "gitlens.blame.separateLines": false,
+  "gitlens.blame.heatmap.enabled": true,
+  "gitlens.blame.heatmap.location": "left",
+  "gitlens.heatmap.hotColor": "#000000",
+  "gitlens.heatmap.coldColor": "#ff0000",
+  "gitlens.heatmap.ageThreshold": 180,
+  "workbench.colorCustomizations": {
+    "gitlens.gutterForegroundColor": "#8b999f",
+    "gitlens.gutterBackgroundColor": "#313335",
+    "gitlens.gutterUncommittedForegroundColor": "#8b999f"
+  }
+}

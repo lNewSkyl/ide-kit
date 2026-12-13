@@ -1,0 +1,290 @@
+[
+  {
+    "key": "cmd+k",
+    "command": "-git.commitAll"
+  },
+  {
+    "key": "cmd+2",
+    "command": "rubymineViews.changes.show",
+    "when": "activeViewlet != 'workbench.view.scm'"
+  },
+  {
+    "key": "cmd+2",
+    "command": "workbench.action.toggleSidebarVisibility",
+    "when": "activeViewlet == 'workbench.view.scm'"
+  },
+  {
+    "key": "cmd+3",
+    "command": "-workbench.view.search"
+  },
+  {
+    "key": "cmd+3",
+    "command": "-workbench.action.toggleSidebarVisibility"
+  },
+  {
+    "key": "cmd+3",
+    "command": "workbench.view.debug",
+    "when": "!auxiliaryBarVisible"
+  },
+  {
+    "key": "cmd+3",
+    "command": "runCommands",
+    "args": {
+      "commands": [
+        "workbench.action.toggleAuxiliaryBar",
+        "workbench.view.debug"
+      ]
+    },
+    "when": "auxiliaryBarVisible"
+  },
+  {
+    "key": "cmd+3",
+    "command": "workbench.action.closePanel",
+    "when": "panelVisible && activePanel == 'workbench.view.debug'"
+  },
+  {
+    "key": "cmd+4",
+    "command": "workbench.action.terminal.focus",
+    "when": "!auxiliaryBarVisible"
+  },
+  {
+    "key": "cmd+4",
+    "command": "runCommands",
+    "args": {
+      "commands": [
+        "workbench.action.toggleAuxiliaryBar",
+        "workbench.action.terminal.focus"
+      ]
+    },
+    "when": "auxiliaryBarVisible"
+  },
+  {
+    "key": "cmd+4",
+    "command": "workbench.action.closePanel",
+    "when": "panelVisible && activePanel == 'terminal'"
+  },
+  {
+    "key": "cmd+5",
+    "command": "-workbench.view.debug"
+  },
+  {
+    "key": "cmd+5",
+    "command": "-workbench.action.toggleSidebarVisibility"
+  },
+  {
+    "key": "cmd+5",
+    "command": "workbench.action.toggleAuxiliaryBar",
+    "when": "!panelVisible || auxiliaryBarVisible"
+  },
+  {
+    "key": "cmd+5",
+    "command": "runCommands",
+    "args": {
+      "commands": [
+        "workbench.action.closePanel",
+        "workbench.action.toggleAuxiliaryBar"
+      ]
+    },
+    "when": "panelVisible && !auxiliaryBarVisible"
+  },
+  {
+    "key": "shift+cmd+1",
+    "command": "workbench.action.toggleAuxiliaryBar",
+    "when": "!panelVisible || auxiliaryBarVisible"
+  },
+  {
+    "key": "shift+cmd+1",
+    "command": "runCommands",
+    "args": {
+      "commands": [
+        "workbench.action.closePanel",
+        "workbench.action.toggleAuxiliaryBar"
+      ]
+    },
+    "when": "panelVisible && !auxiliaryBarVisible"
+  },
+  {
+    "key": "shift+alt+1",
+    "command": "workbench.action.toggleAuxiliaryBar",
+    "when": "!panelVisible || auxiliaryBarVisible"
+  },
+  {
+    "key": "shift+alt+1",
+    "command": "runCommands",
+    "args": {
+      "commands": [
+        "workbench.action.closePanel",
+        "workbench.action.toggleAuxiliaryBar"
+      ]
+    },
+    "when": "panelVisible && !auxiliaryBarVisible"
+  },
+  {
+    "key": "cmd+f1",
+    "command": "workbench.files.action.showActiveFileInExplorer"
+  },
+  {
+    "key": "cmd+6",
+    "command": "gitlens.showGraph"
+  },
+  {
+    "key": "cmd+7",
+    "command": "-outline.focus"
+  },
+  {
+    "key": "cmd+7",
+    "command": "workbench.view.extension.bookmarks"
+  },
+  {
+    "key": "f3",
+    "command": "bookmarks.toggle",
+    "when": "editorTextFocus && !textCompareEditorVisible"
+  },
+  {
+    "key": "cmd+f3",
+    "command": "bookmarks.listFromAllFiles"
+  },
+  {
+    "key": "alt+f3",
+    "command": "bookmarks.toggleLabeled",
+    "when": "editorTextFocus && !textCompareEditorVisible"
+  },
+  {
+    "key": "shift+ctrl+cmd+r",
+    "command": "workbench.view.extension.github-pull-requests"
+  },
+  {
+    "key": "shift+ctrl+cmd+a",
+    "command": "editor.action.sortLinesAscending",
+    "when": "editorTextFocus && !editorReadonly"
+  },
+  {
+    "key": "ctrl+d",
+    "command": "-workbench.action.debug.run"
+  },
+  {
+    "key": "ctrl+d",
+    "command": "workbench.action.debug.start",
+    "when": "debuggersAvailable && !inDebugMode && !terminalFocus"
+  },
+  {
+    "key": "ctrl+r",
+    "command": "-workbench.action.tasks.reRunTask"
+  },
+  {
+    "key": "ctrl+r",
+    "command": "workbench.action.debug.start",
+    "when": "debuggersAvailable && !inDebugMode && !terminalFocus"
+  },
+  {
+    "key": "ctrl+r",
+    "command": "workbench.action.debug.restart",
+    "when": "inDebugMode && !terminalFocus"
+  },
+  {
+    "key": "ctrl+shift+r",
+    "command": "testing.runAtCursor",
+    "when": "editorTextFocus && editorLangId == 'ruby'"
+  },
+  {
+    "key": "ctrl+shift+d",
+    "command": "testing.debugAtCursor",
+    "when": "editorTextFocus && editorLangId == 'ruby'"
+  },
+  {
+    "key": "alt+cmd+r",
+    "command": "workbench.action.debug.continue",
+    "when": "debugState == 'stopped'"
+  },
+  {
+    "key": "f4",
+    "command": "git.openFile",
+    "when": "isInDiffEditor"
+  },
+  {
+    "key": "cmd+f1",
+    "command": "-workbench.action.showErrorsWarnings",
+    "when": "editorTextFocus"
+  },
+  {
+    "key": "cmd+d",
+    "command": "git.openChange",
+    "when": "focusedView == 'workbench.scm' && !inputFocus"
+  },
+  {
+    "key": "cmd+up",
+    "command": "replScroll.top",
+    "when": "inDebugRepl || focusedView == 'workbench.panel.repl.view'"
+  },
+  {
+    "key": "cmd+down",
+    "command": "replScroll.bottom",
+    "when": "inDebugRepl || focusedView == 'workbench.panel.repl.view'"
+  },
+  {
+    "key": "cmd+shift+f",
+    "command": "rubymineViews.findInFiles",
+    "when": "!explorerResourceIsFolder || !filesExplorerFocus"
+  },
+  {
+    "key": "cmd+shift+f",
+    "command": "rubymineViews.findInFiles",
+    "when": "explorerResourceIsFolder && filesExplorerFocus"
+  },
+  {
+    "key": "shift shift",
+    "command": "-workbench.action.quickOpen"
+  },
+  {
+    "key": "shift shift",
+    "command": "rubymineViews.goToFile"
+  },
+  {
+    "key": "cmd+shift+f12",
+    "command": "workbench.action.toggleZenMode"
+  },
+  {
+    "key": "cmd+t",
+    "command": "rubymineViews.updateProject"
+  },
+  {
+    "key": "cmd+shift+t",
+    "command": "rubymineViews.related.test",
+    "when": "editorTextFocus"
+  },
+  {
+    "key": "ctrl+cmd+up",
+    "command": "rubymineViews.related.goto",
+    "when": "editorTextFocus"
+  },
+  {
+    "key": "cmd+k",
+    "command": "rubymineViews.changes.focusMessage",
+    "when": "!terminalFocus"
+  },
+  {
+    "key": "cmd+shift+k",
+    "command": "rubymineViews.push",
+    "when": "!terminalFocus"
+  },
+  {
+    "key": "alt+f7",
+    "command": "rubymineViews.usages",
+    "when": "editorTextFocus && editorLangId == 'ruby'"
+  },
+  {
+    "key": "shift+cmd+c",
+    "command": "-copyFilePath",
+    "when": "!editorFocus && !terminalFocus"
+  },
+  {
+    "key": "shift+cmd+c",
+    "command": "copyRelativeFilePath",
+    "when": "!terminalFocus"
+  },
+  {
+    "key": "alt+shift+cmd+c",
+    "command": "copyFilePath",
+    "when": "!terminalFocus"
+  }
+]
