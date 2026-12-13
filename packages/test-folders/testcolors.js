@@ -2,7 +2,7 @@ const vscode = require('vscode');
 const path = require('path');
 const { root, out } = require('./gitutil');
 const { parse } = require('./gitstatus');
-const { scopeOf } = require('./testpath');
+const { scopeOf, affects } = require('./testpath');
 
 const GIT = { M: 'gitDecoration.modifiedResourceForeground', R: 'gitDecoration.renamedResourceForeground', A: 'gitDecoration.addedResourceForeground', D: 'gitDecoration.deletedResourceForeground', '?': 'gitDecoration.untrackedResourceForeground', C: 'gitDecoration.conflictingResourceForeground' };
 const TEST = { M: 'ideKit.testModified', R: 'ideKit.testModified', A: 'ideKit.testAdded', D: 'ideKit.testDeleted', '?': 'ideKit.testUnversioned', C: 'ideKit.testConflict' };
@@ -52,7 +52,7 @@ function activate(context) {
   };
   context.subscriptions.push(
     vscode.window.registerFileDecorationProvider(provider),
-    vscode.workspace.onDidChangeConfiguration((e) => e.affectsConfiguration('folder-path-color.folders') && emitter.fire(undefined)),
+    vscode.workspace.onDidChangeConfiguration((e) => affects(e) && emitter.fire(undefined)),
   );
   let timer;
   const reload = () => {

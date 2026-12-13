@@ -3,7 +3,7 @@
   "displayName": "IDE Kit for Rails",
   "description": "Everything from IDE Kit plus Rails navigation, Slim / Haml / js.erb support, Rails i18n and Rails file icons.",
   "icon": "icon.png",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -31,6 +31,8 @@
     "ide-kit.slim-haml",
     "ide-kit.rails-i18n",
     "ide-kit.rails-icons",
-    "Shopify.ruby-lsp"
+    "Shopify.ruby-lsp",
+    "karunamurti.haml",
+    "sianglim.slim"
   ]
 }

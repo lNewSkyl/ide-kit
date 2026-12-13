@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Test Folders",
   "description": "Test sources in green and excluded folders in grey in the explorer and tabs, with their own VCS colors, like test roots in JetBrains IDEs.",
   "icon": "icon.png",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -91,6 +91,93 @@
           "highContrast": "#FFCB6E"
         }
       }
-    ]
+    ],
+    "configuration": {
+      "title": "IDE Kit: Test Folders",
+      "properties": {
+        "ideKit.testFolders.folders": {
+          "type": "array",
+          "scope": "resource",
+          "markdownDescription": "Folders shown as test sources (green) or excluded (grey) in the explorer and tabs, relative to the workspace root. Until this is set, folders from `folder-path-color.folders` are used if present (`custom1` = test, `custom2` = excluded).",
+          "items": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Folder path relative to the workspace root"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "test",
+                  "excluded"
+                ],
+                "default": "test"
+              },
+              "tooltip": {
+                "type": "string"
+              }
+            }
+          },
+          "default": [
+            {
+              "path": "spec",
+              "kind": "test"
+            },
+            {
+              "path": "test",
+              "kind": "test"
+            },
+            {
+              "path": "features",
+              "kind": "test"
+            },
+            {
+              "path": ".bundle",
+              "kind": "excluded"
+            },
+            {
+              "path": "coverage",
+              "kind": "excluded"
+            },
+            {
+              "path": "log",
+              "kind": "excluded"
+            },
+            {
+              "path": "node_modules",
+              "kind": "excluded"
+            },
+            {
+              "path": "public/packs",
+              "kind": "excluded"
+            },
+            {
+              "path": "public/packs-test",
+              "kind": "excluded"
+            },
+            {
+              "path": "public/system",
+              "kind": "excluded"
+            },
+            {
+              "path": "tmp",
+              "kind": "excluded"
+            },
+            {
+              "path": "vendor/bundle",
+              "kind": "excluded"
+            },
+            {
+              "path": "vendor/cache",
+              "kind": "excluded"
+            }
+          ]
+        }
+      }
+    }
   }
 }
