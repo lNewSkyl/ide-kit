@@ -2,6 +2,7 @@
   "name": "rails-ide-kit",
   "displayName": "Rails IDE Kit",
   "description": "RubyMine-style workflow for Rails in Cursor: search popups, VCS views, blame, navigation bar and Rails-aware navigation.",
+  "icon": "icon.png",
   "version": "0.1.0",
   "publisher": "rails-ide-kit",
   "license": "MIT",

@@ -2,6 +2,7 @@
   "name": "vcs",
   "displayName": "IDE Kit: VCS",
   "description": "Changes view with commit and rollback, Shelf, branches popup, merge conflict flow, Push and Update Project.",
+  "icon": "icon.png",
   "version": "0.1.0",
   "publisher": "rails-ide-kit",
   "license": "MIT",

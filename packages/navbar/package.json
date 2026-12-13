@@ -2,6 +2,7 @@
   "name": "navbar",
   "displayName": "IDE Kit: Navigation Bar",
   "description": "File path breadcrumbs in the status bar with a Navigate to popup, like a classic IDE navigation bar.",
+  "icon": "icon.png",
   "version": "0.1.0",
   "publisher": "rails-ide-kit",
   "license": "MIT",

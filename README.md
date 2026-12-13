@@ -1,3 +1,5 @@
+<p align="center"><img src="logo/icon-256.png" width="128" alt="Rails IDE Kit logo"></p>
+
 # Rails IDE Kit
 
 A set of Cursor / VS Code extensions for developers moving from RubyMine and other JetBrains IDEs. It brings back RubyMine-style popups, VCS views, blame, a navigation bar and Rails-aware navigation, so muscle memory keeps working.

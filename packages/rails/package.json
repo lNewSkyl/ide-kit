@@ -2,6 +2,7 @@
   "name": "rails",
   "displayName": "IDE Kit: Rails",
   "description": "Rails-aware Cmd+click and Find Usages, Go to Related and Test, i18n keys, Slim/Haml/js.erb support and file icons by Rails conventions.",
+  "icon": "icon.png",
   "version": "0.1.0",
   "publisher": "rails-ide-kit",
   "license": "MIT",

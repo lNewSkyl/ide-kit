@@ -2,6 +2,7 @@
   "name": "blame",
   "displayName": "IDE Kit: Blame",
   "description": "Annotate with Git Blame and Select in Git Log from the line number menu, with a compact blame column colored by commit age.",
+  "icon": "icon.png",
   "version": "0.1.0",
   "publisher": "rails-ide-kit",
   "license": "MIT",

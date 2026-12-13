@@ -2,6 +2,7 @@
   "name": "core",
   "displayName": "IDE Kit: Core",
   "description": "Shared workbench patch and feature flags for the IDE Kit extensions: panel actions row, popups next to the cursor, test row highlight, blame colors.",
+  "icon": "icon.png",
   "version": "0.1.0",
   "publisher": "rails-ide-kit",
   "license": "MIT",
