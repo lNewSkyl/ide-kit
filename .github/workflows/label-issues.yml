@@ -1,0 +1,24 @@
+name: Label issues
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          pkg=$(printf '%s\n' "$BODY" | awk '/^### Extension/{f=1; next} f && NF {print; exit}' | sed 's/ — .*//' | tr -d '\r')
+          case "$pkg" in
+            ''|'Not sure'|*[!a-z-]*) exit 0 ;;
+          esac
+          gh issue edit "$NUMBER" --repo "$REPO" --add-label "pkg:$pkg"

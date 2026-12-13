@@ -30,6 +30,7 @@ Built for Cursor on macOS. Most features also work in VS Code.
 - [Recommended setup](#recommended-setup)
 - [Keymap](#keymap)
 - [Build and install](#build-and-install)
+- [Releasing](#releasing)
 - [License](#license)
 
 ## Extensions
@@ -284,7 +285,16 @@ for f in $(ls dist/*.vsix | grep -v 'ide-kit\.ide-kit') dist/ide-kit.ide-kit-0*.
 
 `scripts/build.sh` builds one `.vsix` per folder in `packages/` into `dist/`, copying the modules from `shared/` into each. Install the packs last, after the extensions they list. Restart Cursor afterwards: the first start applies the workbench patch and generates the project icons, the second shows them.
 
-Every package has its own version and `CHANGELOG.md`. Releases are tagged `<package>-v<version>`, for example `rails-navigation-v0.2.4`.
+## Releasing
+
+Every package has its own version and `CHANGELOG.md`. To release one:
+
+1. Bump `version` in `packages/<package>/package.json` and add a `## <version> (<date>)` entry to its `CHANGELOG.md`.
+2. Commit, then tag and push: `git tag -a rails-navigation-v0.2.5 -m "rails-navigation 0.2.5" && git push origin main rails-navigation-v0.2.5`.
+
+The tag starts the [Release workflow](.github/workflows/release.yml). It checks that the tag matches the version, builds the `.vsix`, attaches it to a GitHub release with the changelog entry as notes, and publishes it to Open VSX through [trusted publishing](https://github.com/eclipse/openvsx/wiki/Trusted-Publishing), without an access token. Release a pack after the extensions it lists.
+
+The workflow can also be started by hand from the Actions tab for a package whose tag already exists, with or without publishing to Open VSX.
 
 ## License
 

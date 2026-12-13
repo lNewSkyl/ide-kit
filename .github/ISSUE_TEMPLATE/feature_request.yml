@@ -1,0 +1,35 @@
+name: Feature request
+description: A JetBrains habit you miss, or an idea for an IDE Kit extension
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Extension
+      description: Which extension should it go into? Pick "Not sure" for something new.
+      options:
+        - "changes-shelf — IDE Kit: Changes & Shelf"
+        - "debug-console — IDE Kit: Debug Console Scroll"
+        - "find-in-files — IDE Kit: Find in Files"
+        - "git-blame — IDE Kit: Git Blame"
+        - "git-branches — IDE Kit: Git Branches"
+        - "navigation-bar — IDE Kit: Navigation Bar"
+        - "rails-i18n — IDE Kit: Rails I18n"
+        - "rails-icons — IDE Kit: Rails File Icons"
+        - "rails-navigation — IDE Kit: Rails Navigation"
+        - "search-files — IDE Kit: Search Files"
+        - "slim-haml — IDE Kit: Slim, Haml & js.erb"
+        - "test-folders — IDE Kit: Test Folders"
+        - "workbench-look — IDE Kit: Workbench Look"
+        - "ide-kit — IDE Kit"
+        - "ide-kit-rails — IDE Kit for Rails"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you would like
+      description: How it works in RubyMine or another JetBrains IDE, and how you would use it.
+    validations:
+      required: true

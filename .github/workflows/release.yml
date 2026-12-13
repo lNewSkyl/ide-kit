@@ -1,0 +1,93 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - '*-v[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package folder name in packages/, released at the version in its package.json (the tag must already exist)
+        required: true
+        type: string
+      publish:
+        description: Also publish to Open VSX
+        required: true
+        type: boolean
+        default: true
+
+concurrency:
+  group: release-${{ github.ref_name }}-${{ inputs.package }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      name: ${{ steps.info.outputs.name }}
+      tag: ${{ steps.info.outputs.tag }}
+      title: ${{ steps.info.outputs.title }}
+      vsix: ${{ steps.info.outputs.vsix }}
+      notes: ${{ steps.info.outputs.notes }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - id: info
+        env:
+          WHAT: ${{ github.event_name == 'push' && github.ref_name || inputs.package }}
+        run: node scripts/release-info.js "$WHAT"
+      - run: ./scripts/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vsix
+          path: ${{ steps.info.outputs.vsix }}
+          if-no-files-found: error
+
+  github-release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: vsix
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ needs.build.outputs.tag }}
+          TITLE: ${{ needs.build.outputs.title }}
+          NOTES: ${{ needs.build.outputs.notes }}
+          VSIX: ${{ needs.build.outputs.vsix }}
+        run: |
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$VSIX" --clobber --repo "$REPO"
+          else
+            gh release create "$TAG" "$VSIX" --verify-tag --title "$TITLE" --notes "$NOTES" --repo "$REPO"
+          fi
+
+  open-vsx:
+    needs: build
+    if: github.event_name == 'push' || inputs.publish
+    runs-on: ubuntu-latest
+    environment: open-vsx
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: vsix
+          path: dist
+      - env:
+          VSIX: ${{ needs.build.outputs.vsix }}
+        run: npx --yes ovsx@1.5.0 publish "$VSIX" --trusted-publishing

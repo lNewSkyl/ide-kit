@@ -1,0 +1,69 @@
+name: Bug report
+description: Something in an IDE Kit extension does not work as expected
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Extension
+      description: Which extension is it about?
+      options:
+        - "changes-shelf — IDE Kit: Changes & Shelf"
+        - "debug-console — IDE Kit: Debug Console Scroll"
+        - "find-in-files — IDE Kit: Find in Files"
+        - "git-blame — IDE Kit: Git Blame"
+        - "git-branches — IDE Kit: Git Branches"
+        - "navigation-bar — IDE Kit: Navigation Bar"
+        - "rails-i18n — IDE Kit: Rails I18n"
+        - "rails-icons — IDE Kit: Rails File Icons"
+        - "rails-navigation — IDE Kit: Rails Navigation"
+        - "search-files — IDE Kit: Search Files"
+        - "slim-haml — IDE Kit: Slim, Haml & js.erb"
+        - "test-folders — IDE Kit: Test Folders"
+        - "workbench-look — IDE Kit: Workbench Look"
+        - "ide-kit — IDE Kit"
+        - "ide-kit-rails — IDE Kit for Rails"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a Rails project
+        2. Cmd+click on ...
+        3. ...
+  - type: input
+    id: editor
+    attributes:
+      label: Editor and version
+      description: Help → About in Cursor or VS Code.
+      placeholder: Cursor 3.34.8
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      placeholder: "0.2.4"
+  - type: dropdown
+    id: patch
+    attributes:
+      label: Is the Workbench Look patch enabled?
+      options:
+        - "Yes"
+        - "No"
+        - "Not sure"
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: macOS 26.2
