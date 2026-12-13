@@ -677,8 +677,14 @@
           "type": "boolean",
           "default": true,
           "description": "Hide the Ruby LSP code lens links (Run | Run in terminal | Debug) above tests. The code lens stays enabled so the gutter run icons keep working."
+        },
+        "rubymineViews.uiPatch.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Patch the Cursor workbench with the RubyMine-style UI tweaks (panel actions row, popup placement, test rows, blame colors). Copies two files into the Cursor installation; Cursor may then report the installation as corrupted. Requires a restart."
         }
       }
     }
-  }
+  },
+  "license": "MIT"
 }
