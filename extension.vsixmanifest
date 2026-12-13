@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
   <Metadata>
-    <Identity Language="en-US" Id="rubymine-views" Version="0.0.52" Publisher="local"/>
+    <Identity Language="en-US" Id="rubymine-views" Version="0.0.53" Publisher="local"/>
     <DisplayName>RubyMine-like view highlighting</DisplayName>
     <Description xml:space="preserve">HAML filters, multi-line Ruby, JS ERB and template locals colored like RubyMine</Description>
     <Properties><Property Id="Microsoft.VisualStudio.Code.Engine" Value="^1.80.0"/></Properties>
