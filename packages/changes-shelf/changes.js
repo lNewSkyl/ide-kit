@@ -542,6 +542,13 @@ function activate(ctx) {
   const msg = (type) => () => panel && panel.webview.postMessage({ type });
   ctx.subscriptions.push(
     vscode.window.registerWebviewViewProvider('ideKit.changes', viewProvider, { webviewOptions: { retainContextWhenHidden: true } }),
+    vscode.workspace.onDidChangeConfiguration((e) => {
+      if (!e.affectsConfiguration('workbench.iconTheme')) return;
+      iconTheme = null;
+      if (!panel) return;
+      panel.webview.options = { ...panel.webview.options, localResourceRoots: [vscode.Uri.file(context.extensionPath), vscode.Uri.file(loadIconTheme().dir), vscode.Uri.file('/Applications/Cursor.app/Contents/Resources/app/out/media')] };
+      post();
+    }),
     vscode.workspace.registerTextDocumentContentProvider(EMPTY, { provideTextDocumentContent: () => '' }),
     vscode.commands.registerCommand('ideKit.changes.diff', diff),
     vscode.commands.registerCommand('ideKit.changes.rollback', rollback),

@@ -3,6 +3,7 @@
 ## 0.2.2 (2026-12-14)
 
 - Add to VCS works on a folder or the whole Unversioned Files group, from its context menu or the button on the row.
+- File icons in the Changes view follow a change of the file icon theme without reloading the window.
 - The Changes view no longer stays empty with an error when the file icon theme has no folder icons, for example right after reinstalling.
 - Commands appear in the Command Palette under "IDE Kit".
 - The Open VSX page lists the features, commands and settings instead of a one-line summary.
