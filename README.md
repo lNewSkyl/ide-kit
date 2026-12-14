@@ -29,7 +29,8 @@ Built for Cursor on macOS. Most features also work in VS Code.
 - [Extension packs](#extension-packs)
 - [Recommended setup](#recommended-setup)
 - [Keymap](#keymap)
-- [Build and install](#build-and-install)
+- [Install](#install)
+- [Build from source](#build-from-source)
 - [Releasing](#releasing)
 - [License](#license)
 
@@ -276,7 +277,21 @@ Every extension works on its own: install only the ones you want. A few of them 
 | F3 / Cmd+F3 | Toggle bookmark / list bookmarks | |
 | Cmd+F1 | Select file in the explorer | |
 
-## Build and install
+## Install
+
+All extensions are published on [Open VSX](https://open-vsx.org/namespace/ide-kit), the marketplace Cursor uses. Search for `ide-kit` in the Extensions view (Cmd+Shift+X), or install from the terminal:
+
+```sh
+cursor --install-extension ide-kit.ide-kit-rails
+```
+
+- [IDE Kit](https://open-vsx.org/extension/ide-kit/ide-kit) and [IDE Kit for Rails](https://open-vsx.org/extension/ide-kit/ide-kit-rails) install a whole set at once; see [Extension packs](#extension-packs).
+- [Workbench Look](https://open-vsx.org/extension/ide-kit/workbench-look) is not in the packs. [Read about it](#workbench-look) before installing.
+- Every release also attaches its `.vsix` to [GitHub Releases](https://github.com/lNewSkyl/ide-kit/releases), for `cursor --install-extension <file>.vsix`.
+
+Restart Cursor after installing Rails File Icons or Workbench Look: the first start generates the project icons and applies the patch, the second shows them.
+
+## Build from source
 
 ```sh
 ./scripts/build.sh
