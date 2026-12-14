@@ -264,9 +264,7 @@
   color: #ffffff !important;
 }
 
-.part.statusbar [id$=".ideKit.flags"],
-.part.statusbar [id$=".ideKit.peekOpened"],
-.part.statusbar [id$=".ideKit.peekClosed"] {
+.part.statusbar [id$=".ideKit.flags"] {
   display: none !important;
 }
 
@@ -274,10 +272,10 @@
   visibility: hidden !important;
   pointer-events: none !important;
 }
-.rm-sidebar-line[data-rm-sidebar-side="left"] .monaco-workbench .part.sidebar {
-  border-right: 1px solid var(--vscode-editorLineNumber-foreground, #5c6370) !important;
+.rm-sidebar-line[data-rm-sidebar-side="left"] .monaco-workbench .part.editor:not(.embedded-aux-bar-editor) {
+  border-left: 1px solid var(--vscode-editorLineNumber-foreground, #5c6370) !important;
 }
 
-.rm-sidebar-line[data-rm-sidebar-side="right"] .monaco-workbench .part.sidebar {
-  border-left: 1px solid var(--vscode-editorLineNumber-foreground, #5c6370) !important;
+.rm-sidebar-line[data-rm-sidebar-side="right"] .monaco-workbench .part.editor:not(.embedded-aux-bar-editor) {
+  border-right: 1px solid var(--vscode-editorLineNumber-foreground, #5c6370) !important;
 }

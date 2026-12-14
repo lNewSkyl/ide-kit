@@ -370,32 +370,6 @@
     }
   }, true);
 
-  const signal = (name) => {
-    const item = document.querySelector(`[id$=".ideKit.${name}"]`);
-    const target = item && (item.querySelector('a') || item);
-    if (target) target.click();
-  };
-  let peekPoll = null;
-  window.addEventListener('mousedown', (e) => {
-    if (!e.isTrusted || e.button !== 0 || !flag('keepScrollAfterChangePeek')) return;
-    const t = e.target;
-    if (!t || !t.closest || !t.closest('.dirty-diff-glyph')) return;
-    signal('peekOpened');
-    clearInterval(peekPoll);
-    let seen = false;
-    let ticks = 0;
-    peekPoll = setInterval(() => {
-      const open = !!document.querySelector('.zone-widget.dirty-diff');
-      ticks++;
-      if (open) seen = true;
-      if ((seen && !open) || (!seen && ticks > 20)) {
-        clearInterval(peekPoll);
-        peekPoll = null;
-        if (seen) signal('peekClosed');
-      }
-    }, 100);
-  }, true);
-
   let press = null;
   let confirm = false;
   const lastDown = { index: null, t: 0 };

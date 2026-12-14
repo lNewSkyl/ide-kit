@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.6 (2026-12-14)
+
+- The line between the side bar and the editor is drawn on the editor edge, so the Changes view no longer covers it.
+- Removed the scroll restore after the change peek: it made the editor jump twice.
+
 ## 0.2.5 (2026-12-14)
 
 - The line between the side bar and the editor is now actually visible: it is drawn as the side bar border in the line-number color, on whichever side the side bar really is (Cursor marks a left side bar as "right").

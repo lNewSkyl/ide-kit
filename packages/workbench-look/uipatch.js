@@ -37,7 +37,7 @@ function remove() {
   unpatch(dir());
 }
 
-const FLAGS = ['hideBreadcrumbsInViews', 'hideBreadcrumbsInRuby', 'panelActionsRow', 'popupsNearCursor', 'testRowHighlight', 'blameColors', 'hideRubyCodeLens', 'closeChangePeekOnClickOutside', 'keepScrollAfterChangePeek', 'sidebarSeparator'];
+const FLAGS = ['hideBreadcrumbsInViews', 'hideBreadcrumbsInRuby', 'panelActionsRow', 'popupsNearCursor', 'testRowHighlight', 'blameColors', 'hideRubyCodeLens', 'closeChangePeekOnClickOutside', 'sidebarSeparator'];
 
 function activate(context) {
   context.subscriptions.push(
@@ -65,38 +65,7 @@ function activate(context) {
     flags.show();
   };
   syncFlags();
-  const peek = { snap: null, auto: null, opened: 0 };
-  const topOf = (ed) => (ed && ed.visibleRanges.length ? ed.visibleRanges[0].start.line : null);
-  for (const [name, cmd] of [['peekOpened', 'ideKit.ui.peekOpened'], ['peekClosed', 'ideKit.ui.peekClosed']]) {
-    const item = vscode.window.createStatusBarItem(`ideKit.${name}`, vscode.StatusBarAlignment.Left, -20001);
-    item.name = `IDE Kit ${name}`;
-    item.text = name;
-    item.command = cmd;
-    item.show();
-    context.subscriptions.push(item);
-  }
-  context.subscriptions.push(
-    vscode.commands.registerCommand('ideKit.ui.peekOpened', () => {
-      const ed = vscode.window.activeTextEditor;
-      peek.snap = ed ? { doc: ed.document, top: topOf(ed) } : null;
-      peek.auto = null;
-      peek.opened = Date.now();
-    }),
-    vscode.window.onDidChangeTextEditorVisibleRanges((e) => {
-      if (!peek.snap || e.textEditor.document !== peek.snap.doc) return;
-      if (Date.now() - peek.opened < 1500) peek.auto = topOf(e.textEditor);
-      else peek.auto = -1;
-    }),
-    vscode.commands.registerCommand('ideKit.ui.peekClosed', () => {
-      const snap = peek.snap;
-      peek.snap = null;
-      const ed = vscode.window.activeTextEditor;
-      if (!snap || !ed || ed.document !== snap.doc || snap.top === null || peek.auto === null || peek.auto === -1) return;
-      if (topOf(ed) === snap.top) return;
-      const pos = new vscode.Position(snap.top, 0);
-      ed.revealRange(new vscode.Range(pos, pos), vscode.TextEditorRevealType.AtTop);
-    }),
-  );
+
   context.subscriptions.push(flags, vscode.workspace.onDidChangeConfiguration((e) => { if (e.affectsConfiguration('ideKit.ui')) syncFlags(); }));
   if (context.globalState.get('ideKit.uiPatch.disabled')) return;
   if (!vscode.workspace.getConfiguration('ideKit').get('uiPatch.enabled')) {
