@@ -274,6 +274,11 @@
     FL = readFlags();
     document.documentElement.classList.toggle('rm-hide-ruby-lens', flag('hideRubyCodeLens'));
     document.documentElement.classList.toggle('rm-sidebar-line', flag('sidebarSeparator'));
+    try {
+      const sb = document.querySelector('.monaco-workbench > .monaco-grid-view .part.sidebar') || document.querySelector('.part.sidebar');
+      const ed = document.querySelector('.part.editor:not(.embedded-aux-bar-editor)');
+      if (sb && ed) document.documentElement.dataset.rmSidebarSide = sb.getBoundingClientRect().left < ed.getBoundingClientRect().left ? 'left' : 'right';
+    } catch (e) {}
     try { markPanelRow(); } catch (e) {}
     try { markCrumbs(); } catch (e) {}
     try { markHeat(); } catch (e) {}
@@ -363,6 +368,32 @@
       const close = w.querySelector('.peekview-actions .codicon-close');
       if (close) setTimeout(() => close.click(), 0);
     }
+  }, true);
+
+  const signal = (name) => {
+    const item = document.querySelector(`[id$=".ideKit.${name}"]`);
+    const target = item && (item.querySelector('a') || item);
+    if (target) target.click();
+  };
+  let peekPoll = null;
+  window.addEventListener('mousedown', (e) => {
+    if (!e.isTrusted || e.button !== 0 || !flag('keepScrollAfterChangePeek')) return;
+    const t = e.target;
+    if (!t || !t.closest || !t.closest('.dirty-diff-glyph')) return;
+    signal('peekOpened');
+    clearInterval(peekPoll);
+    let seen = false;
+    let ticks = 0;
+    peekPoll = setInterval(() => {
+      const open = !!document.querySelector('.zone-widget.dirty-diff');
+      ticks++;
+      if (open) seen = true;
+      if ((seen && !open) || (!seen && ticks > 20)) {
+        clearInterval(peekPoll);
+        peekPoll = null;
+        if (seen) signal('peekClosed');
+      }
+    }, 100);
   }, true);
 
   let press = null;

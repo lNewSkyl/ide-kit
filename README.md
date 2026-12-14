@@ -222,6 +222,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 | `ideKit.ui.hideBreadcrumbsInRuby` | on | Hide the top breadcrumbs for Ruby files |
 | `ideKit.ui.hideBreadcrumbsInViews` | on | Hide the top breadcrumbs for Slim, Haml and ERB |
 | `ideKit.ui.hideRubyCodeLens` | on | Hide Ruby LSP "Run \| Run in terminal \| Debug" links above tests; gutter run icons keep working |
+| `ideKit.ui.keepScrollAfterChangePeek` | on | When the change peek closes, scroll the editor back to where it was before it opened |
 | `ideKit.ui.panelActionsRow` | on | Panel actions (filters, run configuration, terminal buttons) on their own row under the panel tabs |
 | `ideKit.ui.popupsNearCursor` | on | Popups open next to the click or the status bar item instead of the top of the window |
 | `ideKit.ui.sidebarSeparator` | on | A thin line between the side bar and the editor |

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.5 (2026-12-14)
+
+- The line between the side bar and the editor is now actually visible: it is drawn as the side bar border in the line-number color, on whichever side the side bar really is (Cursor marks a left side bar as "right").
+- After the inline change peek closes, the editor scrolls back to where it was before it opened (`ideKit.ui.keepScrollAfterChangePeek`).
+
 ## 0.2.4 (2026-12-14)
 
 - A thin line separates the side bar from the editor (`ideKit.ui.sidebarSeparator`).
