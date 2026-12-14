@@ -272,3 +272,25 @@
   visibility: hidden !important;
   pointer-events: none !important;
 }
+.rm-sidebar-line .monaco-workbench .part.editor {
+  position: relative;
+}
+.rm-sidebar-line .monaco-workbench .part.editor::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--vscode-sideBar-border, var(--vscode-panel-border, #3c3f41));
+  z-index: 40;
+  pointer-events: none;
+}
+.rm-sidebar-line .monaco-workbench:has(.part.sidebar.left) .part.editor::after {
+  left: 0;
+}
+.rm-sidebar-line .monaco-workbench:has(.part.sidebar.right) .part.editor::after {
+  right: 0;
+}
+.rm-sidebar-line .monaco-workbench.nosidebar .part.editor::after {
+  display: none;
+}

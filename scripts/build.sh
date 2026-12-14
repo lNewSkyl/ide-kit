@@ -2,6 +2,7 @@
 set -e
 cd "$(dirname "$0")/.."
 ROOT=$(pwd)
+node scripts/readmes.js
 rm -rf dist
 mkdir -p dist/stage
 for dir in packages/*/; do

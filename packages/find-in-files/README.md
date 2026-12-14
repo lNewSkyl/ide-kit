@@ -2,8 +2,21 @@
 
 A JetBrains-style Find in Files popup with live preview in one reusable tab, match case, words and regex toggles.
 
-Green rows for test files and one click to preview, second click to open, come with the optional [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look).
+## Features
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#find-in-files), small extensions that bring JetBrains IDE habits to Cursor and VS Code.
+<p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/find-in-files.png" alt="Find in Files popup with matches and a live preview"></p>
+
+- **Find in Files** (Cmd+Shift+F); in the selected folder when the explorer has focus.
+- Match case, words and regex toggles.
+- Results are sorted by file path, as in RubyMine, with the current file on top; in a Rails app this puts `spec/` after `app/`, `config/`, `db/` and `lib/`.
+- Results [preview the same way as Search Files](https://github.com/lNewSkyl/ide-kit#search-files): one reusable tab, Escape returns.
+
+## Commands
+
+| Command | ID |
+| --- | --- |
+| IDE Kit: Find in Files… | `ideKit.findInFiles` |
+
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#find-in-files), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

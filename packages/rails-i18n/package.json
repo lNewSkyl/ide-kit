@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Rails I18n",
   "description": "Hover, go to definition, and create or edit translations for Rails i18n keys from the editor.",
   "icon": "icon.png",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -41,17 +41,17 @@
       {
         "command": "ideKit.i18n.create",
         "title": "Create I18n Translation\u2026",
-        "category": "I18n"
+        "category": "IDE Kit"
       },
       {
         "command": "ideKit.i18n.edit",
         "title": "Edit I18n Translation\u2026",
-        "category": "I18n"
+        "category": "IDE Kit"
       },
       {
         "command": "ideKit.i18n.reload",
         "title": "Reload Translations",
-        "category": "I18n"
+        "category": "IDE Kit"
       }
     ],
     "menus": {

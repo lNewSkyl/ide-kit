@@ -2,6 +2,40 @@
 
 RubyMine-style Changes view with commit, rollback and diff, a Shelf for parked changes, a merge conflict flow, and trailing whitespace trimmed only on changed lines.
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#changes--shelf), small extensions that bring JetBrains IDE habits to Cursor and VS Code.
+## Features
+
+<p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/changes.png" width="640" alt="Changes view with change lists, unversioned files and the commit box"></p>
+
+- **Changes view.** A RubyMine-style tree in Source Control with:
+  - a commit message box (Cmd+K focuses it);
+  - rollback and diff;
+  - Add to VCS for a file, a folder or the whole Unversioned Files group;
+  - delete with the Delete key;
+  - Commit and Push, through [Git Branches](https://github.com/lNewSkyl/ide-kit#git-branches) when it is installed.
+- **Shelf.** Shelve and unshelve changes, with a recycle bin.
+- **Merge conflicts.** A RubyMine-like resolve flow for merge, rebase, cherry-pick, revert and shelf conflicts, with continue and abort. [Git Branches](https://github.com/lNewSkyl/ide-kit#git-branches) uses it when both are installed.
+- **Trailing whitespace** is trimmed on save, only on the lines you changed.
+
+## Commands
+
+| Command | ID |
+| --- | --- |
+| IDE Kit: Shelve Changes… | `ideKit.shelf.shelve` |
+| IDE Kit: Refresh Shelf | `ideKit.shelf.refresh` |
+| IDE Kit: Show/Hide Recycled Shelves | `ideKit.shelf.toggleRecycled` |
+| IDE Kit: Rollback All Changes… | `ideKit.changes.rollbackAll` |
+| IDE Kit: Refresh Changes | `ideKit.changes.refresh` |
+| IDE Kit: Commit… | `ideKit.changes.focusMessage` |
+| IDE Kit: Resolve Shelf Conflicts… | `ideKit.shelf.resolveConflicts` |
+| IDE Kit: Collapse All Changes | `ideKit.changes.collapseAll` |
+| IDE Kit: Expand All Changes | `ideKit.changes.expandAll` |
+| IDE Kit: Show Changes | `ideKit.changes.show` |
+| IDE Kit: Resolve Conflicts… | `ideKit.conflicts.show` |
+| IDE Kit: Apply Merge | `ideKit.conflicts.apply` |
+| IDE Kit: Merge / Rebase in Progress… | `ideKit.conflicts.operation` |
+| IDE Kit: Continue Rebase / Merge / Cherry-Pick | `ideKit.conflicts.continue` |
+| IDE Kit: Abort Rebase / Merge / Cherry-Pick | `ideKit.conflicts.abort` |
+
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#changes--shelf), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

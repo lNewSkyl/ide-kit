@@ -273,6 +273,7 @@
   function tick() {
     FL = readFlags();
     document.documentElement.classList.toggle('rm-hide-ruby-lens', flag('hideRubyCodeLens'));
+    document.documentElement.classList.toggle('rm-sidebar-line', flag('sidebarSeparator'));
     try { markPanelRow(); } catch (e) {}
     try { markCrumbs(); } catch (e) {}
     try { markHeat(); } catch (e) {}
@@ -350,6 +351,18 @@
     const t = e.target;
     if (!t || !t.closest || !t.closest('.monaco-editor .view-lines')) return;
     setTimeout(() => sendKey({ key: 'F18', code: 'F18', keyCode: 129, meta: true, shift: true, alt: true, ctrl: true }), 0);
+  }, true);
+
+  window.addEventListener('mousedown', (e) => {
+    if (!e.isTrusted || !flag('closeChangePeekOnClickOutside')) return;
+    const t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('.dirty-diff-glyph, .context-view, .monaco-menu-container, .quick-input-widget, .monaco-dialog-box')) return;
+    for (const w of document.querySelectorAll('.zone-widget.dirty-diff')) {
+      if (w.contains(t)) continue;
+      const close = w.querySelector('.peekview-actions .codicon-close');
+      if (close) setTimeout(() => close.click(), 0);
+    }
   }, true);
 
   let press = null;

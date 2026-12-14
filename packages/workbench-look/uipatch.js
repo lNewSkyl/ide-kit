@@ -37,7 +37,7 @@ function remove() {
   unpatch(dir());
 }
 
-const FLAGS = ['hideBreadcrumbsInViews', 'hideBreadcrumbsInRuby', 'panelActionsRow', 'popupsNearCursor', 'testRowHighlight', 'blameColors', 'hideRubyCodeLens'];
+const FLAGS = ['hideBreadcrumbsInViews', 'hideBreadcrumbsInRuby', 'panelActionsRow', 'popupsNearCursor', 'testRowHighlight', 'blameColors', 'hideRubyCodeLens', 'closeChangePeekOnClickOutside', 'sidebarSeparator'];
 
 function activate(context) {
   context.subscriptions.push(

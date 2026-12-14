@@ -106,9 +106,18 @@ async function refresh(context) {
   if (pick) vscode.commands.executeCommand('workbench.action.reloadWindow');
 }
 
+async function offerTheme(context) {
+  if (context.globalState.get('ideKit.icons.offered')) return;
+  if (vscode.workspace.getConfiguration('workbench').get('iconTheme') === 'ide-kit-icons') return;
+  await context.globalState.update('ideKit.icons.offered', true);
+  const pick = await vscode.window.showInformationMessage('Use IDE Kit Rails File Icons as the file icon theme?', 'Use Rails Icons', 'Not Now');
+  if (pick === 'Use Rails Icons') await vscode.workspace.getConfiguration('workbench').update('iconTheme', 'ide-kit-icons', vscode.ConfigurationTarget.Global);
+}
+
 function activate(context) {
   context.subscriptions.push(vscode.commands.registerCommand('ideKit.projectIcons.refresh', () => refresh(context)));
   setTimeout(() => refresh(context).catch(() => {}), 3000);
+  offerTheme(context).catch(() => {});
 }
 
 module.exports = { activate, build, iconFor, RULES };

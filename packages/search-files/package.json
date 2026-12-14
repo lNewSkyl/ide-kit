@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Search Files",
   "description": "A Search Files popup (Shift Shift) that previews files in one reusable tab and returns you where you started.",
   "icon": "icon.png",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {

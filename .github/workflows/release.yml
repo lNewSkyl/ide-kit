@@ -41,6 +41,7 @@ jobs:
         env:
           WHAT: ${{ github.event_name == 'push' && github.ref_name || inputs.package }}
         run: node scripts/release-info.js "$WHAT"
+      - run: node scripts/readmes.js --check
       - run: ./scripts/build.sh
       - uses: actions/upload-artifact@v4
         with:

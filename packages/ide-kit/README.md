@@ -2,10 +2,20 @@
 
 JetBrains-style workflow in Cursor and VS Code: branches popup, Changes and Shelf, blame, Search Files, Find in Files, navigation bar, test folders and Debug Console scroll buttons.
 
-It installs: `ide-kit.git-branches`, `ide-kit.changes-shelf`, `ide-kit.git-blame`, `ide-kit.search-files`, `ide-kit.find-in-files`, `ide-kit.navigation-bar`, `ide-kit.debug-console`, `ide-kit.test-folders`, `eamodio.gitlens`.
+## What it installs
+
+- [IDE Kit: Git Branches](https://open-vsx.org/extension/ide-kit/git-branches): RubyMine-style branches popup in the status bar: checkout, new branch, merge, rebase, compare, delete; plus Push and Update Project.
+- [IDE Kit: Changes & Shelf](https://open-vsx.org/extension/ide-kit/changes-shelf): RubyMine-style Changes view with commit, rollback and diff, a Shelf for parked changes, a merge conflict flow, and trailing whitespace trimmed only on changed lines.
+- [IDE Kit: Git Blame](https://open-vsx.org/extension/ide-kit/git-blame): Annotate with Git Blame and Select in Git Log from the line number context menu, like in JetBrains IDEs. Uses GitLens.
+- [IDE Kit: Search Files](https://open-vsx.org/extension/ide-kit/search-files): A Search Files popup (Shift Shift) that previews files in one reusable tab and returns you where you started.
+- [IDE Kit: Find in Files](https://open-vsx.org/extension/ide-kit/find-in-files): A JetBrains-style Find in Files popup with live preview in one reusable tab, match case, words and regex toggles.
+- [IDE Kit: Navigation Bar](https://open-vsx.org/extension/ide-kit/navigation-bar): File path and symbol breadcrumbs in the status bar with a Navigate to popup, like the JetBrains navigation bar.
+- [IDE Kit: Debug Console Scroll](https://open-vsx.org/extension/ide-kit/debug-console): Scroll to Top and Scroll to Bottom buttons in the Debug Console toolbar, so long debugger output is easy to jump through.
+- [IDE Kit: Test Folders](https://open-vsx.org/extension/ide-kit/test-folders): Test sources in green and excluded folders in grey in the explorer and tabs, with their own VCS colors, like test roots in JetBrains IDEs.
+- [GitLens](https://open-vsx.org/extension/eamodio/gitlens): blame, history and the git log that Git Blame opens
 
 The optional [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look) is not part of the pack: it modifies Cursor's installed files, so install it on its own if you want it.
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#extension-packs), small extensions that bring JetBrains IDE habits to Cursor and VS Code.
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#extension-packs), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

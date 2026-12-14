@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3 (2026-12-14)
+
+- Commands appear in the Command Palette under "IDE Kit".
+- The Open VSX page lists the features, commands and settings instead of a one-line summary.
+
 ## 0.2.2 (2026-12-14)
 
 - Results are sorted by file path, line and column, with the current file on top, as in RubyMine.

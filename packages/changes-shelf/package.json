@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Changes & Shelf",
   "description": "RubyMine-style Changes view with commit, rollback and diff, a Shelf for parked changes, a merge conflict flow, and trailing whitespace trimmed only on changed lines.",
   "icon": "icon.png",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -39,144 +39,145 @@
       {
         "command": "ideKit.shelf.shelve",
         "title": "Shelve Changes…",
-        "category": "Shelf",
+        "category": "IDE Kit",
         "icon": "$(package)"
       },
       {
         "command": "ideKit.shelf.unshelve",
         "title": "Unshelve",
-        "category": "Shelf",
+        "category": "IDE Kit",
         "icon": "$(arrow-down)"
       },
       {
         "command": "ideKit.shelf.delete",
         "title": "Delete",
-        "category": "Shelf",
+        "category": "IDE Kit",
         "icon": "$(trash)"
       },
       {
         "command": "ideKit.shelf.restore",
         "title": "Restore from Recycled",
-        "category": "Shelf",
+        "category": "IDE Kit",
         "icon": "$(discard)"
       },
       {
         "command": "ideKit.shelf.diff",
         "title": "Show Diff",
-        "category": "Shelf",
+        "category": "IDE Kit",
         "icon": "$(diff)"
       },
       {
         "command": "ideKit.shelf.refresh",
-        "title": "Refresh",
-        "category": "Shelf",
+        "title": "Refresh Shelf",
+        "category": "IDE Kit",
         "icon": "$(refresh)"
       },
       {
         "command": "ideKit.shelf.toggleRecycled",
-        "title": "Show/Hide Recycled",
-        "category": "Shelf",
+        "title": "Show/Hide Recycled Shelves",
+        "category": "IDE Kit",
         "icon": "$(history)"
       },
       {
         "command": "ideKit.changes.diff",
         "title": "Show Diff",
-        "category": "Changes",
+        "category": "IDE Kit",
         "icon": "$(diff)"
       },
       {
         "command": "ideKit.changes.rollback",
         "title": "Rollback…",
-        "category": "Changes",
+        "category": "IDE Kit",
         "icon": "$(discard)"
       },
       {
         "command": "ideKit.changes.rollbackAll",
         "title": "Rollback All Changes…",
-        "category": "Changes",
+        "category": "IDE Kit",
         "icon": "$(discard)"
       },
       {
         "command": "ideKit.changes.addToVcs",
         "title": "Add to VCS",
-        "category": "Changes",
+        "category": "IDE Kit",
         "icon": "$(add)"
       },
       {
         "command": "ideKit.changes.delete",
         "title": "Delete…",
-        "category": "Changes"
+        "category": "IDE Kit"
       },
       {
         "command": "ideKit.changes.refresh",
-        "title": "Refresh",
-        "category": "Changes",
+        "title": "Refresh Changes",
+        "category": "IDE Kit",
         "icon": "$(refresh)"
       },
       {
         "command": "ideKit.changes.focusMessage",
         "title": "Commit…",
-        "category": "Changes"
+        "category": "IDE Kit"
       },
       {
         "command": "ideKit.shelf.resolveConflicts",
-        "title": "Resolve Conflicts…",
+        "title": "Resolve Shelf Conflicts…",
+        "category": "IDE Kit",
         "icon": "$(git-merge)"
       },
       {
         "command": "ideKit.changes.jumpToSource",
         "title": "Jump to Source",
-        "category": "Changes"
+        "category": "IDE Kit"
       },
       {
         "command": "ideKit.changes.collapseAll",
-        "title": "Collapse All",
-        "category": "Changes",
+        "title": "Collapse All Changes",
+        "category": "IDE Kit",
         "icon": "$(collapse-all)"
       },
       {
         "command": "ideKit.changes.expandAll",
-        "title": "Expand All",
-        "category": "Changes",
+        "title": "Expand All Changes",
+        "category": "IDE Kit",
         "icon": "$(expand-all)"
       },
       {
         "command": "ideKit.changes.show",
         "title": "Show Changes",
-        "category": "Changes"
+        "category": "IDE Kit"
       },
       {
         "command": "ideKit.shelf.applyMerge",
         "title": "Apply Merge",
         "icon": "$(check)",
-        "category": "Shelf"
+        "category": "IDE Kit"
       },
       {
         "command": "ideKit.conflicts.show",
         "title": "Resolve Conflicts…",
-        "category": "Git",
+        "category": "IDE Kit",
         "icon": "$(git-merge)"
       },
       {
         "command": "ideKit.conflicts.apply",
-        "title": "Apply",
-        "category": "Merge",
+        "title": "Apply Merge",
+        "category": "IDE Kit",
         "icon": "$(check)"
       },
       {
         "command": "ideKit.conflicts.operation",
         "title": "Merge / Rebase in Progress…",
-        "category": "Git"
+        "category": "IDE Kit"
       },
       {
         "command": "ideKit.conflicts.continue",
         "title": "Continue Rebase / Merge / Cherry-Pick",
-        "category": "Git"
+        "category": "IDE Kit"
       },
       {
         "command": "ideKit.conflicts.abort",
         "title": "Abort Rebase / Merge / Cherry-Pick",
-        "category": "Git"
+        "category": "IDE Kit"
       }
     ],
     "menus": {
@@ -328,7 +329,7 @@
         },
         {
           "command": "ideKit.changes.addToVcs",
-          "when": "webviewId == 'ideKit.changes' && webviewSection == 'rmFile' && rmStatus == 'unversioned'",
+          "when": "webviewId == 'ideKit.changes' && (webviewSection == 'rmFile' && rmStatus == 'unversioned' || webviewSection == 'rmDir' && rmUnversioned || webviewSection == 'rmGroup' && rmUnversioned)",
           "group": "2_vcs@2"
         },
         {

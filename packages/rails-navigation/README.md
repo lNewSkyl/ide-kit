@@ -2,8 +2,33 @@
 
 Rails-aware Cmd+click, Find Usages limited to the right model, Choose Declaration, Go to Related and Go to Test.
 
-Cmd+click on a declaration to open Find Usages, and clicks on the Related gutter icons, need the optional [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look).
+## Features
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#rails-navigation), small extensions that bring JetBrains IDE habits to Cursor and VS Code.
+`ide-kit.rails-navigation` · works best with Ruby LSP
+
+<p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/usages.png" width="700" alt="Find Usages popup for a model method"></p>
+
+- **Cmd+click that understands Rails.**
+  - Routes helpers (`*_path`, `*_url`) jump to `config/routes.rb`.
+  - Relations (`has_many :authors, class_name: 'User'`, `through:`, `source:`) jump to the model class.
+  - Constants resolve to the class in the Rails autoload path.
+  - It also handles methods, columns, partials, FactoryBot factories and traits, i18n keys and gem methods.
+  - Cmd+click on a declaration shows its usages (needs [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look)).
+- **Choose Declaration popup.** When a method has several definitions, the one on the receiver's model wins: `Order.paid(...).recent`, `orders.paid`, `current_user.admin?`. Otherwise a RubyMine-style list opens.
+- **Find Usages** (Alt+F7).
+  - Results are grouped by file, line and code, with test files highlighted in green and listed after the app code.
+  - Usages of a scope or class method are limited to its own model: calls on other models with the same method name are skipped.
+- **Go to Related** (Ctrl+Cmd+Up) and **Go to Test** (Cmd+Shift+T), with gutter icons linking controllers and views; clicking an icon needs [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look).
+- The popups preview the same way as [Search Files](https://github.com/lNewSkyl/ide-kit#search-files).
+
+## Commands
+
+| Command | ID |
+| --- | --- |
+| IDE Kit: Go to Related Symbol… | `ideKit.related.goto` |
+| IDE Kit: Go to Test | `ideKit.related.test` |
+| IDE Kit: Find Usages | `ideKit.usages` |
+
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#rails-navigation), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

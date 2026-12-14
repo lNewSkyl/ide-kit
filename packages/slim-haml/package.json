@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Slim, Haml & js.erb",
   "description": "Ruby highlighting inside Haml and .js.erb, template locals coloring, a view outline for Slim and Haml, and haml-lint diagnostics.",
   "icon": "icon.png",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {

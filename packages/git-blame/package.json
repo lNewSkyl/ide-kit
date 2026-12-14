@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Git Blame",
   "description": "Annotate with Git Blame and Select in Git Log from the line number context menu, like in JetBrains IDEs. Uses GitLens.",
   "icon": "icon.png",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -34,15 +34,18 @@
     "commands": [
       {
         "command": "ideKit.annotateBlame",
-        "title": "Annotate with Git Blame"
+        "title": "Annotate with Git Blame",
+        "category": "IDE Kit"
       },
       {
         "command": "ideKit.closeAnnotations",
-        "title": "Close Annotations"
+        "title": "Close Annotations",
+        "category": "IDE Kit"
       },
       {
         "command": "ideKit.selectInGitLog",
-        "title": "Select in Git Log"
+        "title": "Select in Git Log",
+        "category": "IDE Kit"
       }
     ],
     "menus": {

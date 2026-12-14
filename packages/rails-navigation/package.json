@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Rails Navigation",
   "description": "Rails-aware Cmd+click, Find Usages limited to the right model, Choose Declaration, Go to Related and Go to Test.",
   "icon": "icon.png",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -41,25 +41,27 @@
       {
         "command": "ideKit.related.goto",
         "title": "Go to Related Symbol\u2026",
-        "category": "Navigate"
+        "category": "IDE Kit"
       },
       {
         "command": "ideKit.related.test",
         "title": "Go to Test",
-        "category": "Navigate"
+        "category": "IDE Kit"
       },
       {
         "command": "ideKit.related.gutterClick",
-        "title": "Related Gutter Click"
+        "title": "Open Related File from Gutter",
+        "category": "IDE Kit"
       },
       {
         "command": "ideKit.usages",
         "title": "Find Usages",
-        "category": "Navigate"
+        "category": "IDE Kit"
       },
       {
         "command": "ideKit.cmdClick",
-        "title": "Cmd+Click"
+        "title": "Go to Declaration or Usages",
+        "category": "IDE Kit"
       }
     ],
     "menus": {

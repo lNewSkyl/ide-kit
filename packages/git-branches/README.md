@@ -2,6 +2,27 @@
 
 RubyMine-style branches popup in the status bar: checkout, new branch, merge, rebase, compare, delete; plus Push and Update Project.
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#git-branches), small extensions that bring JetBrains IDE habits to Cursor and VS Code.
+## Features
+
+<p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/git-branches.png" width="750" alt="Git Branches popup with actions, recent, local and remote branches"></p>
+
+- **Branches popup.** It opens from the branch in the status bar and lists recent, local and remote branches. It supports:
+  - Smart Checkout;
+  - new branch, rename and compare;
+  - merge and rebase, including checkout and rebase onto the current branch;
+  - pull with merge or rebase, and push;
+  - delete, which recognizes squash-merged branches.
+- **Push** (Cmd+Shift+K) and **Update Project** (Cmd+T).
+- Conflicts open in the resolver of [Changes & Shelf](https://github.com/lNewSkyl/ide-kit#changes--shelf) when it is installed, otherwise in Source Control.
+
+## Commands
+
+| Command | ID |
+| --- | --- |
+| IDE Kit: Branches… | `ideKit.branches` |
+| IDE Kit: Update Project | `ideKit.updateProject` |
+| IDE Kit: Push… | `ideKit.push` |
+
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#git-branches), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

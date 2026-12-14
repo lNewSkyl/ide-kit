@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Workbench Look",
   "description": "Optional workbench patch for a JetBrains-like layout: panel actions row, popups next to the cursor, test row highlight, blame colors, hidden breadcrumbs. Every tweak has its own setting. It modifies Cursor's installed files: read the license note before enabling it.",
   "icon": "icon.png",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -39,11 +39,13 @@
     "commands": [
       {
         "command": "ideKit.uiPatch.apply",
-        "title": "IDE Kit: Apply UI Patch"
+        "title": "Apply UI Patch",
+        "category": "IDE Kit"
       },
       {
         "command": "ideKit.uiPatch.remove",
-        "title": "IDE Kit: Remove UI Patch"
+        "title": "Remove UI Patch",
+        "category": "IDE Kit"
       }
     ],
     "configuration": {
@@ -78,6 +80,16 @@
           "type": "boolean",
           "default": true,
           "description": "Color GitLens file blame by commit age using the RubyMine annotation palette (needs gitlens.blame.heatmap.enabled with hotColor #000000 and coldColor #ff0000)."
+        },
+        "ideKit.ui.closeChangePeekOnClickOutside": {
+          "type": "boolean",
+          "default": true,
+          "description": "Close the inline change peek (opened from a changed-lines marker in the gutter) when you click outside it, like the JetBrains change popup, instead of only with Escape or its close button."
+        },
+        "ideKit.ui.sidebarSeparator": {
+          "type": "boolean",
+          "default": true,
+          "description": "Draw a thin line between the side bar and the editor, so views like Changes do not blend into the editor."
         },
         "ideKit.ui.hideRubyCodeLens": {
           "type": "boolean",

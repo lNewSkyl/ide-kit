@@ -69,7 +69,7 @@ function loadIconTheme() {
   try {
     const file = activeIconTheme();
     const th = JSON.parse(fs.readFileSync(file, 'utf8'));
-    iconTheme = { th, dir: path.dirname(file) };
+    iconTheme = { th: { iconDefinitions: {}, fileNames: {}, fileExtensions: {}, folderNames: {}, ...th }, dir: path.dirname(file) };
   } catch {
     iconTheme = { th: { iconDefinitions: {}, fileNames: {}, fileExtensions: {}, folderNames: {} }, dir: context.extensionPath };
   }
@@ -411,11 +411,13 @@ function render(){
       const ic=el('span','ic');const u=model.dirIcons[r.dir];if(u)ic.style.backgroundImage='url('+u+')';d.appendChild(ic);
       d.appendChild(el('span','name',r.dir));
       d.appendChild(el('span','desc',r.files.length+' file'+(r.files.length===1?'':'s')));
-      d.dataset.vscodeContext=JSON.stringify({webviewSection:'rmDir',preventDefaultContextMenuItems:true});
+      const unv=r.files.some(f=>f.status==='?');
+      if(unv){const acts=el('span','acts');const a=el('span','act',ADD);a.title='Add to VCS';a.addEventListener('click',e=>{e.stopPropagation();select(i,false,false);vscode.postMessage({type:'add'});});acts.appendChild(a);d.appendChild(acts);}
+      d.dataset.vscodeContext=JSON.stringify({webviewSection:'rmDir',rmUnversioned:unv,preventDefaultContextMenuItems:true});
     }else{
       d.appendChild(el('span','name',r.g.label));
       d.appendChild(el('span','desc',r.files.length+' file'+(r.files.length===1?'':'s')));
-      d.dataset.vscodeContext=JSON.stringify({webviewSection:'rmGroup',rmGroup:r.g.id,preventDefaultContextMenuItems:true});
+      d.dataset.vscodeContext=JSON.stringify({webviewSection:'rmGroup',rmGroup:r.g.id,rmUnversioned:r.files.some(f=>f.status==='?'),preventDefaultContextMenuItems:true});
     }
     tree.appendChild(d);
   });

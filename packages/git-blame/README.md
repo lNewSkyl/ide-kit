@@ -2,10 +2,18 @@
 
 Annotate with Git Blame and Select in Git Log from the line number context menu, like in JetBrains IDEs. Uses GitLens.
 
-Requires GitLens.
+## Features
 
-Blame colored by commit age comes with the optional [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look).
+`ide-kit.git-blame` · requires GitLens
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#git-blame), small extensions that bring JetBrains IDE habits to Cursor and VS Code.
+<p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/git-blame.png" width="700" alt="Git blame annotations with dates and authors in the gutter"></p>
+
+- **Annotate with Git Blame** and **Close Annotations** in the line number context menu.
+- **Select in Git Log** opens the commit of the current line in the GitLens commit graph.
+- With the [recommended settings](https://github.com/lNewSkyl/ide-kit#recommended-setup), the blame column looks like RubyMine:
+  - compact `date author` column;
+  - colored by commit age (setting `ideKit.ui.blameColors` of [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look)).
+
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#git-blame), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

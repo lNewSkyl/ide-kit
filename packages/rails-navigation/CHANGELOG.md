@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.5 (2026-12-14)
+
+- Commands appear in the Command Palette under "IDE Kit".
+- The Open VSX page lists the features, commands and settings instead of a one-line summary.
+
 ## 0.2.4 (2026-12-14)
 
 - Cmd+click on a declaration opens Find Usages on the first click.

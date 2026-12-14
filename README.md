@@ -63,7 +63,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 - **Changes view.** A RubyMine-style tree in Source Control with:
   - a commit message box (Cmd+K focuses it);
   - rollback and diff;
-  - Add to VCS;
+  - Add to VCS for a file, a folder or the whole Unversioned Files group;
   - delete with the Delete key;
   - Commit and Push, through [Git Branches](#git-branches) when it is installed.
 - **Shelf.** Shelve and unshelve changes, with a recycle bin.
@@ -131,7 +131,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 <p align="center"><img src="docs/screenshots/explorer.png" width="400" alt="Explorer with Rails file icons, a green spec folder and grey excluded folders"></p>
 
-- Icon theme **"IDE Kit (Atom Material Icons)"**.
+- Icon theme **"IDE Kit (Atom Material Icons)"**. After installing, the extension offers once to switch to it; you can also pick it in `Preferences: File Icon Theme`.
 - Specs, migrations, controllers, helpers, mailers, jobs, channels, serializers, services, locales and config files get their own icons by path.
 - The theme is generated for each opened project. To rebuild it, run `IDE Kit: Refresh File Icons for Project`.
 
@@ -218,11 +218,13 @@ Every extension works on its own: install only the ones you want. A few of them 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `ideKit.ui.blameColors` | on | Color GitLens blame by commit age with the RubyMine palette |
+| `ideKit.ui.closeChangePeekOnClickOutside` | on | Close the inline change peek (from a changed-lines marker in the gutter) when you click outside it |
 | `ideKit.ui.hideBreadcrumbsInRuby` | on | Hide the top breadcrumbs for Ruby files |
 | `ideKit.ui.hideBreadcrumbsInViews` | on | Hide the top breadcrumbs for Slim, Haml and ERB |
 | `ideKit.ui.hideRubyCodeLens` | on | Hide Ruby LSP "Run \| Run in terminal \| Debug" links above tests; gutter run icons keep working |
 | `ideKit.ui.panelActionsRow` | on | Panel actions (filters, run configuration, terminal buttons) on their own row under the panel tabs |
 | `ideKit.ui.popupsNearCursor` | on | Popups open next to the click or the status bar item instead of the top of the window |
+| `ideKit.ui.sidebarSeparator` | on | A thin line between the side bar and the editor |
 | `ideKit.ui.testRowHighlight` | on | Green rows for test files in Find in Files, Search Files and usages |
 
 - **Other tweaks.**

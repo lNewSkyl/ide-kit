@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Find in Files",
   "description": "A JetBrains-style Find in Files popup with live preview in one reusable tab, match case, words and regex toggles.",
   "icon": "icon.png",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -34,7 +34,7 @@
       {
         "command": "ideKit.findInFiles",
         "title": "Find in Files\u2026",
-        "category": "Search"
+        "category": "IDE Kit"
       }
     ]
   }

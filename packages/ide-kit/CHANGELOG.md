@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 (2026-12-14)
+
+- The Open VSX page describes every extension the pack installs.
+
 ## 0.2.1 (2026-12-14)
 
 - Workbench Look is no longer part of the pack. It modifies Cursor's installed files, so it is installed on its own.

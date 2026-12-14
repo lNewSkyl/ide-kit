@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.4 (2026-12-14)
+
+- A thin line separates the side bar from the editor (`ideKit.ui.sidebarSeparator`).
+- Clicking outside the inline change peek closes it (`ideKit.ui.closeChangePeekOnClickOutside`).
+- Commands appear in the Command Palette under "IDE Kit".
+- The Open VSX page lists the features, commands and settings instead of a one-line summary.
+
 ## 0.2.3 (2026-12-14)
 
 - Uninstalling the extension removes the UI patch from Cursor, after Cursor restarts. Before, the patch stayed until `IDE Kit: Remove UI Patch` was run or Cursor was updated.

@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Rails File Icons",
   "description": "A file icon theme based on Atom Material Icons that gives specs, migrations, controllers, jobs, mailers and other Rails files their own icons by path.",
   "icon": "icon.png",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {

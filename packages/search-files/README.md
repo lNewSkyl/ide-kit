@@ -2,8 +2,23 @@
 
 A Search Files popup (Shift Shift) that previews files in one reusable tab and returns you where you started.
 
-Green rows for test files come with the optional [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look).
+## Features
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#search-files), small extensions that bring JetBrains IDE habits to Cursor and VS Code.
+<p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/search-files.png" width="700" alt="Search Files popup with test files highlighted"></p>
+
+- **Search Files** (Shift Shift).
+- Its popup, like those of [Find in Files](https://github.com/lNewSkyl/ide-kit#find-in-files) and [Rails Navigation](https://github.com/lNewSkyl/ide-kit#rails-navigation), behaves the JetBrains way:
+  - one click or the arrow keys preview the result in the background, and double click or Enter opens it;
+  - previews reuse one tab and never evict your open tabs;
+  - clicking into the previewed file keeps you there;
+  - Escape, or a click anywhere else, returns to where you started.
+
+## Commands
+
+| Command | ID |
+| --- | --- |
+| IDE Kit: Search Files | `ideKit.goToFile` |
+
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#search-files), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.
