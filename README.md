@@ -207,7 +207,7 @@ Every extension works on its own: install only the ones you want. A few of them 
   - **Read before enabling.** It copies `ide-kit-ui.{js,css}` into Cursor's workbench folder and adds them to `workbench.html`. Cursor's End User License Agreement (section 1.3 "Use Restrictions", shipped as `LICENSE.txt` inside Cursor.app) does not allow modifying the software, so enabling the patch may breach it. The decision and the risk are yours.
   - It is off until you agree: on first start the extension asks, or run `IDE Kit: Apply UI Patch` (it sets `ideKit.uiPatch.enabled`).
   - Cursor may show a "your installation appears to be corrupt" notice, and a Cursor update removes the patch until the next start.
-  - Run `IDE Kit: Remove UI Patch` to undo it.
+  - Run `IDE Kit: Remove UI Patch` to undo it. Uninstalling the extension also removes the patch, once Cursor restarts.
   - It is not part of the extension packs: install `ide-kit.workbench-look` on its own.
 - **What it adds to the other extensions.**
   - Cmd+click on a method declaration opens [Find Usages](#rails-navigation); a click on a Related gutter icon opens the related file.

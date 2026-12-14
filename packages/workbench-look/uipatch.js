@@ -1,13 +1,13 @@
 const vscode = require('vscode');
 const fs = require('fs');
 const path = require('path');
+const { FILES, TAGS, workbenchDir, unpatch } = require('./unpatch');
 
-const CSS_TAG = '<link rel="stylesheet" href="./ide-kit-ui.css">';
-const JS_TAG = '<script src="./ide-kit-ui.js"></script>';
+const [CSS_TAG, JS_TAG] = TAGS;
 const LEGACY = ['rubymine-ui.css', 'rubymine-ui.js'];
 
 function dir() {
-  return path.join(vscode.env.appRoot, 'out', 'vs', 'code', 'electron-sandbox', 'workbench');
+  return workbenchDir(vscode.env.appRoot);
 }
 
 function apply(context) {
@@ -15,7 +15,7 @@ function apply(context) {
   const html = path.join(d, 'workbench.html');
   if (!fs.existsSync(html)) return false;
   let changed = false;
-  for (const f of ['ide-kit-ui.css', 'ide-kit-ui.js']) {
+  for (const f of FILES) {
     const src = fs.readFileSync(path.join(context.extensionPath, 'uipatch', f), 'utf8');
     const dst = path.join(d, f);
     if (!fs.existsSync(dst) || fs.readFileSync(dst, 'utf8') !== src) { fs.writeFileSync(dst, src); changed = true; }
@@ -34,11 +34,7 @@ function apply(context) {
 }
 
 function remove() {
-  const d = dir();
-  const html = path.join(d, 'workbench.html');
-  const text = fs.readFileSync(html, 'utf8');
-  fs.writeFileSync(html, text.split('\n').filter((l) => !l.includes(CSS_TAG) && !l.includes(JS_TAG)).join('\n'));
-  for (const f of ['ide-kit-ui.css', 'ide-kit-ui.js']) fs.rmSync(path.join(d, f), { force: true });
+  unpatch(dir());
 }
 
 const FLAGS = ['hideBreadcrumbsInViews', 'hideBreadcrumbsInRuby', 'panelActionsRow', 'popupsNearCursor', 'testRowHighlight', 'blameColors', 'hideRubyCodeLens'];
