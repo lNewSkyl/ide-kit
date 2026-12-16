@@ -12,9 +12,9 @@ Claude Code subscription limits in the status bar, like the RubyMine usage indic
   | --- | --- |
   | `percentageBar` (default) | `✳ 42% • 2h 9m`: the 5-hour limit and time to reset, with the 5-hour bar (green) and the weekly bar (blue) under it |
   | `iconOnly` | `✳` only; hover for the numbers |
-  | `cakeDiagram` | `✳` and a pie of the 5-hour limit |
+  | `cakeDiagram` | only a pie of the 5-hour limit |
 
-  The bars and the pie are drawn by [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look); without it Percentage bar shows only the text and Cake diagram a generic pie icon. The tooltip is the same in every mode: both limits with their bars and time to reset.
+  Switch it with `IDE Kit: Choose Claude Usage Indicator Display…` in the Command Palette, or in Settings by searching for `claudeUsage.display`. The bars and the pie are drawn by [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look); without it Percentage bar shows only the text and Cake diagram a generic pie icon. The tooltip is the same in every mode: both limits with their bars and time to reset.
 - **No login, no tokens, no setup.** It asks the Claude Code CLI you are already signed in to: `claude -p /usage`, every 5 minutes while the window is focused (`ideKit.claudeUsage.refreshMinutes`). That command answers in a second or two and uses no model tokens. The numbers are your account's, so usage from the desktop app and claude.ai counts too.
 - **Needs** the Claude Code CLI on this machine. If `claude` is not on PATH or in the usual install folders, set `ideKit.claudeUsage.claudePath`.
 
@@ -23,6 +23,7 @@ Claude Code subscription limits in the status bar, like the RubyMine usage indic
 | Command | ID |
 | --- | --- |
 | IDE Kit: Refresh Claude Usage | `ideKit.claudeUsage.refresh` |
+| IDE Kit: Choose Claude Usage Indicator Display… | `ideKit.claudeUsage.chooseDisplay` |
 | IDE Kit: Open Claude Usage Page | `ideKit.claudeUsage.openUsage` |
 
 ## Settings

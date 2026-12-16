@@ -126,7 +126,7 @@ function activate(context) {
     const main = five || week;
     const display = cfg().get('display');
     if (display === 'iconOnly') item.text = STAR;
-    else if (display === 'cakeDiagram') item.text = `${STAR} $(pie-chart)`;
+    else if (display === 'cakeDiagram') item.text = '$(pie-chart)';
     else item.text = `${STAR} ${Math.round(main.pct)}%${main.reset ? ' • ' + left(main.reset - now) : ''}`;
     const BAR_W = 220;
     const bar = (w) => {
@@ -182,6 +182,16 @@ function activate(context) {
     item,
     { dispose: () => { clearInterval(timer); clearInterval(tick); } },
     vscode.commands.registerCommand('ideKit.claudeUsage.refresh', refresh),
+    vscode.commands.registerCommand('ideKit.claudeUsage.chooseDisplay', async () => {
+      const current = cfg().get('display') || 'percentageBar';
+      const items = [
+        { label: 'Percentage bar', value: 'percentageBar', description: '✳ 42% • 2h 9m with two bars' },
+        { label: 'Icon only', value: 'iconOnly', description: '✳, numbers in the tooltip' },
+        { label: 'Cake diagram', value: 'cakeDiagram', description: 'a pie of the 5-hour limit' },
+      ].map((i) => ({ ...i, picked: i.value === current, label: (i.value === current ? '$(check) ' : '') + i.label }));
+      const pick = await vscode.window.showQuickPick(items, { title: 'Claude Usage: Indicator Display' });
+      if (pick) await cfg().update('display', pick.value, vscode.ConfigurationTarget.Global);
+    }),
     vscode.commands.registerCommand('ideKit.claudeUsage.openUsage', () => {
       vscode.env.openExternal(vscode.Uri.parse(cfg().get('usagePage')));
     }),
