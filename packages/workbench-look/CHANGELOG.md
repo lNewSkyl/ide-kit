@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.12 (2026-12-16)
+
+- `ideKit.ui.selectionOverDiff` now works: Cursor draws diff backgrounds in a layer above the selection, and they are now moved below it.
+
 ## 0.2.11 (2026-12-16)
 
 - New setting `ideKit.ui.selectionOverDiff`, on by default: the text selection is drawn above the green and gray backgrounds of changed lines, so selected text there looks selected.
