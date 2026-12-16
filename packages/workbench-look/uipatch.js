@@ -37,7 +37,56 @@ function remove() {
   unpatch(dir());
 }
 
-const FLAGS = ['hideBreadcrumbsInViews', 'hideBreadcrumbsInRuby', 'panelActionsRow', 'popupsNearCursor', 'testRowHighlight', 'blameColors', 'hideRubyCodeLens', 'closeChangePeekOnClickOutside', 'sidebarSeparator'];
+const FLAGS = ['hideBreadcrumbsInViews', 'hideBreadcrumbsInRuby', 'panelActionsRow', 'popupsNearCursor', 'testRowHighlight', 'blameColors', 'hideRubyCodeLens', 'closeChangePeekOnClickOutside', 'sidebarSeparator', 'diffRuler', 'terminalTabsOnTop'];
+
+function terminalTabs(context) {
+  const data = vscode.window.createStatusBarItem('ideKit.terms', vscode.StatusBarAlignment.Left, -20002);
+  data.name = 'IDE Kit Terminals';
+  const items = [];
+  const item = (id, command, i) => {
+    const it = vscode.window.createStatusBarItem(id, vscode.StatusBarAlignment.Left, -20003);
+    it.name = 'IDE Kit Terminal';
+    it.text = id;
+    it.command = { command, title: id, arguments: [i] };
+    it.show();
+    return it;
+  };
+  const sync = () => {
+    const ts = vscode.window.terminals;
+    const seen = {};
+    const names = ts.map((t) => {
+      const base = t.name || 'Terminal';
+      seen[base] = (seen[base] || 0) + 1;
+      return seen[base] > 1 ? `${base} (${seen[base]})` : base;
+    });
+    data.text = 'rmterms:' + encodeURIComponent(JSON.stringify({ a: ts.indexOf(vscode.window.activeTerminal), n: names }));
+    data.show();
+    while (items.length < ts.length) {
+      const i = items.length;
+      items.push(item(`ideKit.termShow${i}`, 'ideKit.ui.terminalShow', i), item(`ideKit.termKill${i}`, 'ideKit.ui.terminalKill', i));
+    }
+  };
+  const timer = setInterval(sync, 2000);
+  context.subscriptions.push(
+    data,
+    { dispose: () => { clearInterval(timer); items.forEach((i) => i.dispose()); } },
+    vscode.commands.registerCommand('ideKit.ui.terminalShow', (i) => { const t = vscode.window.terminals[i]; if (t) t.show(false); setTimeout(sync, 50); }),
+    vscode.commands.registerCommand('ideKit.ui.terminalKill', (i) => { const t = vscode.window.terminals[i]; if (t) t.dispose(); }),
+    vscode.window.onDidOpenTerminal(sync),
+    vscode.window.onDidCloseTerminal(sync),
+    vscode.window.onDidChangeActiveTerminal(sync),
+    vscode.window.onDidChangeTerminalState(sync),
+  );
+  sync();
+  const term = vscode.workspace.getConfiguration('terminal.integrated');
+  if (!vscode.workspace.getConfiguration('ideKit.ui').get('terminalTabsOnTop', true) || term.get('tabs.enabled') === false) return;
+  if (context.globalState.get('ideKit.terminalTabs.offered')) return;
+  context.globalState.update('ideKit.terminalTabs.offered', true);
+  vscode.window.showInformationMessage(
+    'Show terminal tabs on top, like RubyMine? This turns off Cursor\'s terminal list on the side of the panel (terminal.integrated.tabs.enabled).',
+    'Tabs on Top', 'Not Now',
+  ).then((a) => a === 'Tabs on Top' && term.update('tabs.enabled', false, vscode.ConfigurationTarget.Global));
+}
 
 function activate(context) {
   context.subscriptions.push(
@@ -67,6 +116,7 @@ function activate(context) {
   syncFlags();
 
   context.subscriptions.push(flags, vscode.workspace.onDidChangeConfiguration((e) => { if (e.affectsConfiguration('ideKit.ui')) syncFlags(); }));
+  terminalTabs(context);
   if (context.globalState.get('ideKit.uiPatch.disabled')) return;
   if (!vscode.workspace.getConfiguration('ideKit').get('uiPatch.enabled')) {
     if (context.globalState.get('ideKit.uiPatch.asked')) return;

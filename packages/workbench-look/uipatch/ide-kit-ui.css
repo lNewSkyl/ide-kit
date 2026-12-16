@@ -264,7 +264,10 @@
   color: #ffffff !important;
 }
 
-.part.statusbar [id$=".ideKit.flags"] {
+.part.statusbar [id$=".ideKit.flags"],
+.part.statusbar [id$=".ideKit.terms"],
+.part.statusbar [id*=".ideKit.termShow"],
+.part.statusbar [id*=".ideKit.termKill"] {
   display: none !important;
 }
 
@@ -278,4 +281,53 @@
 
 .rm-sidebar-line[data-rm-sidebar-side="right"] .monaco-workbench .part.editor:not(.embedded-aux-bar-editor) {
   border-right: 1px solid var(--vscode-editorLineNumber-foreground, #5c6370) !important;
+}
+
+.rm-diff-ruler .monaco-diff-editor .view-ruler {
+  box-shadow: 1px 0 0 0 var(--vscode-editorLineNumber-foreground, #5c6370) inset !important;
+  z-index: 3;
+}
+
+.rm-panel-row .monaco-workbench .part.panel > .composite.title > .title-actions > .rm-term-tabs {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-right: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rm-term-tab {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px 0 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--vscode-panelTitle-inactiveForeground);
+  border-bottom: 2px solid transparent;
+}
+.rm-term-tab:hover {
+  background: var(--vscode-toolbar-hoverBackground);
+}
+.rm-term-tab.active {
+  color: var(--vscode-panelTitle-activeForeground);
+  border-bottom-color: var(--vscode-panelTitle-activeBorder, var(--vscode-focusBorder));
+}
+.rm-term-x {
+  font-size: 12px !important;
+  border-radius: 3px;
+  visibility: hidden;
+}
+.rm-term-tab:hover .rm-term-x,
+.rm-term-tab.active .rm-term-x {
+  visibility: visible;
+}
+.rm-term-x:hover {
+  background: var(--vscode-toolbar-hoverBackground);
+}
+.rm-term-tabs-on .monaco-workbench .part.panel .switch-terminal {
+  display: none !important;
 }

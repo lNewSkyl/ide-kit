@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Changes & Shelf",
   "description": "RubyMine-style Changes view with commit, rollback and diff, a Shelf for parked changes, a merge conflict flow, and trailing whitespace trimmed only on changed lines.",
   "icon": "icon.png",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -18,18 +18,8 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": [
-    "SCM Providers",
-    "Other"
-  ],
-  "keywords": [
-    "git",
-    "changes",
-    "shelf",
-    "conflicts",
-    "jetbrains",
-    "rubymine"
-  ],
+  "categories": ["SCM Providers", "Other"],
+  "keywords": ["git", "changes", "commit", "rollback", "shelf", "stash", "changelist", "merge conflicts", "vcs", "jetbrains", "rubymine"],
   "main": "./extension.js",
   "activationEvents": [
     "onStartupFinished"

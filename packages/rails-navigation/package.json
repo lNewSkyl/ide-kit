@@ -18,17 +18,8 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": [
-    "Programming Languages",
-    "Other"
-  ],
-  "keywords": [
-    "rails",
-    "ruby",
-    "navigation",
-    "find usages",
-    "rubymine"
-  ],
+  "categories": ["Programming Languages", "Other"],
+  "keywords": ["rails", "ruby", "navigation", "go to definition", "find usages", "related files", "go to test", "rspec", "rubymine"],
   "main": "./extension.js",
   "activationEvents": [
     "onLanguage:ruby",

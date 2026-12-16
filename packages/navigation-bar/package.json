@@ -18,14 +18,8 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": [
-    "Other"
-  ],
-  "keywords": [
-    "breadcrumbs",
-    "navigation bar",
-    "jetbrains"
-  ],
+  "categories": ["Other"],
+  "keywords": ["navigation bar", "breadcrumbs", "file path", "symbol", "status bar", "jetbrains"],
   "main": "./extension.js",
   "activationEvents": [
     "onStartupFinished"

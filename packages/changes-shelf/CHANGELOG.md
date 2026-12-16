@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3 (unreleased)
+
+- The Changes tree nests folders like RubyMine: inside a folder, subfolders come first and then its files, and folders without their own files are joined into one path.
+
 ## 0.2.2 (2026-12-14)
 
 - Add to VCS works on a folder or the whole Unversioned Files group, from its context menu or the button on the row.

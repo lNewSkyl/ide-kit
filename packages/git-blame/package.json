@@ -18,16 +18,8 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": [
-    "SCM Providers",
-    "Other"
-  ],
-  "keywords": [
-    "git",
-    "blame",
-    "annotate",
-    "jetbrains"
-  ],
+  "categories": ["SCM Providers", "Other"],
+  "keywords": ["git", "blame", "annotate", "history", "gitlens", "jetbrains", "rubymine"],
   "main": "./extension.js",
   "activationEvents": [],
   "contributes": {

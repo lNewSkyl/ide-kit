@@ -274,6 +274,7 @@
     FL = readFlags();
     document.documentElement.classList.toggle('rm-hide-ruby-lens', flag('hideRubyCodeLens'));
     document.documentElement.classList.toggle('rm-sidebar-line', flag('sidebarSeparator'));
+    document.documentElement.classList.toggle('rm-diff-ruler', flag('diffRuler'));
     try {
       const sb = document.querySelector('.monaco-workbench > .monaco-grid-view .part.sidebar') || document.querySelector('.part.sidebar');
       const ed = document.querySelector('.part.editor:not(.embedded-aux-bar-editor)');
@@ -301,6 +302,58 @@
   };
   start();
   setInterval(tick, 1000);
+
+  function readTerms() {
+    const el = document.querySelector('[id$=".ideKit.terms"]');
+    const m = el && /rmterms:(\S+)/.exec(el.textContent || '');
+    if (!m) return null;
+    try { return JSON.parse(decodeURIComponent(m[1])); } catch (e) { return null; }
+  }
+  function clickItem(id) {
+    const it = document.querySelector(`[id$=".ideKit.${id}"]`);
+    const t = it && (it.querySelector('a') || it);
+    if (t) t.click();
+  }
+  function markTerms() {
+    const root = document.documentElement;
+    const panel = document.querySelector('.part.panel');
+    const actions = panel && panel.querySelector(':scope > .composite.title > .title-actions');
+    const view = panel && panel.querySelector('.terminal-outer-container');
+    const shown = !!(view && view.offsetParent);
+    const data = readTerms();
+    let bar = actions && actions.querySelector(':scope > .rm-term-tabs');
+    const on = shown && data && actions && flag('terminalTabsOnTop') && root.classList.contains('rm-panel-row');
+    root.classList.toggle('rm-term-tabs-on', !!on);
+    if (!on) { if (bar) bar.remove(); return; }
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.className = 'rm-term-tabs';
+      actions.insertBefore(bar, actions.firstChild);
+    }
+    const sig = JSON.stringify(data);
+    if (bar.dataset.sig === sig) return;
+    bar.dataset.sig = sig;
+    bar.textContent = '';
+    data.n.forEach((name, i) => {
+      const tab = document.createElement('div');
+      tab.className = 'rm-term-tab' + (i === data.a ? ' active' : '');
+      tab.title = name;
+      const label = document.createElement('span');
+      label.className = 'rm-term-name';
+      label.textContent = name;
+      const x = document.createElement('span');
+      x.className = 'codicon codicon-close rm-term-x';
+      x.title = 'Close';
+      x.addEventListener('mousedown', (e) => { e.preventDefault(); e.stopPropagation(); });
+      x.addEventListener('click', (e) => { e.stopPropagation(); clickItem('termKill' + i); });
+      tab.addEventListener('mousedown', (e) => e.preventDefault());
+      tab.addEventListener('click', () => clickItem('termShow' + i));
+      tab.appendChild(label);
+      tab.appendChild(x);
+      bar.appendChild(tab);
+    });
+  }
+  setInterval(() => { try { markTerms(); } catch (e) {} }, 300);
 
   const sendKey = (o) => {
     const ev = new KeyboardEvent('keydown', { key: o.key, code: o.code, metaKey: !!o.meta, shiftKey: !!o.shift, altKey: !!o.alt, ctrlKey: !!o.ctrl, bubbles: true, cancelable: true });

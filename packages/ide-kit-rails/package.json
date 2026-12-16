@@ -18,18 +18,8 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": [
-    "Extension Packs"
-  ],
-  "keywords": [
-    "jetbrains",
-    "rubymine",
-    "intellij",
-    "pycharm",
-    "webstorm",
-    "rails",
-    "ruby"
-  ],
+  "categories": ["Extension Packs"],
+  "keywords": ["rails", "ruby", "ruby on rails", "rubymine", "jetbrains", "intellij", "slim", "haml", "i18n", "rspec"],
   "extensionPack": [
     "ide-kit.ide-kit",
     "ide-kit.rails-navigation",

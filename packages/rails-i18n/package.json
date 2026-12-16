@@ -18,16 +18,8 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": [
-    "Programming Languages",
-    "Other"
-  ],
-  "keywords": [
-    "rails",
-    "i18n",
-    "locales",
-    "translations"
-  ],
+  "categories": ["Programming Languages", "Other"],
+  "keywords": ["rails", "ruby", "i18n", "locales", "translations", "yaml", "hover", "go to definition"],
   "main": "./extension.js",
   "activationEvents": [
     "onLanguage:ruby",

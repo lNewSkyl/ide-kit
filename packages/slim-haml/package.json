@@ -18,17 +18,8 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": [
-    "Programming Languages",
-    "Linters"
-  ],
-  "keywords": [
-    "slim",
-    "haml",
-    "erb",
-    "rails",
-    "ruby"
-  ],
+  "categories": ["Programming Languages", "Linters"],
+  "keywords": ["slim", "haml", "erb", "js.erb", "haml-lint", "outline", "rails", "ruby"],
   "main": "./extension.js",
   "activationEvents": [
     "onLanguage:haml",

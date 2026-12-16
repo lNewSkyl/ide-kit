@@ -20,12 +20,14 @@ Optional workbench patch for a JetBrains-like layout: panel actions row, popups 
 | --- | --- | --- |
 | `ideKit.ui.blameColors` | on | Color GitLens blame by commit age with the RubyMine palette |
 | `ideKit.ui.closeChangePeekOnClickOutside` | on | Close the inline change peek (from a changed-lines marker in the gutter) when you click outside it |
+| `ideKit.ui.diffRuler` | on | Draw rulers (the 120 column line) in diffs with the line-number color, so they stay visible over added and removed lines |
 | `ideKit.ui.hideBreadcrumbsInRuby` | on | Hide the top breadcrumbs for Ruby files |
 | `ideKit.ui.hideBreadcrumbsInViews` | on | Hide the top breadcrumbs for Slim, Haml and ERB |
 | `ideKit.ui.hideRubyCodeLens` | on | Hide Ruby LSP "Run \| Run in terminal \| Debug" links above tests; gutter run icons keep working |
 | `ideKit.ui.panelActionsRow` | on | Panel actions (filters, run configuration, terminal buttons) on their own row under the panel tabs |
 | `ideKit.ui.popupsNearCursor` | on | Popups open next to the click or the status bar item instead of the top of the window |
 | `ideKit.ui.sidebarSeparator` | on | A thin line between the side bar and the editor |
+| `ideKit.ui.terminalTabsOnTop` | on | Terminals as tabs in the panel actions row, like RubyMine; offers once to turn off Cursor's terminal list on the side |
 | `ideKit.ui.testRowHighlight` | on | Green rows for test files in Find in Files, Search Files and usages |
 
 - **Other tweaks.**

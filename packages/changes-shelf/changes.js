@@ -119,7 +119,14 @@ function model() {
   if (unv.length) groups.push({ id: 'unversioned', label: 'Unversioned Files', files: unv.map((f) => row(f)) });
   const dirs = {};
   const testDirs = {};
-  for (const g of groups) for (const f of g.files) if (f.dir !== '.' && !dirs[f.dir]) { dirs[f.dir] = iconFor(f.dir, true); testDirs[f.dir] = isTestPath(f.dir); }
+  for (const g of groups) for (const f of g.files) {
+    if (f.dir === '.') continue;
+    const parts = f.dir.split('/');
+    for (let i = 1; i <= parts.length; i++) {
+      const d = parts.slice(0, i).join('/');
+      if (!dirs[d]) { dirs[d] = iconFor(d, true); testDirs[d] = isTestPath(d); }
+    }
+  }
   return { groups, dirIcons: dirs, testDirs };
 }
 
@@ -365,14 +372,24 @@ function build(){
     const gk='g:'+g.id;
     rows.push({kind:'group',key:gk,g,files:g.files,level:0});
     if(st.collapsed[gk])continue;
-    const dirs=new Map();const top=[];
-    for(const f of g.files){if(f.dir==='.')top.push(f);else{if(!dirs.has(f.dir))dirs.set(f.dir,[]);dirs.get(f.dir).push(f);}}
-    for(const [d,list] of [...dirs.entries()].sort((a,b)=>a[0].localeCompare(b[0]))){
-      const dk=gk+':d:'+d;
-      rows.push({kind:'dir',key:dk,dir:d,files:list,level:1,g});
-      if(!st.collapsed[dk])for(const f of list)rows.push({kind:'file',key:gk+':f:'+f.path,f,files:[f],level:2,g});
+    const node=()=>({dirs:new Map(),files:[],all:[]});
+    const root=node();
+    for(const f of g.files){
+      let n=root;
+      if(f.dir!=='.')for(const part of f.dir.split('/')){if(!n.dirs.has(part))n.dirs.set(part,node());n=n.dirs.get(part);n.all.push(f);}
+      n.files.push(f);
     }
-    for(const f of top)rows.push({kind:'file',key:gk+':f:'+f.path,f,files:[f],level:1,g});
+    const walk=(n,path,level)=>{
+      for(const [name,child] of [...n.dirs.entries()].sort((a,b)=>a[0].localeCompare(b[0]))){
+        let label=name,full=path?path+'/'+name:name,c=child;
+        while(!c.files.length&&c.dirs.size===1){const [n2,c2]=[...c.dirs.entries()][0];label+='/'+n2;full+='/'+n2;c=c2;}
+        const dk=gk+':d:'+full;
+        rows.push({kind:'dir',key:dk,dir:full,label,files:c.all,level,g});
+        if(!st.collapsed[dk])walk(c,full,level+1);
+      }
+      for(const f of n.files.slice().sort((a,b)=>a.path.localeCompare(b.path)))rows.push({kind:'file',key:gk+':f:'+f.path,f,files:[f],level,g});
+    };
+    walk(root,'',1);
   }
 }
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
@@ -409,7 +426,7 @@ function render(){
       d.dataset.vscodeContext=JSON.stringify({webviewSection:'rmFile',rmStatus:r.f.label,path:r.f.path,preventDefaultContextMenuItems:true});
     }else if(r.kind==='dir'){
       const ic=el('span','ic');const u=model.dirIcons[r.dir];if(u)ic.style.backgroundImage='url('+u+')';d.appendChild(ic);
-      d.appendChild(el('span','name',r.dir));
+      const nm=el('span','name',r.label);nm.title=r.dir;d.appendChild(nm);
       d.appendChild(el('span','desc',r.files.length+' file'+(r.files.length===1?'':'s')));
       const unv=r.files.some(f=>f.status==='?');
       if(unv){const acts=el('span','acts');const a=el('span','act',ADD);a.title='Add to VCS';a.addEventListener('click',e=>{e.stopPropagation();select(i,false,false);vscode.postMessage({type:'add'});});acts.appendChild(a);d.appendChild(acts);}

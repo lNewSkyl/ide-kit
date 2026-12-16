@@ -18,15 +18,8 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": [
-    "Other"
-  ],
-  "keywords": [
-    "search",
-    "files",
-    "jetbrains",
-    "search everywhere"
-  ],
+  "categories": ["Other"],
+  "keywords": ["search everywhere", "go to file", "quick open", "double shift", "files", "jetbrains"],
   "main": "./extension.js",
   "activationEvents": [],
   "contributes": {

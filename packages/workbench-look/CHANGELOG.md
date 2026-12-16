@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.7 (unreleased)
+
+- Terminal tabs on top, in the panel actions row, like the RubyMine Terminal tool window (`ideKit.ui.terminalTabsOnTop`). The extension offers once to turn off Cursor's terminal list on the side.
+- Rulers such as the 120 column line stay visible over diff line backgrounds (`ideKit.ui.diffRuler`).
+
 ## 0.2.6 (2026-12-14)
 
 - The line between the side bar and the editor is drawn on the editor edge, so the Changes view no longer covers it.

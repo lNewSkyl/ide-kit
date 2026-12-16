@@ -18,17 +18,8 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": [
-    "SCM Providers",
-    "Other"
-  ],
-  "keywords": [
-    "git",
-    "branches",
-    "jetbrains",
-    "rubymine",
-    "intellij"
-  ],
+  "categories": ["SCM Providers", "Other"],
+  "keywords": ["git", "branches", "checkout", "merge", "rebase", "push", "pull", "jetbrains", "rubymine", "intellij"],
   "main": "./extension.js",
   "activationEvents": [
     "onStartupFinished"

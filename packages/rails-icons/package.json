@@ -18,15 +18,8 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": [
-    "Themes"
-  ],
-  "keywords": [
-    "icons",
-    "icon theme",
-    "rails",
-    "material"
-  ],
+  "categories": ["Themes"],
+  "keywords": ["icon theme", "file icons", "icons", "rails", "ruby", "rspec", "material", "atom material"],
   "main": "./extension.js",
   "activationEvents": [
     "onStartupFinished"

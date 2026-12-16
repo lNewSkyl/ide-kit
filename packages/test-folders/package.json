@@ -18,15 +18,8 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": [
-    "Other"
-  ],
-  "keywords": [
-    "tests",
-    "explorer",
-    "colors",
-    "jetbrains"
-  ],
+  "categories": ["Testing", "Other"],
+  "keywords": ["tests", "spec", "rspec", "test folders", "excluded folders", "explorer", "colors", "jetbrains"],
   "main": "./extension.js",
   "activationEvents": [
     "onStartupFinished"

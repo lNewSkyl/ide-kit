@@ -18,16 +18,8 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": [
-    "Debuggers",
-    "Other"
-  ],
-  "keywords": [
-    "debug console",
-    "repl",
-    "scroll",
-    "jetbrains"
-  ],
+  "categories": ["Debuggers", "Other"],
+  "keywords": ["debug console", "debugger", "repl", "scroll", "rdbg", "ruby", "jetbrains"],
   "main": "./extension.js",
   "activationEvents": [],
   "contributes": {
