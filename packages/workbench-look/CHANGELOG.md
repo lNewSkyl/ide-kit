@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.11 (2026-12-16)
+
+- New setting `ideKit.ui.selectionOverDiff`, on by default: the text selection is drawn above the green and gray backgrounds of changed lines, so selected text there looks selected.
+
 ## 0.2.10 (2026-12-16)
 
 - The package keywords now show as tags on Open VSX.

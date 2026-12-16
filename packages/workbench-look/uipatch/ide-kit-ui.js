@@ -312,6 +312,7 @@
     document.documentElement.classList.toggle('rm-hide-ruby-lens', flag('hideRubyCodeLens'));
     document.documentElement.classList.toggle('rm-sidebar-line', flag('sidebarSeparator'));
     document.documentElement.classList.toggle('rm-diff-ruler', flag('diffRuler'));
+    document.documentElement.classList.toggle('rm-selection-over-diff', flag('selectionOverDiff'));
     try {
       const sb = document.querySelector('.monaco-workbench > .monaco-grid-view .part.sidebar') || document.querySelector('.part.sidebar');
       const ed = document.querySelector('.part.editor:not(.embedded-aux-bar-editor)');

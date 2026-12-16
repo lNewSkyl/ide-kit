@@ -21,6 +21,7 @@ Optional workbench patch for a JetBrains-like layout: panel actions row, popups 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `ideKit.ui.blameColors` | on | Color GitLens blame by commit age with the RubyMine palette |
+| `ideKit.ui.selectionOverDiff` | on | Draw the text selection above the backgrounds of changed lines, which Cursor otherwise draws over it |
 | `ideKit.ui.branchesInTitleBar` | off | Show the Git Branches widget at the top left of the window, in the title bar, like RubyMine, instead of in the status bar |
 | `ideKit.ui.claudeUsageBars` | on | Draw the indicator of the separate [Claude Usage](https://github.com/lNewSkyl/cursor-claude-usage) extension in color: bars under the text, or a colored pie |
 | `ideKit.ui.closeChangePeekOnClickOutside` | on | Close the inline change peek (from a changed-lines marker in the gutter) when you click outside it |

@@ -398,3 +398,5 @@
 .rm-title-branch .rm-tb-text { display: flex; align-items: center; gap: 4px; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .rm-title-branch .codicon { font-size: 14px; }
 .rm-title-branch .codicon-chevron-down { font-size: 12px; opacity: 0.7; }
+
+.rm-selection-over-diff .monaco-editor .view-overlays .selected-text { z-index: 1; }
