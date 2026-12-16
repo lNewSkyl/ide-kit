@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.9 (unreleased)
+
+- `ideKit.ui.branchesInTitleBar` (off by default) shows the Git Branches widget at the top left of the window, in the title bar, like RubyMine. The status bar item is hidden; the copy in the title bar opens the same popup.
+
 ## 0.2.8 (2026-12-16)
 
 - Draws the Claude Usage extension (`lnewskyl.claude-usage`) in color: two bars under the text in its Percentage bar mode and a colored pie in its Cake diagram mode (`ideKit.ui.claudeUsageBars`).

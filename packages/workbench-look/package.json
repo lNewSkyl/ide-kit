@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Workbench Look",
   "description": "Optional workbench patch for a JetBrains-like layout: panel actions row, popups next to the cursor, test row highlight, blame colors, hidden breadcrumbs. Every tweak has its own setting. It modifies Cursor's installed files: read the license note before enabling it.",
   "icon": "icon.png",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -93,6 +93,11 @@
           "type": "boolean",
           "default": true,
           "description": "Draw a thin line between the side bar and the editor, so views like Changes do not blend into the editor."
+        },
+        "ideKit.ui.branchesInTitleBar": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show the IDE Kit: Git Branches widget at the top left of the window, in the title bar, like RubyMine, instead of in the status bar. The status bar item is hidden and the title bar copy opens the same branches popup."
         },
         "ideKit.ui.claudeUsageBars": {
           "type": "boolean",

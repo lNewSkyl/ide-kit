@@ -122,7 +122,7 @@
   window.addEventListener('keydown', (e) => { if (e.isTrusted && (e.metaKey || e.ctrlKey)) caretAnchor(); }, true);
   window.addEventListener('mousedown', (e) => {
     if (!e.isTrusted || !e.target || !e.target.closest) return;
-    const item = e.target.closest('.statusbar-item');
+    const item = e.target.closest('.statusbar-item, .rm-title-branch');
     if (item) {
       const r = item.getBoundingClientRect();
       anchor = { x: r.left, top: r.top, bottom: r.bottom, t: Date.now() };
@@ -270,6 +270,39 @@
     if (changed) window.dispatchEvent(new Event('resize'));
   }
 
+  let titleBranch = null;
+  function placeBranch() {
+    const orig = document.querySelector('.part.statusbar [id$="ideKit.branch"]');
+    const left = document.querySelector('.part.titlebar .titlebar-left');
+    const on = !!(FL && FL.has('branchesInTitleBar')) && !!orig && !!left;
+    if (!on) {
+      if (titleBranch) { titleBranch.remove(); titleBranch = null; }
+      if (orig) orig.classList.remove('rm-branch-moved');
+      return;
+    }
+    orig.classList.add('rm-branch-moved');
+    if (!titleBranch || !titleBranch.isConnected || titleBranch.parentElement !== left) {
+      if (titleBranch) titleBranch.remove();
+      titleBranch = document.createElement('div');
+      titleBranch.className = 'rm-title-branch';
+      titleBranch.setAttribute('role', 'button');
+      titleBranch.addEventListener('click', () => {
+        const o = document.querySelector('.part.statusbar [id$="ideKit.branch"] .statusbar-item-label');
+        if (o) o.click();
+      });
+      left.appendChild(titleBranch);
+    }
+    const label = orig.querySelector('.statusbar-item-label');
+    const html = label ? label.innerHTML : '';
+    if (titleBranch.dataset.rmKey !== html) {
+      titleBranch.dataset.rmKey = html;
+      titleBranch.innerHTML = '<span class="rm-tb-text"></span><span class="codicon codicon-chevron-down"></span>';
+      titleBranch.firstChild.innerHTML = html;
+    }
+    const tip = orig.getAttribute('aria-label') || '';
+    if (titleBranch.title !== tip) titleBranch.title = tip;
+  }
+
   function tick() {
     FL = readFlags();
     document.documentElement.classList.toggle('rm-hide-ruby-lens', flag('hideRubyCodeLens'));
@@ -288,6 +321,7 @@
     try { markFind(); } catch (e) {}
     try { markPopup(); } catch (e) {}
     try { markRows(); } catch (e) {}
+    try { placeBranch(); } catch (e) {}
   }
 
   let queued = false;

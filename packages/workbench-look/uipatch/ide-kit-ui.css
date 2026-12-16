@@ -390,3 +390,10 @@
   vertical-align: middle;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
 }
+
+.part.statusbar .statusbar-item.rm-branch-moved { display: none !important; }
+.rm-title-branch { -webkit-app-region: no-drag; display: flex; align-items: center; gap: 4px; height: 22px; margin: auto 0 auto 10px; padding: 0 6px 0 8px; border-radius: 5px; font-size: 12px; font-weight: 600; color: var(--vscode-titleBar-activeForeground); cursor: pointer; white-space: nowrap; max-width: 340px; }
+.rm-title-branch:hover { background: var(--vscode-toolbar-hoverBackground); }
+.rm-title-branch .rm-tb-text { display: flex; align-items: center; gap: 4px; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.rm-title-branch .codicon { font-size: 14px; }
+.rm-title-branch .codicon-chevron-down { font-size: 12px; opacity: 0.7; }
