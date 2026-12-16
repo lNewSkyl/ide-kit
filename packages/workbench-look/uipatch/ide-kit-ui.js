@@ -293,11 +293,15 @@
       left.appendChild(titleBranch);
     }
     const label = orig.querySelector('.statusbar-item-label');
-    const html = label ? label.innerHTML : '';
-    if (titleBranch.dataset.rmKey !== html) {
-      titleBranch.dataset.rmKey = html;
-      titleBranch.innerHTML = '<span class="rm-tb-text"></span><span class="codicon codicon-chevron-down"></span>';
-      titleBranch.firstChild.innerHTML = html;
+    const key = label ? label.textContent + '|' + Array.from(label.querySelectorAll('.codicon')).map((c) => c.className).join(' ') : '';
+    if (titleBranch.dataset.rmKey !== key) {
+      titleBranch.dataset.rmKey = key;
+      const text = document.createElement('span');
+      text.className = 'rm-tb-text';
+      if (label) for (const n of Array.from(label.childNodes)) text.appendChild(n.cloneNode(true));
+      const chevron = document.createElement('span');
+      chevron.className = 'codicon codicon-chevron-down';
+      titleBranch.replaceChildren(text, chevron);
     }
     const tip = orig.getAttribute('aria-label') || '';
     if (titleBranch.title !== tip) titleBranch.title = tip;
