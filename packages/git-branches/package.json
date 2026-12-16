@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Git Branches",
   "description": "RubyMine-style branches popup in the status bar: checkout, new branch, merge, rebase, compare, delete; plus Push and Update Project.",
   "icon": "icon.png",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {

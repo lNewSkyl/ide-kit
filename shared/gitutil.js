@@ -8,7 +8,7 @@ function root() {
 
 function git(args, { cwd = root(), input, allowFail = false } = {}) {
   return new Promise((resolve, reject) => {
-    const child = cp.execFile('git', args, { cwd, maxBuffer: 512 * 1024 * 1024, env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_EDITOR: 'true' } }, (err, stdout, stderr) => {
+    const child = cp.execFile('git', args, { cwd, maxBuffer: 512 * 1024 * 1024, env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_EDITOR: 'true', GIT_OPTIONAL_LOCKS: '0' } }, (err, stdout, stderr) => {
       if (err && !allowFail) {
         const e = new Error((stderr || stdout || err.message).trim());
         e.code = err.code;

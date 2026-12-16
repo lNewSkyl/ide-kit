@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4 (2026-12-16)
+
+- Git commands no longer take the index lock while reading status, so a checkout or commit started in Cursor at the same moment no longer fails with "index.lock: File exists".
+
 ## 0.2.3 (2026-12-16)
 
 - New icon: the IDE Kit logo with a badge for this extension.
