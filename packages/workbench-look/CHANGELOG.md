@@ -1,7 +1,9 @@
 # Changelog
 
-## 0.2.7 (unreleased)
+## 0.2.7 (2026-12-16)
 
+- New icon: the IDE Kit logo with a badge for this extension.
+- Updated categories and tags on Open VSX.
 - Terminal tabs on top, in the panel actions row, like the RubyMine Terminal tool window (`ideKit.ui.terminalTabsOnTop`). The extension offers once to turn off Cursor's terminal list on the side.
 - Two usage bars under the IDE Kit: Claude Usage indicator in the status bar (`ideKit.ui.claudeUsageBars`).
 - Rulers such as the 120 column line stay visible over diff line backgrounds (`ideKit.ui.diffRuler`).

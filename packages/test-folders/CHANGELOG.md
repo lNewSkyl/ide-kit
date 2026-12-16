@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3 (2026-12-16)
+
+- New icon: the IDE Kit logo with a badge for this extension.
+- Updated categories and tags on Open VSX.
+
 ## 0.2.2 (2026-12-14)
 
 - The Open VSX page lists the theme colors you can override.

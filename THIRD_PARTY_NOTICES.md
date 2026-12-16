@@ -30,3 +30,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Material Icons "translate" glyph
+
+The badge of the IDE Kit: Rails I18n icon uses the "translate" glyph from Google Material Icons (https://github.com/google/material-design-icons), licensed under the Apache License 2.0.

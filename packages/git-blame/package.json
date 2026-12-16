@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Git Blame",
   "description": "Annotate with Git Blame and Select in Git Log from the line number context menu, like in JetBrains IDEs. Uses GitLens.",
   "icon": "icon.png",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
