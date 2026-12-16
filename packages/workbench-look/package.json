@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Workbench Look",
   "description": "Optional workbench patch for a JetBrains-like layout: panel actions row, popups next to the cursor, test row highlight, blame colors, hidden breadcrumbs. Every tweak has its own setting. It modifies Cursor's installed files: read the license note before enabling it.",
   "icon": "icon.png",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -21,8 +21,19 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": ["Themes", "Other"],
-  "keywords": ["ui", "workbench", "layout", "status bar", "terminal tabs", "jetbrains", "rubymine"],
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "keywords": [
+    "ui",
+    "workbench",
+    "layout",
+    "status bar",
+    "terminal tabs",
+    "jetbrains",
+    "rubymine"
+  ],
   "main": "./extension.js",
   "activationEvents": [
     "onStartupFinished"
@@ -86,7 +97,7 @@
         "ideKit.ui.claudeUsageBars": {
           "type": "boolean",
           "default": true,
-          "description": "Draw two bars under the IDE Kit: Claude Usage indicator in the status bar, like the RubyMine usage indicator: the 5-hour limit (green, amber from 75%, red from 90%) and the weekly limit (blue)."
+          "description": "Draw the IDE Kit: Claude Usage indicator like the RubyMine usage indicator: in the Percentage bar mode two bars under the text, the 5-hour limit (green, amber from 75%, red from 90%) and the weekly limit (blue); in the Cake diagram mode a pie of the 5-hour limit."
         },
         "ideKit.ui.diffRuler": {
           "type": "boolean",

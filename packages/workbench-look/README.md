@@ -19,6 +19,7 @@ Optional workbench patch for a JetBrains-like layout: panel actions row, popups 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `ideKit.ui.blameColors` | on | Color GitLens blame by commit age with the RubyMine palette |
+| `ideKit.ui.claudeUsageBars` | on | Bars (Percentage bar mode) or a pie (Cake diagram mode) for the [Claude Usage](https://github.com/lNewSkyl/ide-kit#claude-usage) indicator |
 | `ideKit.ui.closeChangePeekOnClickOutside` | on | Close the inline change peek (from a changed-lines marker in the gutter) when you click outside it |
 | `ideKit.ui.diffRuler` | on | Draw rulers (the 120 column line) in diffs with the line-number color, so they stay visible over added and removed lines |
 | `ideKit.ui.hideBreadcrumbsInRuby` | on | Hide the top breadcrumbs for Ruby files |
@@ -42,24 +43,6 @@ Optional workbench patch for a JetBrains-like layout: panel actions row, popups 
 | --- | --- |
 | IDE Kit: Apply UI Patch | `ideKit.uiPatch.apply` |
 | IDE Kit: Remove UI Patch | `ideKit.uiPatch.remove` |
-
-## Settings
-
-| Setting | Default | Description |
-| --- | --- | --- |
-| `ideKit.ui.hideBreadcrumbsInViews` | `true` | Hide the breadcrumbs bar above the editor for Slim, Haml and ERB views (the bottom navigation bar shows the same path). |
-| `ideKit.ui.hideBreadcrumbsInRuby` | `true` | Hide the breadcrumbs bar above the editor for Ruby files (the bottom navigation bar shows the same path). |
-| `ideKit.ui.panelActionsRow` | `true` | Show panel view actions (filters, run buttons) on their own row under the panel tabs instead of squeezing the tabs. |
-| `ideKit.ui.popupsNearCursor` | `true` | Open RubyMine-style popups (usages, related files, branches, navigation bar) next to the click or caret instead of at the top of the window. |
-| `ideKit.ui.testRowHighlight` | `true` | Highlight test files with a green background in Find in Files, Search Files and usages popups. |
-| `ideKit.ui.blameColors` | `true` | Color GitLens file blame by commit age using the RubyMine annotation palette (needs gitlens.blame.heatmap.enabled with hotColor #000000 and coldColor #ff0000). |
-| `ideKit.ui.closeChangePeekOnClickOutside` | `true` | Close the inline change peek (opened from a changed-lines marker in the gutter) when you click outside it, like the JetBrains change popup, instead of only with Escape or its close button. |
-| `ideKit.ui.sidebarSeparator` | `true` | Draw a thin line between the side bar and the editor, so views like Changes do not blend into the editor. |
-| `ideKit.ui.claudeUsageBars` | `true` | Draw two bars under the IDE Kit: Claude Usage indicator in the status bar, like the RubyMine usage indicator: the 5-hour limit (green, amber from 75%, red from 90%) and the weekly limit (blue). |
-| `ideKit.ui.diffRuler` | `true` | Draw the editor rulers (editor.rulers, for example the 120 column line) in diffs with the line-number color, so they stay visible over added and removed line backgrounds. |
-| `ideKit.ui.terminalTabsOnTop` | `true` | Show terminals as tabs in the panel actions row, like the RubyMine Terminal tool window. Needs ideKit.ui.panelActionsRow; turn off terminal.integrated.tabs.enabled to hide Cursor's terminal list on the side (the extension offers it once). |
-| `ideKit.ui.hideRubyCodeLens` | `true` | Hide the Ruby LSP code lens links (Run \| Run in terminal \| Debug) above tests. The code lens stays enabled so the gutter run icons keep working. |
-| `ideKit.uiPatch.enabled` | `false` | Patch the Cursor workbench with the RubyMine-style UI tweaks (panel actions row, popup placement, test rows, blame colors). Copies two files into the Cursor installation; Cursor may then report the installation as corrupted. Requires a restart. |
 
 Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#workbench-look), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 

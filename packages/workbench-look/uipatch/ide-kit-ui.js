@@ -358,14 +358,31 @@
   function markUsage() {
     const it = document.querySelector('[id$=".ideKit.claudeUsage"]');
     if (!it) return;
-    const m = /5h (-?\d+)%, 7d (-?\d+)%/.exec(it.getAttribute('aria-label') || '');
+    const label = it.getAttribute('aria-label') || '';
+    const m = /5h (-?\d+)%, 7d (-?\d+)%/.exec(label);
+    const mode = (/display (\w+)/.exec(label) || [])[1] || 'percentageBar';
     let bars = it.querySelector(':scope > .rm-usage-bars');
-    if (!m || !flag('claudeUsageBars')) {
-      it.classList.remove('rm-usage');
-      if (bars) bars.remove();
+    const a = it.querySelector('a.statusbar-item-label');
+    let pie = a && a.querySelector('.rm-usage-pie');
+    const on = m && flag('claudeUsageBars');
+    it.classList.toggle('rm-usage', !!(on && mode === 'percentageBar'));
+    it.classList.toggle('rm-usage-cake', !!(on && mode === 'cakeDiagram'));
+    if (!on || mode !== 'percentageBar') { if (bars) bars.remove(); bars = null; }
+    if (!on || mode !== 'cakeDiagram') { if (pie) pie.remove(); pie = null; }
+    if (!on) return;
+    const five = Math.max(0, Number(m[1])), week = Math.max(0, Number(m[2]));
+    const color = five >= 90 ? '#cc342d' : five >= 75 ? '#c9822b' : '#3a8f3a';
+    if (mode === 'cakeDiagram' && a) {
+      if (!pie) {
+        pie = document.createElement('span');
+        pie.className = 'rm-usage-pie';
+        a.appendChild(pie);
+      }
+      pie.style.background = `conic-gradient(${color} 0 ${five}%, #545454 ${five}% 100%)`;
+      pie.title = `${five}%`;
       return;
     }
-    it.classList.add('rm-usage');
+    if (mode !== 'percentageBar') return;
     if (!bars) {
       bars = document.createElement('div');
       bars.className = 'rm-usage-bars';
@@ -377,7 +394,6 @@
       }
       it.appendChild(bars);
     }
-    const five = Math.max(0, Number(m[1])), week = Math.max(0, Number(m[2]));
     const [fb, wb] = bars.children;
     fb.firstChild.style.width = five + '%';
     wb.firstChild.style.width = week + '%';

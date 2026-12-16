@@ -376,3 +376,16 @@
 .rm-usage-bar.five.crit > div {
   background: #cc342d;
 }
+
+.part.statusbar .statusbar-item.rm-usage-cake .codicon-pie-chart {
+  display: none !important;
+}
+.rm-usage-pie {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-left: 4px;
+  vertical-align: middle;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
+}

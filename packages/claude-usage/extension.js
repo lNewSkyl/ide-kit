@@ -124,7 +124,10 @@ function activate(context) {
       return;
     }
     const main = five || week;
-    item.text = `${STAR} ${Math.round(main.pct)}%${main.reset ? ' • ' + left(main.reset - now) : ''}`;
+    const display = cfg().get('display');
+    if (display === 'iconOnly') item.text = STAR;
+    else if (display === 'cakeDiagram') item.text = `${STAR} $(pie-chart)`;
+    else item.text = `${STAR} ${Math.round(main.pct)}%${main.reset ? ' • ' + left(main.reset - now) : ''}`;
     const BAR_W = 220;
     const bar = (w) => {
       if (!w) return '';
@@ -142,7 +145,7 @@ function activate(context) {
     md.appendMarkdown('---\n\n');
     md.appendMarkdown(`Updated: ${ago}${state.error ? ' (last refresh failed)' : ''} · [Refresh](command:ideKit.claudeUsage.refresh) · [Usage page](command:ideKit.claudeUsage.openUsage)`);
     item.tooltip = md;
-    item.accessibilityInformation = { label: `Claude usage: 5h ${five ? Math.round(five.pct) : -1}%, 7d ${week ? Math.round(week.pct) : -1}%` };
+    item.accessibilityInformation = { label: `Claude usage: 5h ${five ? Math.round(five.pct) : -1}%, 7d ${week ? Math.round(week.pct) : -1}%, display ${display || 'percentageBar'}` };
     item.show();
   };
 
@@ -189,6 +192,7 @@ function activate(context) {
     vscode.workspace.onDidChangeConfiguration((e) => {
       if (e.affectsConfiguration('ideKit.claudeUsage.refreshMinutes')) schedule();
       if (e.affectsConfiguration('ideKit.claudeUsage.claudePath')) refresh();
+      if (e.affectsConfiguration('ideKit.claudeUsage.display')) render();
     }),
   );
   schedule();

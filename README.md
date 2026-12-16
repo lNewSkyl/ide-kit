@@ -78,6 +78,15 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 - **Claude Code limits in the status bar**, like the RubyMine usage indicator: `✳ 42% • 2h 9m` is the 5-hour limit and the time until it resets. The tooltip shows the 5-hour and weekly limits with their reset times; a click refreshes them.
   - With [Workbench Look](#workbench-look) installed, two bars sit under the text: the 5-hour limit (green, amber from 75%, red from 90%) and the weekly limit (blue).
+- **Indicator display** (`ideKit.claudeUsage.display`), like the RubyMine usage plugin:
+
+  | Mode | Status bar |
+  | --- | --- |
+  | `percentageBar` (default) | `✳ 42% • 2h 9m`: the 5-hour limit and time to reset, with the 5-hour bar (green) and the weekly bar (blue) under it |
+  | `iconOnly` | `✳` only; hover for the numbers |
+  | `cakeDiagram` | `✳` and a pie of the 5-hour limit |
+
+  The bars and the pie are drawn by [Workbench Look](#workbench-look); without it Percentage bar shows only the text and Cake diagram a generic pie icon. The tooltip is the same in every mode: both limits with their bars and time to reset.
 - **No login, no tokens, no setup.** It asks the Claude Code CLI you are already signed in to: `claude -p /usage`, every 5 minutes while the window is focused (`ideKit.claudeUsage.refreshMinutes`). That command answers in a second or two and uses no model tokens. The numbers are your account's, so usage from the desktop app and claude.ai counts too.
 - **Needs** the Claude Code CLI on this machine. If `claude` is not on PATH or in the usual install folders, set `ideKit.claudeUsage.claudePath`.
 
@@ -229,6 +238,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `ideKit.ui.blameColors` | on | Color GitLens blame by commit age with the RubyMine palette |
+| `ideKit.ui.claudeUsageBars` | on | Bars (Percentage bar mode) or a pie (Cake diagram mode) for the [Claude Usage](#claude-usage) indicator |
 | `ideKit.ui.closeChangePeekOnClickOutside` | on | Close the inline change peek (from a changed-lines marker in the gutter) when you click outside it |
 | `ideKit.ui.diffRuler` | on | Draw rulers (the 120 column line) in diffs with the line-number color, so they stay visible over added and removed lines |
 | `ideKit.ui.hideBreadcrumbsInRuby` | on | Hide the top breadcrumbs for Ruby files |

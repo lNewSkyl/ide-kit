@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.8 (unreleased)
+
+- Draws the pie of the IDE Kit: Claude Usage Cake diagram mode (`ideKit.claudeUsage.display`).
+
 ## 0.2.7 (2026-12-16)
 
 - New icon: the IDE Kit logo with a badge for this extension.
