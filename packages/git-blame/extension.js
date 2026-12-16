@@ -1,25 +1,41 @@
 const vscode = require('vscode');
 
 async function selectInGitLog(arg) {
-  const { root, out } = require('./gitutil');
+  const path = require('path');
+  const { root, out, gitUri } = require('./gitutil');
   const editor = vscode.window.activeTextEditor;
   const uri = (arg && arg.uri) || (editor && editor.document.uri);
   const line = arg && arg.lineNumber ? arg.lineNumber : editor ? editor.selection.active.line + 1 : 1;
   const repoPath = root();
   if (!uri || !repoPath) return;
-  let sha;
+  let raw;
   try {
-    const raw = await out(['blame', '-L', `${line},${line}`, '--porcelain', '--', uri.fsPath]);
-    sha = raw.split(' ')[0];
+    raw = await out(['blame', '-L', `${line},${line}`, '--porcelain', '--', uri.fsPath]);
   } catch (e) {
     vscode.window.showWarningMessage(`Git blame failed: ${e.message}`);
     return;
   }
+  const lines = raw.split('\n');
+  const [sha, origLine] = lines[0].split(' ');
   if (!sha || /^0+$/.test(sha)) {
     vscode.window.showInformationMessage('This line is not committed yet.');
     return;
   }
-  await vscode.commands.executeCommand('gitlens.showCommitInView', { ref: { refType: 'revision', repoPath, ref: sha, sha, name: sha.slice(0, 7) }, repoPath });
+  const field = (name) => { const l = lines.find((x) => x.startsWith(name + ' ')); return l ? l.slice(name.length + 1) : null; };
+  const file = field('filename');
+  const previous = field('previous');
+  await vscode.commands.executeCommand('gitlens.showCommitInView', { ref: { refType: 'revision', repoPath, ref: sha, sha, name: sha.slice(0, 7) }, repoPath, preserveFocus: true });
+  if (!file) return;
+  let left;
+  if (previous) {
+    const i = previous.indexOf(' ');
+    left = await gitUri(path.join(repoPath, previous.slice(i + 1)), previous.slice(0, i));
+  } else {
+    left = await gitUri(path.join(repoPath, file), '');
+  }
+  const right = await gitUri(path.join(repoPath, file), sha);
+  const at = Math.max(0, Number(origLine || line) - 1);
+  await vscode.commands.executeCommand('vscode.diff', left, right, `${path.basename(file)} (${sha.slice(0, 7)})`, { selection: new vscode.Range(at, 0, at, 0), preview: true });
 }
 
 function activate(context) {

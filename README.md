@@ -97,7 +97,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 <p align="center"><img src="docs/screenshots/git-blame.png" width="700" alt="Git blame annotations with dates and authors in the gutter"></p>
 
 - **Annotate with Git Blame** and **Close Annotations** in the line number context menu.
-- **Select in Git Log** opens the commit of the current line in GitLens Commit Details: its message, author and changed files with diffs. It works on private repositories without GitLens Pro.
+- **Select in Git Log** opens the commit of the current line in GitLens Commit Details (message, author, changed files) and, next to it, the diff of this file in that commit at that line. It works on private repositories without GitLens Pro.
 - With the [recommended settings](#recommended-setup), the blame column looks like RubyMine:
   - compact `date author` column;
   - colored by commit age (setting `ideKit.ui.blameColors` of [Workbench Look](#workbench-look)).

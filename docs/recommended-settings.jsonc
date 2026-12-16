@@ -179,6 +179,7 @@
     "gitlens.gutterBackgroundColor": "#313335",
     "gitlens.gutterUncommittedForegroundColor": "#8b999f",
     "[One Dark Pro]": {
+      "editor.selectionBackground": "#444d5fd9",
       "editor.foreground": "#bbbbbb",
       "statusBar.debuggingBackground": "#21252b",
       "statusBar.debuggingForeground": "#9da5b4",

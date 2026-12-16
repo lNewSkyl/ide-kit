@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6 (2026-12-16)
+
+- Select in Git Log also opens the diff of the file in that commit, at the line, so you do not have to look for the file in the commit.
+
 ## 0.2.5 (2026-12-16)
 
 - Select in Git Log opens the commit in GitLens Commit Details instead of the GitLens commit graph, which needs GitLens Pro on private repositories.
