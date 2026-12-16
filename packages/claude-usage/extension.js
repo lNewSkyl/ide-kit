@@ -125,21 +125,20 @@ function activate(context) {
     }
     const main = five || week;
     item.text = `${STAR} ${Math.round(main.pct)}%${main.reset ? ' • ' + left(main.reset - now) : ''}`;
-    const CELLS = 24;
-    const bar = (w, fill, track) => {
-      const n = w ? Math.round((w.pct / 100) * CELLS) : 0;
-      return `<span style="color:${fill};">${'━'.repeat(n)}</span><span style="color:${track};">${'━'.repeat(CELLS - n)}</span>`;
+    const CELLS = 22;
+    const bar = (w) => {
+      const n = w ? Math.max(w.pct > 0 ? 1 : 0, Math.round((w.pct / 100) * CELLS)) : 0;
+      const color = !w ? '#3d7bd9' : w.pct >= 90 ? '#cc342d' : w.pct >= 75 ? '#c9822b' : '#3d7bd9';
+      return n ? `<span style="color:${color};">${'━'.repeat(n)}</span>` : '';
     };
-    const fiveFill = !five ? '#3a8f3a' : five.pct >= 90 ? '#cc342d' : five.pct >= 75 ? '#c9822b' : '#3a8f3a';
-    const pct = (w) => (w ? `**${Math.round(w.pct)}%**` : '—');
-    const when = (w) => (!w ? 'no data' : w.reset ? `resets in ${left(w.reset - now)} · ${clock(w.reset)}` : w.expired ? 'reset since the last update' : '');
+    const line = (w) => (!w ? 'no data' : `${Math.round(w.pct)}% used` + (w.reset ? ` - Resets in ${left(w.reset - now)}` : w.expired ? ' - reset since the last update' : ''));
+    const ago = now - state.updated < 60000 ? 'just now' : `${left(now - state.updated)} ago`;
     md.supportHtml = true;
-    md.appendMarkdown(`**$(sparkle) Claude** · subscription usage\n\n`);
-    md.appendMarkdown('| | | | |\n|:--|:--|--:|:--|\n');
-    md.appendMarkdown(`| Session (5h) | ${bar(five, fiveFill, '#545454')} | ${pct(five)} | ${when(five)} |\n`);
-    md.appendMarkdown(`| Weekly | ${bar(week, '#4e6589', '#2e333c')} | ${pct(week)} | ${when(week)} |\n\n`);
+    md.appendMarkdown(`${STAR} <span style="color:#589df6;">**Claude**</span>\n\n`);
+    md.appendMarkdown(`**5-hour**<br>${line(five)}<br>${bar(five)}\n\n`);
+    md.appendMarkdown(`**Weekly**<br>${line(week)}<br>${bar(week)}\n\n`);
     md.appendMarkdown('---\n\n');
-    md.appendMarkdown(`Updated ${left(now - state.updated)} ago${state.error ? ' · last refresh failed' : ''} · [$(refresh) Refresh](command:ideKit.claudeUsage.refresh) · [$(link-external) Usage page](command:ideKit.claudeUsage.openUsage)`);
+    md.appendMarkdown(`Updated: ${ago}${state.error ? ' (last refresh failed)' : ''} · [Refresh](command:ideKit.claudeUsage.refresh) · [Usage page](command:ideKit.claudeUsage.openUsage)`);
     item.tooltip = md;
     item.accessibilityInformation = { label: `Claude usage: 5h ${five ? Math.round(five.pct) : -1}%, 7d ${week ? Math.round(week.pct) : -1}%` };
     item.show();
