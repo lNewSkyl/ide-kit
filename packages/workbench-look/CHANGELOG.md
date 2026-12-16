@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.8 (unreleased)
+## 0.2.8 (2026-12-16)
 
 - Draws the Claude Usage extension (`lnewskyl.claude-usage`) in color: two bars under the text in its Percentage bar mode and a colored pie in its Cake diagram mode (`ideKit.ui.claudeUsageBars`).
 
