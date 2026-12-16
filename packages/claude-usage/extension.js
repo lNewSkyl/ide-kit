@@ -125,11 +125,13 @@ function activate(context) {
     }
     const main = five || week;
     item.text = `${STAR} ${Math.round(main.pct)}%${main.reset ? ' • ' + left(main.reset - now) : ''}`;
-    const CELLS = 22;
+    const BAR_W = 220;
     const bar = (w) => {
-      const n = w ? Math.max(w.pct > 0 ? 1 : 0, Math.round((w.pct / 100) * CELLS)) : 0;
-      const color = !w ? '#3d7bd9' : w.pct >= 90 ? '#cc342d' : w.pct >= 75 ? '#c9822b' : '#3d7bd9';
-      return n ? `<span style="color:${color};">${'━'.repeat(n)}</span>` : '';
+      if (!w) return '';
+      const color = w.pct >= 90 ? '#cc342d' : w.pct >= 75 ? '#c9822b' : '#3574f0';
+      const fill = w.pct > 0 ? Math.max(4, Math.round((w.pct / 100) * BAR_W)) : 0;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${BAR_W}" height="4" viewBox="0 0 ${BAR_W} 4">${fill ? `<rect width="${fill}" height="4" rx="2" fill="${color}"/>` : ''}</svg>`;
+      return `<img src="data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}" width="${BAR_W}" height="4" alt="${Math.round(w.pct)}%">`;
     };
     const line = (w) => (!w ? 'no data' : `${Math.round(w.pct)}% used` + (w.reset ? ` - Resets in ${left(w.reset - now)}` : w.expired ? ' - reset since the last update' : ''));
     const ago = now - state.updated < 60000 ? 'just now' : `${left(now - state.updated)} ago`;
