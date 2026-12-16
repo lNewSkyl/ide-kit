@@ -9,7 +9,7 @@ Annotate with Git Blame and Select in Git Log from the line number context menu,
 <p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/git-blame.png" width="700" alt="Git blame annotations with dates and authors in the gutter"></p>
 
 - **Annotate with Git Blame** and **Close Annotations** in the line number context menu.
-- **Select in Git Log** opens the commit of the current line in the GitLens commit graph.
+- **Select in Git Log** opens the commit of the current line in GitLens Commit Details: its message, author and changed files with diffs. It works on private repositories without GitLens Pro.
 - With the [recommended settings](https://github.com/lNewSkyl/ide-kit#recommended-setup), the blame column looks like RubyMine:
   - compact `date author` column;
   - colored by commit age (setting `ideKit.ui.blameColors` of [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look)).

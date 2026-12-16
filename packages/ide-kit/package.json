@@ -3,7 +3,7 @@
   "displayName": "IDE Kit",
   "description": "JetBrains-style workflow in Cursor and VS Code: branches popup, Changes and Shelf, blame, Search Files, Find in Files, navigation bar, test folders and Debug Console scroll buttons.",
   "icon": "icon.png",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -29,6 +29,7 @@
     "ide-kit.navigation-bar",
     "ide-kit.debug-console",
     "ide-kit.test-folders",
-    "eamodio.gitlens"
+    "eamodio.gitlens",
+    "mhutchie.git-graph"
   ]
 }

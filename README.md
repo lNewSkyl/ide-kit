@@ -97,7 +97,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 <p align="center"><img src="docs/screenshots/git-blame.png" width="700" alt="Git blame annotations with dates and authors in the gutter"></p>
 
 - **Annotate with Git Blame** and **Close Annotations** in the line number context menu.
-- **Select in Git Log** opens the commit of the current line in the GitLens commit graph.
+- **Select in Git Log** opens the commit of the current line in GitLens Commit Details: its message, author and changed files with diffs. It works on private repositories without GitLens Pro.
 - With the [recommended settings](#recommended-setup), the blame column looks like RubyMine:
   - compact `date author` column;
   - colored by commit age (setting `ideKit.ui.blameColors` of [Workbench Look](#workbench-look)).
@@ -244,12 +244,12 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 | Pack | ID | Installs |
 | --- | --- | --- |
-| IDE Kit | `ide-kit.ide-kit` | Changes & Shelf, Debug Console Scroll, Find in Files, Git Blame, Git Branches, Navigation Bar, Search Files, Test Folders, plus GitLens |
+| IDE Kit | `ide-kit.ide-kit` | Changes & Shelf, Debug Console Scroll, Find in Files, Git Blame, Git Branches, Navigation Bar, Search Files, Test Folders, plus GitLens and Git Graph |
 | IDE Kit for Rails | `ide-kit.ide-kit-rails` | The IDE Kit pack, plus Rails File Icons, Rails I18n, Rails Navigation, Slim, Haml & js.erb, Ruby LSP and the Haml and Slim language extensions |
 
 ## Recommended setup
 
-1. Install [GitLens](https://open-vsx.org/extension/eamodio/gitlens), and for Rails [Ruby LSP](https://open-vsx.org/extension/Shopify/ruby-lsp), [Haml](https://open-vsx.org/extension/karunamurti/haml) and [Slim](https://open-vsx.org/extension/sianglim/slim); the packs do this for you.
+1. Install [GitLens](https://open-vsx.org/extension/eamodio/gitlens) and [Git Graph](https://open-vsx.org/extension/mhutchie/git-graph), and for Rails [Ruby LSP](https://open-vsx.org/extension/Shopify/ruby-lsp), [Haml](https://open-vsx.org/extension/karunamurti/haml) and [Slim](https://open-vsx.org/extension/sianglim/slim); the packs do this for you.
 2. Optional extensions used by the settings below:
    - [One Dark Pro](https://open-vsx.org/extension/zhuangtongfa/material-theme), the base theme for the RubyMine-like colors;
    - [Highlight](https://open-vsx.org/extension/fabiospampinato/vscode-highlight), which colors Rails DSL keywords (`has_many`, `before_action`, `validates`…);
@@ -279,7 +279,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 | Cmd+Shift+K / Cmd+T | Push / Update Project | [Git Branches](#git-branches) |
 | Cmd+Up / Cmd+Down in the Debug Console | Scroll to top / bottom | [Debug Console Scroll](#debug-console-scroll) |
 | Cmd+2 / Cmd+3 / Cmd+4 / Cmd+5 | Changes / Debug / Terminal / side panel | |
-| Cmd+6 | Git graph | |
+| Cmd+6 | Git log graph ([Git Graph](https://open-vsx.org/extension/mhutchie/git-graph); the GitLens graph needs GitLens Pro on private repositories) | |
 | Ctrl+R / Ctrl+D | Run / Debug | |
 | Ctrl+Shift+R / Ctrl+Shift+D | Run / debug test at cursor | |
 | Cmd+Shift+C / Alt+Cmd+Shift+C | Copy relative / absolute path | |

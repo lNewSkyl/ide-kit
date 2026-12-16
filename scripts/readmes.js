@@ -27,6 +27,7 @@ function sections(readme) {
 
 const THIRD = {
   'eamodio.gitlens': ['GitLens', 'blame, history and the git log that Git Blame opens'],
+  'mhutchie.git-graph': ['Git Graph', 'the git log graph that Cmd+6 opens in the keymap'],
   'Shopify.ruby-lsp': ['Ruby LSP', 'Ruby language server: go to definition, diagnostics and test running'],
   'karunamurti.haml': ['Haml', 'Haml syntax highlighting'],
   'sianglim.slim': ['Slim', 'Slim syntax highlighting'],

@@ -19,7 +19,7 @@ async function selectInGitLog(arg) {
     vscode.window.showInformationMessage('This line is not committed yet.');
     return;
   }
-  await vscode.commands.executeCommand('gitlens.showInCommitGraph', { ref: { refType: 'revision', repoPath, ref: sha, sha, name: sha.slice(0, 7) } });
+  await vscode.commands.executeCommand('gitlens.showCommitInView', { ref: { refType: 'revision', repoPath, ref: sha, sha, name: sha.slice(0, 7) }, repoPath });
 }
 
 function activate(context) {

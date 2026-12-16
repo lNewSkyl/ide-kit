@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 (2026-12-16)
+
+- Through the IDE Kit pack it also installs Git Graph.
+
 ## 0.2.4 (2026-12-16)
 
 - The package keywords now show as tags on Open VSX.

@@ -13,6 +13,7 @@ JetBrains-style workflow in Cursor and VS Code: branches popup, Changes and Shel
 - [IDE Kit: Debug Console Scroll](https://open-vsx.org/extension/ide-kit/debug-console): Scroll to Top and Scroll to Bottom buttons in the Debug Console toolbar, so long debugger output is easy to jump through.
 - [IDE Kit: Test Folders](https://open-vsx.org/extension/ide-kit/test-folders): Test sources in green and excluded folders in grey in the explorer and tabs, with their own VCS colors, like test roots in JetBrains IDEs.
 - [GitLens](https://open-vsx.org/extension/eamodio/gitlens): blame, history and the git log that Git Blame opens
+- [Git Graph](https://open-vsx.org/extension/mhutchie/git-graph): the git log graph that Cmd+6 opens in the keymap
 
 The optional [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look) is not part of the pack: it modifies Cursor's installed files, so install it on its own if you want it.
 

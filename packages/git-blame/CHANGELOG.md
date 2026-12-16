@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 (2026-12-16)
+
+- Select in Git Log opens the commit in GitLens Commit Details instead of the GitLens commit graph, which needs GitLens Pro on private repositories.
+
 ## 0.2.4 (2026-12-16)
 
 - The package keywords now show as tags on Open VSX.

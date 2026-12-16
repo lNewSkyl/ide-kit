@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 (2026-12-16)
+
+- The pack also installs Git Graph, the git log graph that Cmd+6 opens in the keymap.
+
 ## 0.2.4 (2026-12-16)
 
 - The package keywords now show as tags on Open VSX.

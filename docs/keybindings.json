@@ -125,7 +125,7 @@
   },
   {
     "key": "cmd+6",
-    "command": "gitlens.showGraph"
+    "command": "git-graph.view"
   },
   {
     "key": "cmd+7",
