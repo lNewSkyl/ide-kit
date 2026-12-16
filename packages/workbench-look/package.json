@@ -83,6 +83,11 @@
           "default": true,
           "description": "Draw a thin line between the side bar and the editor, so views like Changes do not blend into the editor."
         },
+        "ideKit.ui.claudeUsageBars": {
+          "type": "boolean",
+          "default": true,
+          "description": "Draw two bars under the IDE Kit: Claude Usage indicator in the status bar, like the RubyMine usage indicator: the 5-hour limit (green, amber from 75%, red from 90%) and the weekly limit (blue)."
+        },
         "ideKit.ui.diffRuler": {
           "type": "boolean",
           "default": true,

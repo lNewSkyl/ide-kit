@@ -9,6 +9,7 @@ body:
       description: Which extension is it about?
       options:
         - "changes-shelf — IDE Kit: Changes & Shelf"
+        - "claude-usage — IDE Kit: Claude Usage"
         - "debug-console — IDE Kit: Debug Console Scroll"
         - "find-in-files — IDE Kit: Find in Files"
         - "git-blame — IDE Kit: Git Blame"

@@ -331,3 +331,48 @@
 .rm-term-tabs-on.rm-panel-row .monaco-workbench .part.panel > .composite.title > .title-actions .actions-container > .action-item.switch-terminal {
   display: none !important;
 }
+
+.part.statusbar .statusbar-item.rm-usage {
+  flex-direction: column !important;
+  justify-content: center;
+  align-items: stretch;
+  min-width: 96px;
+}
+.part.statusbar .statusbar-item.rm-usage > a.statusbar-item-label {
+  height: auto !important;
+  line-height: 12px !important;
+  font-size: 11px;
+  justify-content: center;
+  padding: 0 6px !important;
+}
+.rm-usage-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 1px 6px 0;
+  pointer-events: none;
+}
+.rm-usage-bar {
+  height: 3px;
+  border-radius: 1.5px;
+  overflow: hidden;
+  background: #545454;
+}
+.rm-usage-bar.week {
+  height: 2px;
+  background: #2e333c;
+}
+.rm-usage-bar > div {
+  height: 100%;
+  border-radius: 1.5px;
+  background: #3a8f3a;
+}
+.rm-usage-bar.week > div {
+  background: #4e6589;
+}
+.rm-usage-bar.five.warn > div {
+  background: #c9822b;
+}
+.rm-usage-bar.five.crit > div {
+  background: #cc342d;
+}

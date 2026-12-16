@@ -14,6 +14,7 @@ Built for Cursor on macOS. Most features also work in VS Code.
 
 - [Extensions](#extensions)
   - [Changes & Shelf](#changes--shelf)
+  - [Claude Usage](#claude-usage)
   - [Debug Console Scroll](#debug-console-scroll)
   - [Find in Files](#find-in-files)
   - [Git Blame](#git-blame)
@@ -41,6 +42,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 | Extension | ID | What it adds | For |
 | --- | --- | --- | --- |
 | [Changes & Shelf](#changes--shelf) | `ide-kit.changes-shelf` | Changes view with commit and rollback, Shelf, merge conflict flow, whitespace trim on changed lines | everyone |
+| [Claude Usage](#claude-usage) | `ide-kit.claude-usage` | Claude Code 5-hour and weekly limits in the status bar, with bars like the RubyMine usage indicator | Claude Code users |
 | [Debug Console Scroll](#debug-console-scroll) | `ide-kit.debug-console` | Scroll to Top / Bottom buttons in the Debug Console | everyone |
 | [Find in Files](#find-in-files) | `ide-kit.find-in-files` | Find in Files popup with live preview | everyone |
 | [Git Blame](#git-blame) | `ide-kit.git-blame` | Annotate with Git Blame and Select in Git Log from the line number menu | everyone, needs GitLens |
@@ -69,6 +71,17 @@ Every extension works on its own: install only the ones you want. A few of them 
 - **Shelf.** Shelve and unshelve changes, with a recycle bin.
 - **Merge conflicts.** A RubyMine-like resolve flow for merge, rebase, cherry-pick, revert and shelf conflicts, with continue and abort. [Git Branches](#git-branches) uses it when both are installed.
 - **Trailing whitespace** is trimmed on save, only on the lines you changed.
+
+### Claude Usage
+
+`ide-kit.claude-usage`
+
+- **Claude Code limits in the status bar**, like the RubyMine usage indicator: `✳ 42% • 2h 9m` is the 5-hour limit and the time until it resets. The tooltip shows the 5-hour and weekly limits with their reset times; a click opens the usage page on claude.ai.
+  - With [Workbench Look](#workbench-look) installed, two bars sit under the text: the 5-hour limit (green, amber from 75%, red from 90%) and the weekly limit (blue).
+- **No login and no tokens.** Claude Code passes its usage limits to its own status line command. Run `IDE Kit: Connect Claude Usage to Claude Code` once: it points `statusLine` in `~/.claude/settings.json` to a small script that saves that input to `~/.claude/ide-kit/usage.json`, and keeps a copy of your settings next to it.
+  - If you already have a status line command, it keeps working: the script passes the input on to it.
+  - `IDE Kit: Disconnect Claude Usage from Claude Code` restores your previous status line; uninstalling the extension does the same.
+- **When the numbers update.** Each time a Claude Code session draws its status line. Between sessions the countdown keeps running, and once a limit resets the indicator shows 0%. Usage from the claude.ai chat shows up with the next Claude Code session.
 
 ### Debug Console Scroll
 

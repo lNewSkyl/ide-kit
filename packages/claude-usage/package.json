@@ -1,0 +1,63 @@
+{
+  "name": "claude-usage",
+  "displayName": "IDE Kit: Claude Usage",
+  "description": "Claude Code subscription limits in the status bar, like the RubyMine usage indicator: the 5-hour limit, time to reset and the weekly limit. Reads what Claude Code reports to its status line, with no login and no tokens.",
+  "icon": "icon.png",
+  "version": "0.1.0",
+  "publisher": "ide-kit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/ide-kit",
+    "directory": "packages/claude-usage"
+  },
+  "homepage": "https://github.com/lNewSkyl/ide-kit#claude-usage",
+  "bugs": {
+    "url": "https://github.com/lNewSkyl/ide-kit/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["AI", "Other"],
+  "keywords": ["claude", "claude code", "usage", "limits", "quota", "status bar", "rubymine"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "scripts": {
+    "vscode:uninstall": "node ./uninstall.js"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "ideKit.claudeUsage.setup",
+        "title": "Connect Claude Usage to Claude Code",
+        "category": "IDE Kit"
+      },
+      {
+        "command": "ideKit.claudeUsage.disconnect",
+        "title": "Disconnect Claude Usage from Claude Code",
+        "category": "IDE Kit"
+      },
+      {
+        "command": "ideKit.claudeUsage.openUsage",
+        "title": "Open Claude Usage Page",
+        "category": "IDE Kit"
+      }
+    ],
+    "configuration": {
+      "title": "IDE Kit: Claude Usage",
+      "properties": {
+        "ideKit.claudeUsage.alignment": {
+          "type": "string",
+          "enum": ["right", "left"],
+          "default": "right",
+          "description": "Side of the status bar for the usage indicator. Takes effect after a window reload."
+        },
+        "ideKit.claudeUsage.usagePage": {
+          "type": "string",
+          "default": "https://claude.ai/settings/usage",
+          "description": "Page opened when you click the usage indicator."
+        }
+      }
+    }
+  }
+}

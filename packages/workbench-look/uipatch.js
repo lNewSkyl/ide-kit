@@ -37,7 +37,7 @@ function remove() {
   unpatch(dir());
 }
 
-const FLAGS = ['hideBreadcrumbsInViews', 'hideBreadcrumbsInRuby', 'panelActionsRow', 'popupsNearCursor', 'testRowHighlight', 'blameColors', 'hideRubyCodeLens', 'closeChangePeekOnClickOutside', 'sidebarSeparator', 'diffRuler', 'terminalTabsOnTop'];
+const FLAGS = ['hideBreadcrumbsInViews', 'hideBreadcrumbsInRuby', 'panelActionsRow', 'popupsNearCursor', 'testRowHighlight', 'blameColors', 'hideRubyCodeLens', 'closeChangePeekOnClickOutside', 'sidebarSeparator', 'diffRuler', 'terminalTabsOnTop', 'claudeUsageBars'];
 
 function terminalTabs(context) {
   const data = vscode.window.createStatusBarItem('ideKit.terms', vscode.StatusBarAlignment.Left, -20002);

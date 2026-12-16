@@ -355,6 +355,37 @@
   }
   setInterval(() => { try { markTerms(); } catch (e) {} }, 300);
 
+  function markUsage() {
+    const it = document.querySelector('[id$=".ideKit.claudeUsage"]');
+    if (!it) return;
+    const m = /5h (-?\d+)%, 7d (-?\d+)%/.exec(it.getAttribute('aria-label') || '');
+    let bars = it.querySelector(':scope > .rm-usage-bars');
+    if (!m || !flag('claudeUsageBars')) {
+      it.classList.remove('rm-usage');
+      if (bars) bars.remove();
+      return;
+    }
+    it.classList.add('rm-usage');
+    if (!bars) {
+      bars = document.createElement('div');
+      bars.className = 'rm-usage-bars';
+      for (const k of ['five', 'week']) {
+        const b = document.createElement('div');
+        b.className = 'rm-usage-bar ' + k;
+        b.appendChild(document.createElement('div'));
+        bars.appendChild(b);
+      }
+      it.appendChild(bars);
+    }
+    const five = Math.max(0, Number(m[1])), week = Math.max(0, Number(m[2]));
+    const [fb, wb] = bars.children;
+    fb.firstChild.style.width = five + '%';
+    wb.firstChild.style.width = week + '%';
+    fb.classList.toggle('warn', five >= 75 && five < 90);
+    fb.classList.toggle('crit', five >= 90);
+  }
+  setInterval(() => { try { markUsage(); } catch (e) {} }, 1000);
+
   const sendKey = (o) => {
     const ev = new KeyboardEvent('keydown', { key: o.key, code: o.code, metaKey: !!o.meta, shiftKey: !!o.shift, altKey: !!o.alt, ctrlKey: !!o.ctrl, bubbles: true, cancelable: true });
     Object.defineProperty(ev, 'keyCode', { get: () => o.keyCode });
