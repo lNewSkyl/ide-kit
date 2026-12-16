@@ -97,7 +97,7 @@
         "ideKit.ui.claudeUsageBars": {
           "type": "boolean",
           "default": true,
-          "description": "Draw the IDE Kit: Claude Usage indicator like the RubyMine usage indicator: in the Percentage bar mode two bars under the text, the 5-hour limit (green, amber from 75%, red from 90%) and the weekly limit (blue); in the Cake diagram mode a pie of the 5-hour limit."
+          "description": "Draw the Claude Usage extension's indicator (lnewskyl.claude-usage) in color, like the RubyMine usage indicator: in the Percentage bar mode two bars under the text, the 5-hour limit (green, amber from 75%, red from 90%) and the weekly limit (blue); in the Cake diagram mode a colored pie of the 5-hour limit."
         },
         "ideKit.ui.diffRuler": {
           "type": "boolean",

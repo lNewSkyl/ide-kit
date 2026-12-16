@@ -2,7 +2,7 @@
 
 ## 0.2.8 (unreleased)
 
-- Draws the pie of the IDE Kit: Claude Usage Cake diagram mode (`ideKit.claudeUsage.display`).
+- Draws the Claude Usage extension (`lnewskyl.claude-usage`) in color: two bars under the text in its Percentage bar mode and a colored pie in its Cake diagram mode (`ideKit.ui.claudeUsageBars`).
 
 ## 0.2.7 (2026-12-16)
 

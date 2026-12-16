@@ -377,7 +377,8 @@
   background: #cc342d;
 }
 
-.part.statusbar .statusbar-item.rm-usage-cake .codicon-pie-chart {
+.part.statusbar .statusbar-item.rm-usage [class*="codicon-claude-usage-bars"],
+.part.statusbar .statusbar-item.rm-usage-cake [class*="codicon-claude-usage-pie"] {
   display: none !important;
 }
 .rm-usage-pie {

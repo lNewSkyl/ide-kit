@@ -356,7 +356,7 @@
   setInterval(() => { try { markTerms(); } catch (e) {} }, 300);
 
   function markUsage() {
-    const it = document.querySelector('[id$=".ideKit.claudeUsage"]');
+    const it = document.querySelector('[id$="claude-usage.claudeUsage"]');
     if (!it) return;
     const label = it.getAttribute('aria-label') || '';
     const m = /5h (-?\d+)%, 7d (-?\d+)%/.exec(label);

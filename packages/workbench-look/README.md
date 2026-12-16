@@ -19,7 +19,7 @@ Optional workbench patch for a JetBrains-like layout: panel actions row, popups 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `ideKit.ui.blameColors` | on | Color GitLens blame by commit age with the RubyMine palette |
-| `ideKit.ui.claudeUsageBars` | on | Bars (Percentage bar mode) or a pie (Cake diagram mode) for the [Claude Usage](https://github.com/lNewSkyl/ide-kit#claude-usage) indicator |
+| `ideKit.ui.claudeUsageBars` | on | Draw the indicator of the separate [Claude Usage](https://github.com/lNewSkyl/claude-usage) extension in color: bars under the text, or a colored pie |
 | `ideKit.ui.closeChangePeekOnClickOutside` | on | Close the inline change peek (from a changed-lines marker in the gutter) when you click outside it |
 | `ideKit.ui.diffRuler` | on | Draw rulers (the 120 column line) in diffs with the line-number color, so they stay visible over added and removed lines |
 | `ideKit.ui.hideBreadcrumbsInRuby` | on | Hide the top breadcrumbs for Ruby files |
