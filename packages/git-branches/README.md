@@ -6,7 +6,7 @@ RubyMine-style branches popup in the status bar: checkout, new branch, merge, re
 
 <p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/git-branches.png" width="750" alt="Git Branches popup with actions, recent, local and remote branches"></p>
 
-- **Branches popup.** It opens from the branch in the status bar and lists recent, local and remote branches. It supports:
+- **Branches popup.** It opens from the branch in the status bar, or at the top left of the window with the `ideKit.ui.branchesInTitleBar` setting of [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look), and lists recent, local and remote branches. It supports:
   - Smart Checkout;
   - new branch (name and a Checkout branch toggle in one step), rename and compare;
   - merge and rebase, including checkout and rebase onto the current branch;
@@ -14,6 +14,7 @@ RubyMine-style branches popup in the status bar: checkout, new branch, merge, re
   - delete, which recognizes squash-merged branches.
 - **Push** (Cmd+Shift+K) and **Update Project** (Cmd+T).
 - Conflicts open in the resolver of [Changes & Shelf](https://github.com/lNewSkyl/ide-kit#changes--shelf) when it is installed, otherwise in Source Control.
+- Reading git status never takes the index lock, so a checkout or commit you start at the same moment does not fail with `index.lock: File exists`. The same goes for Changes & Shelf, Git Blame and Test Folders.
 
 ## Commands
 

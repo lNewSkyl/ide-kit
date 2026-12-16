@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 (2026-12-16)
+
+- README: describes the order of the Changes tree (subfolders first, then files, single-child folders joined).
+
 ## 0.2.4 (2026-12-16)
 
 - Git commands no longer take the index lock while reading status, so a checkout or commit started in Cursor at the same moment no longer fails with "index.lock: File exists".

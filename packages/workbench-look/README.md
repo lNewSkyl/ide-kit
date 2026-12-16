@@ -14,6 +14,8 @@ Optional workbench patch for a JetBrains-like layout: panel actions row, popups 
   - Cmd+click on a method declaration opens [Find Usages](https://github.com/lNewSkyl/ide-kit#rails-navigation); a click on a Related gutter icon opens the related file.
   - In the Find in Files and usages popups one click previews a result and a second click opens it.
   - Green rows for test files in the popups, and blame colored by commit age.
+  - The [Git Branches](https://github.com/lNewSkyl/ide-kit#git-branches) widget can move to the top left of the window, in the title bar, like RubyMine.
+  - The indicator of the separate [Claude Usage](https://github.com/lNewSkyl/cursor-claude-usage) extension is drawn in color.
 - **Settings.** Every tweak can be switched off under `ideKit.ui.*`, and changes apply live:
 
 | Setting | Default | What it does |

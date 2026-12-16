@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.9 (unreleased)
+## 0.2.9 (2026-12-16)
 
 - `ideKit.ui.branchesInTitleBar` (off by default) shows the Git Branches widget at the top left of the window, in the title bar, like RubyMine. The status bar item is hidden; the copy in the title bar opens the same popup.
 

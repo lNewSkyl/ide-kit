@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 (2026-12-16)
+
+- README: the branches popup can also open from the title bar with Workbench Look, and git status no longer takes the index lock.
+
 ## 0.2.4 (2026-12-16)
 
 - New Branch is one step, like in RubyMine: the name field has a Checkout branch toggle (the circle button next to it) instead of a second list to pick from. The toggle remembers its last state.

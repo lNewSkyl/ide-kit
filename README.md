@@ -44,7 +44,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 | [Debug Console Scroll](#debug-console-scroll) | `ide-kit.debug-console` | Scroll to Top / Bottom buttons in the Debug Console | everyone |
 | [Find in Files](#find-in-files) | `ide-kit.find-in-files` | Find in Files popup with live preview | everyone |
 | [Git Blame](#git-blame) | `ide-kit.git-blame` | Annotate with Git Blame and Select in Git Log from the line number menu | everyone, needs GitLens |
-| [Git Branches](#git-branches) | `ide-kit.git-branches` | Branches popup in the status bar, Push, Update Project | everyone |
+| [Git Branches](#git-branches) | `ide-kit.git-branches` | Branches popup in the status bar (or the title bar), Push, Update Project | everyone |
 | [Navigation Bar](#navigation-bar) | `ide-kit.navigation-bar` | Path and symbol breadcrumbs in the status bar with a Navigate to popup | everyone |
 | [Rails File Icons](#rails-file-icons) | `ide-kit.rails-icons` | Icon theme with icons by Rails path conventions | Rails |
 | [Rails I18n](#rails-i18n) | `ide-kit.rails-i18n` | Hover, go to and edit translations of i18n keys | Rails |
@@ -60,7 +60,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 <p align="center"><img src="docs/screenshots/changes.png" width="640" alt="Changes view with change lists, unversioned files and the commit box"></p>
 
-- **Changes view.** A RubyMine-style tree in Source Control with:
+- **Changes view.** A RubyMine-style tree in Source Control: inside a folder its subfolders come first, then its files, and folders without files of their own are joined into one path. It has:
   - a commit message box (Cmd+K focuses it);
   - rollback and diff;
   - Add to VCS for a file, a folder or the whole Unversioned Files group;
@@ -108,7 +108,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 <p align="center"><img src="docs/screenshots/git-branches.png" width="750" alt="Git Branches popup with actions, recent, local and remote branches"></p>
 
-- **Branches popup.** It opens from the branch in the status bar and lists recent, local and remote branches. It supports:
+- **Branches popup.** It opens from the branch in the status bar, or at the top left of the window with the `ideKit.ui.branchesInTitleBar` setting of [Workbench Look](#workbench-look), and lists recent, local and remote branches. It supports:
   - Smart Checkout;
   - new branch (name and a Checkout branch toggle in one step), rename and compare;
   - merge and rebase, including checkout and rebase onto the current branch;
@@ -116,6 +116,7 @@ Every extension works on its own: install only the ones you want. A few of them 
   - delete, which recognizes squash-merged branches.
 - **Push** (Cmd+Shift+K) and **Update Project** (Cmd+T).
 - Conflicts open in the resolver of [Changes & Shelf](#changes--shelf) when it is installed, otherwise in Source Control.
+- Reading git status never takes the index lock, so a checkout or commit you start at the same moment does not fail with `index.lock: File exists`. The same goes for Changes & Shelf, Git Blame and Test Folders.
 
 ### Navigation Bar
 
@@ -213,6 +214,8 @@ Every extension works on its own: install only the ones you want. A few of them 
   - Cmd+click on a method declaration opens [Find Usages](#rails-navigation); a click on a Related gutter icon opens the related file.
   - In the Find in Files and usages popups one click previews a result and a second click opens it.
   - Green rows for test files in the popups, and blame colored by commit age.
+  - The [Git Branches](#git-branches) widget can move to the top left of the window, in the title bar, like RubyMine.
+  - The indicator of the separate [Claude Usage](https://github.com/lNewSkyl/cursor-claude-usage) extension is drawn in color.
 - **Settings.** Every tweak can be switched off under `ideKit.ui.*`, and changes apply live:
 
 | Setting | Default | What it does |
@@ -311,7 +314,7 @@ for f in $(ls dist/*.vsix | grep -v 'ide-kit\.ide-kit') dist/ide-kit.ide-kit-0*.
 Every package has its own version and `CHANGELOG.md`. To release one:
 
 1. Bump `version` in `packages/<package>/package.json` and add a `## <version> (<date>)` entry to its `CHANGELOG.md`.
-2. Commit, then tag and push: `git tag -a rails-navigation-v0.2.5 -m "rails-navigation 0.2.5" && git push origin main rails-navigation-v0.2.5`.
+2. Commit, then tag and push: `git tag -a rails-navigation-v0.2.5 -m "rails-navigation 0.2.5" && git push origin main rails-navigation-v0.2.5`. GitHub starts no workflow for a push of more than three tags, so push at most three at a time.
 
 The tag starts the [Release workflow](.github/workflows/release.yml). It checks that the tag matches the version, builds the `.vsix`, attaches it to a GitHub release with the changelog entry as notes, and publishes it to Open VSX through [trusted publishing](https://github.com/eclipse/openvsx/wiki/Trusted-Publishing), without an access token. Release a pack after the extensions it lists.
 

@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Changes & Shelf",
   "description": "RubyMine-style Changes view with commit, rollback and diff, a Shelf for parked changes, a merge conflict flow, and trailing whitespace trimmed only on changed lines.",
   "icon": "icon.png",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
