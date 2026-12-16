@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4 (2026-12-16)
+
+- The package keywords now show as tags on Open VSX.
+
 ## 0.2.3 (2026-12-16)
 
 - New icon: the IDE Kit logo with a badge for this extension.

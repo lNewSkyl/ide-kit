@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6 (2026-12-16)
+
+- The package keywords now show as tags on Open VSX.
+
 ## 0.2.5 (2026-12-16)
 
 - README: describes the order of the Changes tree (subfolders first, then files, single-child folders joined).

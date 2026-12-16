@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6 (2026-12-16)
+
+- The package keywords now show as tags on Open VSX.
+
 ## 0.2.5 (2026-12-16)
 
 - README: the branches popup can also open from the title bar with Workbench Look, and git status no longer takes the index lock.

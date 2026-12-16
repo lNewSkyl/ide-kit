@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Rails I18n",
   "description": "Hover, go to definition, and create or edit translations for Rails i18n keys from the editor.",
   "icon": "icon.png",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {

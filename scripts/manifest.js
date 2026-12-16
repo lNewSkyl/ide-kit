@@ -23,6 +23,7 @@ const xml = `<?xml version="1.0" encoding="utf-8"?>
     <Identity Language="en-US" Id="${esc(p.name)}" Version="${esc(p.version)}" Publisher="${esc(p.publisher)}"/>
     <DisplayName>${esc(p.displayName)}</DisplayName>
     <Description xml:space="preserve">${esc(p.description)}</Description>
+    <Tags>${esc((p.keywords || []).join(','))}</Tags>
     <Categories>${esc((p.categories || []).join(','))}</Categories>
     <License>extension/LICENSE</License>
     <Properties>

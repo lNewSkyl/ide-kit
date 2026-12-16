@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Debug Console Scroll",
   "description": "Scroll to Top and Scroll to Bottom buttons in the Debug Console toolbar, so long debugger output is easy to jump through.",
   "icon": "icon.png",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
