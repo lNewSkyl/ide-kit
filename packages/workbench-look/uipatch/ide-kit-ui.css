@@ -328,6 +328,6 @@
 .rm-term-x:hover {
   background: var(--vscode-toolbar-hoverBackground);
 }
-.rm-term-tabs-on .monaco-workbench .part.panel .switch-terminal {
+.rm-term-tabs-on.rm-panel-row .monaco-workbench .part.panel > .composite.title > .title-actions .actions-container > .action-item.switch-terminal {
   display: none !important;
 }
