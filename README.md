@@ -76,12 +76,10 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 `ide-kit.claude-usage`
 
-- **Claude Code limits in the status bar**, like the RubyMine usage indicator: `✳ 42% • 2h 9m` is the 5-hour limit and the time until it resets. The tooltip shows the 5-hour and weekly limits with their reset times; a click opens the usage page on claude.ai.
+- **Claude Code limits in the status bar**, like the RubyMine usage indicator: `✳ 42% • 2h 9m` is the 5-hour limit and the time until it resets. The tooltip shows the 5-hour and weekly limits with their reset times; a click refreshes them.
   - With [Workbench Look](#workbench-look) installed, two bars sit under the text: the 5-hour limit (green, amber from 75%, red from 90%) and the weekly limit (blue).
-- **No login and no tokens.** Claude Code passes its usage limits to its own status line command. Run `IDE Kit: Connect Claude Usage to Claude Code` once: it points `statusLine` in `~/.claude/settings.json` to a small script that saves that input to `~/.claude/ide-kit/usage.json`, and keeps a copy of your settings next to it.
-  - If you already have a status line command, it keeps working: the script passes the input on to it.
-  - `IDE Kit: Disconnect Claude Usage from Claude Code` restores your previous status line; uninstalling the extension does the same.
-- **When the numbers update.** Each time a Claude Code session draws its status line. Between sessions the countdown keeps running, and once a limit resets the indicator shows 0%. Usage from the claude.ai chat shows up with the next Claude Code session.
+- **No login, no tokens, no setup.** It asks the Claude Code CLI you are already signed in to: `claude -p /usage`, every 5 minutes while the window is focused (`ideKit.claudeUsage.refreshMinutes`). That command answers in a second or two and uses no model tokens. The numbers are your account's, so usage from the desktop app and claude.ai counts too.
+- **Needs** the Claude Code CLI on this machine. If `claude` is not on PATH or in the usual install folders, set `ideKit.claudeUsage.claudePath`.
 
 ### Debug Console Scroll
 

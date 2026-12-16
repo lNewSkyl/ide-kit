@@ -1,7 +1,7 @@
 {
   "name": "claude-usage",
   "displayName": "IDE Kit: Claude Usage",
-  "description": "Claude Code subscription limits in the status bar, like the RubyMine usage indicator: the 5-hour limit, time to reset and the weekly limit. Reads what Claude Code reports to its status line, with no login and no tokens.",
+  "description": "Claude Code subscription limits in the status bar, like the RubyMine usage indicator: the 5-hour limit, time to reset and the weekly limit. Asks the Claude Code CLI (claude /usage), with no login, no tokens and no setup.",
   "icon": "icon.png",
   "version": "0.1.0",
   "publisher": "ide-kit",
@@ -18,23 +18,28 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": ["AI", "Other"],
-  "keywords": ["claude", "claude code", "usage", "limits", "quota", "status bar", "rubymine"],
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude code",
+    "usage",
+    "limits",
+    "quota",
+    "status bar",
+    "rubymine"
+  ],
   "main": "./extension.js",
-  "activationEvents": ["onStartupFinished"],
-  "scripts": {
-    "vscode:uninstall": "node ./uninstall.js"
-  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "contributes": {
     "commands": [
       {
-        "command": "ideKit.claudeUsage.setup",
-        "title": "Connect Claude Usage to Claude Code",
-        "category": "IDE Kit"
-      },
-      {
-        "command": "ideKit.claudeUsage.disconnect",
-        "title": "Disconnect Claude Usage from Claude Code",
+        "command": "ideKit.claudeUsage.refresh",
+        "title": "Refresh Claude Usage",
         "category": "IDE Kit"
       },
       {
@@ -48,9 +53,23 @@
       "properties": {
         "ideKit.claudeUsage.alignment": {
           "type": "string",
-          "enum": ["right", "left"],
+          "enum": [
+            "right",
+            "left"
+          ],
           "default": "right",
           "description": "Side of the status bar for the usage indicator. Takes effect after a window reload."
+        },
+        "ideKit.claudeUsage.claudePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the Claude Code CLI. Empty: `claude` on PATH or in the usual install folders (~/.local/bin, /opt/homebrew/bin, /usr/local/bin)."
+        },
+        "ideKit.claudeUsage.refreshMinutes": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "description": "How often to read the limits from Claude Code, in minutes, while the window is focused. Each read runs `claude -p /usage`, which takes a second or two and uses no tokens."
         },
         "ideKit.claudeUsage.usagePage": {
           "type": "string",
