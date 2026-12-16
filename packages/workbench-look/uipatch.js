@@ -63,13 +63,13 @@ function terminalTabs(context) {
     data.show();
     while (items.length < ts.length) {
       const i = items.length;
-      items.push(item(`ideKit.termShow${i}`, 'ideKit.ui.terminalShow', i), item(`ideKit.termKill${i}`, 'ideKit.ui.terminalKill', i));
+      items.push([item(`ideKit.termShow${i}`, 'ideKit.ui.terminalShow', i), item(`ideKit.termKill${i}`, 'ideKit.ui.terminalKill', i)]);
     }
   };
   const timer = setInterval(sync, 2000);
   context.subscriptions.push(
     data,
-    { dispose: () => { clearInterval(timer); items.forEach((i) => i.dispose()); } },
+    { dispose: () => { clearInterval(timer); items.flat().forEach((i) => i.dispose()); } },
     vscode.commands.registerCommand('ideKit.ui.terminalShow', (i) => { const t = vscode.window.terminals[i]; if (t) t.show(false); setTimeout(sync, 50); }),
     vscode.commands.registerCommand('ideKit.ui.terminalKill', (i) => { const t = vscode.window.terminals[i]; if (t) t.dispose(); }),
     vscode.window.onDidOpenTerminal(sync),
