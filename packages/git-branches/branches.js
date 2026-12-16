@@ -88,15 +88,25 @@ function pick(items, { title, placeholder, matchOnDescription, back, onActive } 
   });
 }
 
-function ask({ title, prompt, value, validateInput, back }) {
+function ask({ title, prompt, value, validateInput, back, toggle }) {
   return new Promise((resolve) => {
     const ib = vscode.window.createInputBox();
     ib.title = title;
-    ib.prompt = prompt;
     ib.value = value || '';
-    if (back) ib.buttons = [vscode.QuickInputButtons.Back];
+    const render = () => {
+      const buttons = back ? [vscode.QuickInputButtons.Back] : [];
+      if (toggle) {
+        buttons.push({ iconPath: new vscode.ThemeIcon(toggle.on ? 'pass-filled' : 'circle-large-outline'), tooltip: `${toggle.label}: ${toggle.on ? 'on' : 'off'}`, toggle: true });
+        ib.prompt = `${prompt} · ${toggle.on ? toggle.onText : toggle.offText}`;
+      } else ib.prompt = prompt;
+      ib.buttons = buttons;
+    };
+    render();
     let result;
-    ib.onDidTriggerButton((b) => { if (b === vscode.QuickInputButtons.Back) { result = BACK; ib.hide(); } });
+    ib.onDidTriggerButton((b) => {
+      if (b === vscode.QuickInputButtons.Back) { result = BACK; ib.hide(); }
+      else if (b.toggle) { toggle.on = !toggle.on; render(); }
+    });
     ib.onDidChangeValue((v) => { ib.validationMessage = validateInput ? validateInput(v) || undefined : undefined; });
     ib.onDidAccept(() => { if (validateInput && validateInput(ib.value)) return; result = ib.value; ib.hide(); });
     ib.onDidHide(() => { ib.dispose(); resolve(result); });
@@ -210,14 +220,15 @@ async function checkout(target, extraArgs = []) {
   return ok;
 }
 
-async function newBranch(from, back, initial) {
-  const name = await ask({ title: `Create New Branch from ${from}`, prompt: 'New branch name', value: initial, back: !!back, validateInput: (v) => (/^[^\s~^:?*\[\\]+$/.test(v) && !/\.\.|\/$|\.lock$|^-/.test(v) ? null : 'Invalid branch name') });
+let checkoutNewBranch = true;
+
+async function newBranch(from, back) {
+  const toggle = { label: 'Checkout branch', on: checkoutNewBranch, onText: 'Enter creates and checks it out', offText: 'Enter only creates it' };
+  const name = await ask({ title: `Create New Branch from ${from}`, prompt: 'New branch name', back: !!back, toggle, validateInput: (v) => (/^[^\s~^:?*\[\\]+$/.test(v) && !/\.\.|\/$|\.lock$|^-/.test(v) ? null : 'Invalid branch name') });
+  checkoutNewBranch = toggle.on;
   if (name === BACK) return back();
   if (!name) return;
-  const mode = await pick([{ label: 'Checkout branch', checkout: true }, { label: 'Only create', checkout: false }], { title: `Create ${name} from ${from}`, back: true });
-  if (mode === BACK) return newBranch(from, back, name);
-  if (!mode) return;
-  if (mode.checkout) return checkout(from, ['-b', name]);
+  if (toggle.on) return checkout(from, ['-b', name]);
   return run(`Creating ${name}`, ['branch', name, from]);
 }
 

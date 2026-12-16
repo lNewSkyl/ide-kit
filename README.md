@@ -110,7 +110,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 - **Branches popup.** It opens from the branch in the status bar and lists recent, local and remote branches. It supports:
   - Smart Checkout;
-  - new branch, rename and compare;
+  - new branch (name and a Checkout branch toggle in one step), rename and compare;
   - merge and rebase, including checkout and rebase onto the current branch;
   - pull with merge or rebase, and push;
   - delete, which recognizes squash-merged branches.

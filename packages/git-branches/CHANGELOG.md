@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4 (2026-12-16)
+
+- New Branch is one step, like in RubyMine: the name field has a Checkout branch toggle (the circle button next to it) instead of a second list to pick from. The toggle remembers its last state.
+
 ## 0.2.3 (2026-12-16)
 
 - Git commands no longer take the index lock while reading status, so a checkout or commit started in Cursor at the same moment no longer fails with "index.lock: File exists".
