@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.6 (unreleased)
+## 0.2.6 (2026-12-17)
 
 - A `scope:` or `default:` inside a nested call, like `t('a.b', role: t(x, scope: %i[c d]))`, no longer applies to the outer key, which showed as missing.
 
