@@ -305,6 +305,12 @@
     }
     const tip = orig.getAttribute('aria-label') || '';
     if (titleBranch.title !== tip) titleBranch.title = tip;
+    const wb = document.querySelector('.monaco-workbench');
+    const clear = wb && wb.classList.contains('mac') && !wb.classList.contains('fullscreen') ? 78 : 0;
+    const margin = parseFloat(titleBranch.style.marginLeft) || 10;
+    const base = titleBranch.getBoundingClientRect().left - margin;
+    const want = Math.max(10, clear - base);
+    if (Math.abs(want - margin) > 0.5) titleBranch.style.marginLeft = want + 'px';
   }
 
   function tick() {
