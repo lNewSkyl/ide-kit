@@ -1,6 +1,6 @@
 # IDE Kit: Git Branches
 
-RubyMine-style branches popup in the status bar: checkout, new branch, merge, rebase, compare, delete; plus Push and Update Project.
+JetBrains-style branches popup in the status bar: checkout, new branch, merge, rebase, compare, delete; plus Push and Update Project.
 
 ## Features
 

@@ -60,7 +60,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 <p align="center"><img src="docs/screenshots/changes.png" width="640" alt="Changes view with change lists, unversioned files and the commit box"></p>
 
-- **Changes view.** A RubyMine-style tree in Source Control: inside a folder its subfolders come first, then its files, and folders without files of their own are joined into one path. It has:
+- **Changes view.** A JetBrains-style tree in Source Control: inside a folder its subfolders come first, then its files, and folders without files of their own are joined into one path. It has:
   - a commit message box (Cmd+K focuses it);
   - rollback and diff;
   - Add to VCS for a file, a folder or the whole Unversioned Files group;
@@ -266,7 +266,7 @@ Every extension works on its own: install only the ones you want. A few of them 
    - explorer, breadcrumbs and editor behavior;
    - navigation and Ruby LSP test discovery, so run icons sit in the gutter instead of "Run | Run in terminal | Debug" lines above every test;
    - Rails file associations and search excludes;
-   - version control, the merge editor and GitLens blame in RubyMine style.
+   - version control, the merge editor and GitLens blame in JetBrains style.
 4. Optionally copy [`docs/keybindings.json`](docs/keybindings.json) into your user `keybindings.json` for the [JetBrains keymap](#keymap).
 5. For run configurations like in RubyMine (Ctrl+R / Ctrl+D), copy [`docs/launch.example.json`](docs/launch.example.json) into your project's `.vscode/launch.json`: Rails server, RSpec for the current file or line, and attaching to a debugger in Docker. It uses the [rdbg](https://open-vsx.org/extension/KoichiSasada/vscode-rdbg) debugger.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.14 (unreleased)
+
+- Setting descriptions say JetBrains-style instead of RubyMine-style.
+
 ## 0.2.13 (2026-12-17)
 
 - The patch also finds the workbench folder in the older `electron-browser` layout.

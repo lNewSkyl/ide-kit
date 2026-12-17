@@ -88,7 +88,11 @@ async function doPush({ force, tags }) {
   const s = state;
   const args = ['push', ...(force ? ['--force-with-lease'] : []), ...(s.isNew ? ['-u'] : []), ...(tags ? ['--tags'] : []), s.remote, `${s.branch}:${s.target}`];
   const ok = await s.run(`${force ? 'Force pushing' : 'Pushing'} ${s.branch}`, args);
-  if (ok && panel) panel.dispose();
+  if (!ok) return ok;
+  if (panel) panel.dispose();
+  const n = s.commits.length;
+  const what = n ? `${n} commit${n === 1 ? '' : 's'}` : 'nothing new';
+  vscode.window.showInformationMessage(`${force ? 'Force pushed' : 'Pushed'} ${what} to ${s.remote}/${s.target}${tags ? ' with tags' : ''}.`);
   return ok;
 }
 

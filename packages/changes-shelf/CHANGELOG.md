@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.9 (unreleased)
+
+- The description says JetBrains-style: the Changes view is the same in every JetBrains IDE.
+
 ## 0.2.8 (2026-12-17)
 
 - The icon theme lookup is shared with Search Files; nothing changes in the view.

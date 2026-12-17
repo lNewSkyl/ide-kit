@@ -1,9 +1,9 @@
 {
   "name": "changes-shelf",
   "displayName": "IDE Kit: Changes & Shelf",
-  "description": "RubyMine-style Changes view with commit, rollback and diff, a Shelf for parked changes, a merge conflict flow, and trailing whitespace trimmed only on changed lines.",
+  "description": "JetBrains-style Changes view with commit, rollback and diff, a Shelf for parked changes, a merge conflict flow, and trailing whitespace trimmed only on changed lines.",
   "icon": "icon.png",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {

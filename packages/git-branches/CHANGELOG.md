@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.9 (unreleased)
+
+- A notification says what was pushed after the Push Commits tab closes.
+- The description says JetBrains-style: the branches popup is the same in every JetBrains IDE.
+
 ## 0.2.8 (2026-12-17)
 
 - The Push Commits tab keeps its selection and does not reload when a diff opened from it is closed.

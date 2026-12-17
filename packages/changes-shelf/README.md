@@ -1,12 +1,12 @@
 # IDE Kit: Changes & Shelf
 
-RubyMine-style Changes view with commit, rollback and diff, a Shelf for parked changes, a merge conflict flow, and trailing whitespace trimmed only on changed lines.
+JetBrains-style Changes view with commit, rollback and diff, a Shelf for parked changes, a merge conflict flow, and trailing whitespace trimmed only on changed lines.
 
 ## Features
 
 <p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/changes.png" width="640" alt="Changes view with change lists, unversioned files and the commit box"></p>
 
-- **Changes view.** A RubyMine-style tree in Source Control: inside a folder its subfolders come first, then its files, and folders without files of their own are joined into one path. It has:
+- **Changes view.** A JetBrains-style tree in Source Control: inside a folder its subfolders come first, then its files, and folders without files of their own are joined into one path. It has:
   - a commit message box (Cmd+K focuses it);
   - rollback and diff;
   - Add to VCS for a file, a folder or the whole Unversioned Files group;

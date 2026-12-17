@@ -4,8 +4,8 @@ JetBrains-style workflow in Cursor: branches popup, Changes and Shelf, blame, Se
 
 ## What it installs
 
-- [IDE Kit: Git Branches](https://open-vsx.org/extension/ide-kit/git-branches): RubyMine-style branches popup in the status bar: checkout, new branch, merge, rebase, compare, delete; plus Push and Update Project.
-- [IDE Kit: Changes & Shelf](https://open-vsx.org/extension/ide-kit/changes-shelf): RubyMine-style Changes view with commit, rollback and diff, a Shelf for parked changes, a merge conflict flow, and trailing whitespace trimmed only on changed lines.
+- [IDE Kit: Git Branches](https://open-vsx.org/extension/ide-kit/git-branches): JetBrains-style branches popup in the status bar: checkout, new branch, merge, rebase, compare, delete; plus Push and Update Project.
+- [IDE Kit: Changes & Shelf](https://open-vsx.org/extension/ide-kit/changes-shelf): JetBrains-style Changes view with commit, rollback and diff, a Shelf for parked changes, a merge conflict flow, and trailing whitespace trimmed only on changed lines.
 - [IDE Kit: Git Blame](https://open-vsx.org/extension/ide-kit/git-blame): Annotate with Git Blame and Select in Git Log from the line number context menu, like in JetBrains IDEs. Uses GitLens.
 - [IDE Kit: Search Files](https://open-vsx.org/extension/ide-kit/search-files): A Search Files popup (Shift Shift) that previews files in one reusable tab and returns you where you started.
 - [IDE Kit: Find in Files](https://open-vsx.org/extension/ide-kit/find-in-files): A JetBrains-style Find in Files popup with live preview in one reusable tab, match case, words and regex toggles.
