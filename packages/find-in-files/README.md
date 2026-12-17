@@ -17,6 +17,6 @@ A JetBrains-style Find in Files popup with live preview in one reusable tab, mat
 | --- | --- |
 | IDE Kit: Find in Files… | `ideKit.findInFiles` |
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#find-in-files), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#find-in-files), small extensions that bring JetBrains IDE habits to Cursor. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

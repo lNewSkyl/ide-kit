@@ -16,6 +16,6 @@ Scroll to Top and Scroll to Bottom buttons in the Debug Console toolbar, so long
 | IDE Kit: Scroll Debug Console to Top | `ideKit.debugConsole.scrollTop` |
 | IDE Kit: Scroll Debug Console to Bottom | `ideKit.debugConsole.scrollBottom` |
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#debug-console-scroll), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#debug-console-scroll), small extensions that bring JetBrains IDE habits to Cursor. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

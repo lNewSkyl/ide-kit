@@ -2,7 +2,7 @@
 
 ## 0.2.8 (unreleased)
 
-- Find Usages and Cmd+click find ripgrep in VS Code and on any platform, not only in Cursor on Apple silicon.
+- Find Usages and Cmd+click find ripgrep on any platform, not only on Apple silicon.
 
 ## 0.2.7 (2026-12-16)
 

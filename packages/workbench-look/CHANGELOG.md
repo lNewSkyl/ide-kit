@@ -2,8 +2,8 @@
 
 ## 0.2.13 (unreleased)
 
-- Works in VS Code too: the patch finds the workbench folder of VS Code as well as Cursor's.
-- The branch in the title bar keeps clear of the window buttons when nothing else stands before it, as in VS Code.
+- The patch also finds the workbench folder in the older `electron-browser` layout.
+- The branch in the title bar keeps clear of the window buttons when nothing else stands before it.
 
 ## 0.2.12 (2026-12-16)
 

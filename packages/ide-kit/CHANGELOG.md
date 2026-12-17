@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6 (unreleased)
+
+- The description names Cursor only.
+
 ## 0.2.5 (2026-12-16)
 
 - The pack also installs Git Graph, the git log graph that Cmd+6 opens in the keymap.

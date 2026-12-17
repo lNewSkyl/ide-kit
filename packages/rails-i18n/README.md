@@ -18,6 +18,6 @@ Hover, go to definition, and create or edit translations for Rails i18n keys fro
 | IDE Kit: Edit I18n Translation… | `ideKit.i18n.edit` |
 | IDE Kit: Reload Translations | `ideKit.i18n.reload` |
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#rails-i18n), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#rails-i18n), small extensions that bring JetBrains IDE habits to Cursor. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

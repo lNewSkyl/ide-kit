@@ -14,6 +14,6 @@ File path and symbol breadcrumbs in the status bar with a Navigate to popup, lik
 | --- | --- |
 | IDE Kit: Navigate via Navigation Bar | `ideKit.crumbs.pick` |
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#navigation-bar), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#navigation-bar), small extensions that bring JetBrains IDE habits to Cursor. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

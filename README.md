@@ -2,9 +2,9 @@
 
 # IDE Kit
 
-Small Cursor / VS Code extensions for developers moving from RubyMine, IntelliJ IDEA, PyCharm, WebStorm and other JetBrains IDEs. Each one brings back a single JetBrains habit: the branches popup, the Changes view and Shelf, Search Files, Find in Files, the navigation bar and more. Rails developers get Rails-aware navigation, Slim / Haml support, i18n and file icons on top.
+Small Cursor extensions for developers moving from RubyMine, IntelliJ IDEA, PyCharm, WebStorm and other JetBrains IDEs. Each one brings back a single JetBrains habit: the branches popup, the Changes view and Shelf, Search Files, Find in Files, the navigation bar and more. Rails developers get Rails-aware navigation, Slim / Haml support, i18n and file icons on top.
 
-Built for Cursor on macOS; everything also works in VS Code.
+Built for Cursor on macOS.
 
 <p align="center"><img src="docs/screenshots/hero.png" alt="Cursor with IDE Kit: Rails file icons, test folders and the navigation bar"></p>
 
@@ -205,11 +205,11 @@ Every extension works on its own: install only the ones you want. A few of them 
 `ide-kit.workbench-look`
 
 - **An optional workbench patch** that makes Cursor look closer to a JetBrains IDE.
-  - **Read before enabling.** It copies `ide-kit-ui.{js,css}` into the workbench folder of Cursor or VS Code and adds them to `workbench.html`. Cursor's End User License Agreement (section 1.3 "Use Restrictions", shipped as `LICENSE.txt` inside Cursor.app) does not allow modifying the software, so enabling the patch may breach it. The decision and the risk are yours.
+  - **Read before enabling.** It copies `ide-kit-ui.{js,css}` into Cursor's workbench folder and adds them to `workbench.html`. Cursor's End User License Agreement (section 1.3 "Use Restrictions", shipped as `LICENSE.txt` inside Cursor.app) does not allow modifying the software, so enabling the patch may breach it. The decision and the risk are yours.
   - It is off until you agree: on first start the extension asks, or run `IDE Kit: Apply UI Patch` (it sets `ideKit.uiPatch.enabled`).
   - Cursor may show a "your installation appears to be corrupt" notice, and a Cursor update removes the patch until the next start.
   - Run `IDE Kit: Remove UI Patch` to undo it. Uninstalling the extension also removes the patch, once Cursor restarts.
-  - It is not part of the extension packs: install `ide-kit.workbench-look` on its own. It is not published on the Visual Studio Marketplace: in VS Code, install it from the `.vsix` of its [GitHub release](https://github.com/lNewSkyl/ide-kit/releases).
+  - It is not part of the extension packs: install `ide-kit.workbench-look` on its own.
 - **What it adds to the other extensions.**
   - Cmd+click on a method declaration opens [Find Usages](#rails-navigation); a click on a Related gutter icon opens the related file.
   - In the Find in Files and usages popups one click previews a result and a second click opens it.
@@ -289,22 +289,15 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 ## Install
 
-Search for `ide-kit` in the Extensions view (Cmd+Shift+X), or install from the terminal:
+All extensions are published on [Open VSX](https://open-vsx.org/namespace/ide-kit), the marketplace Cursor uses. Search for `ide-kit` in the Extensions view (Cmd+Shift+X), or install from the terminal:
 
 ```sh
 cursor --install-extension ide-kit.ide-kit-rails
 ```
 
-```sh
-code --install-extension ide-kit.ide-kit-rails
-```
-
-- **Cursor** installs from [Open VSX](https://open-vsx.org/namespace/ide-kit), where every extension is published.
-- **VS Code** installs from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/publishers/ide-kit), where every extension except Workbench Look is published; install Workbench Look from its `.vsix`.
-
 - [IDE Kit](https://open-vsx.org/extension/ide-kit/ide-kit) and [IDE Kit for Rails](https://open-vsx.org/extension/ide-kit/ide-kit-rails) install a whole set at once; see [Extension packs](#extension-packs).
 - [Workbench Look](https://open-vsx.org/extension/ide-kit/workbench-look) is not in the packs. [Read about it](#workbench-look) before installing.
-- Every release also attaches its `.vsix` to [GitHub Releases](https://github.com/lNewSkyl/ide-kit/releases), for `cursor --install-extension <file>.vsix` or `code --install-extension <file>.vsix`.
+- Every release also attaches its `.vsix` to [GitHub Releases](https://github.com/lNewSkyl/ide-kit/releases), for `cursor --install-extension <file>.vsix`.
 
 Restart Cursor after installing Rails File Icons or Workbench Look: the first start generates the project icons and applies the patch, the second shows them.
 
@@ -324,9 +317,9 @@ Every package has its own version and `CHANGELOG.md`. To release one:
 1. Bump `version` in `packages/<package>/package.json` and add a `## <version> (<date>)` entry to its `CHANGELOG.md`.
 2. Commit, then tag and push: `git tag -a rails-navigation-v0.2.5 -m "rails-navigation 0.2.5" && git push origin main rails-navigation-v0.2.5`. GitHub starts no workflow for a push of more than three tags, so push at most three at a time.
 
-The tag starts the [Release workflow](.github/workflows/release.yml). It checks that the tag matches the version, builds the `.vsix`, attaches it to a GitHub release with the changelog entry as notes, and publishes it through trusted publishing, without access tokens: to [Open VSX](https://github.com/eclipse/openvsx/wiki/Trusted-Publishing) and, except Workbench Look, to the [Visual Studio Marketplace](https://code.visualstudio.com/api/working-with-extensions/publishing-extension). Release a pack after the extensions it lists.
+The tag starts the [Release workflow](.github/workflows/release.yml). It checks that the tag matches the version, builds the `.vsix`, attaches it to a GitHub release with the changelog entry as notes, and publishes it to Open VSX through [trusted publishing](https://github.com/eclipse/openvsx/wiki/Trusted-Publishing), without an access token. Release a pack after the extensions it lists.
 
-The workflow can also be started by hand from the Actions tab for a package whose tag already exists, publishing to both marketplaces, to one of them, or to neither.
+The workflow can also be started by hand from the Actions tab for a package whose tag already exists, with or without publishing to Open VSX.
 
 ## License
 

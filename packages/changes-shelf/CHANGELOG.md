@@ -2,7 +2,7 @@
 
 ## 0.2.7 (unreleased)
 
-- Changes view icons load in VS Code too: the icon font is taken from the running editor instead of a fixed Cursor path.
+- Changes view icons no longer depend on Cursor being installed in /Applications: the icon font is taken from the running editor.
 
 ## 0.2.6 (2026-12-16)
 

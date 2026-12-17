@@ -1,9 +1,9 @@
 {
   "name": "ide-kit",
   "displayName": "IDE Kit",
-  "description": "JetBrains-style workflow in Cursor and VS Code: branches popup, Changes and Shelf, blame, Search Files, Find in Files, navigation bar, test folders and Debug Console scroll buttons.",
+  "description": "JetBrains-style workflow in Cursor: branches popup, Changes and Shelf, blame, Search Files, Find in Files, navigation bar, test folders and Debug Console scroll buttons.",
   "icon": "icon.png",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {

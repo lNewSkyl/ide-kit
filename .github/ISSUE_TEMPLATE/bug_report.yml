@@ -45,7 +45,7 @@ body:
     id: editor
     attributes:
       label: Editor and version
-      description: Help → About in Cursor or VS Code.
+      description: Help → About in Cursor.
       placeholder: Cursor 3.34.8
     validations:
       required: true

@@ -10,6 +10,6 @@ Ruby highlighting inside Haml and .js.erb, template locals coloring, a view outl
 - A view outline for Slim and Haml.
 - haml-lint diagnostics.
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#slim-haml--jserb), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#slim-haml--jserb), small extensions that bring JetBrains IDE habits to Cursor. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

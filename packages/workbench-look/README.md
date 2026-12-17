@@ -5,11 +5,11 @@ Optional workbench patch for a JetBrains-like layout: panel actions row, popups 
 ## Features
 
 - **An optional workbench patch** that makes Cursor look closer to a JetBrains IDE.
-  - **Read before enabling.** It copies `ide-kit-ui.{js,css}` into the workbench folder of Cursor or VS Code and adds them to `workbench.html`. Cursor's End User License Agreement (section 1.3 "Use Restrictions", shipped as `LICENSE.txt` inside Cursor.app) does not allow modifying the software, so enabling the patch may breach it. The decision and the risk are yours.
+  - **Read before enabling.** It copies `ide-kit-ui.{js,css}` into Cursor's workbench folder and adds them to `workbench.html`. Cursor's End User License Agreement (section 1.3 "Use Restrictions", shipped as `LICENSE.txt` inside Cursor.app) does not allow modifying the software, so enabling the patch may breach it. The decision and the risk are yours.
   - It is off until you agree: on first start the extension asks, or run `IDE Kit: Apply UI Patch` (it sets `ideKit.uiPatch.enabled`).
   - Cursor may show a "your installation appears to be corrupt" notice, and a Cursor update removes the patch until the next start.
   - Run `IDE Kit: Remove UI Patch` to undo it. Uninstalling the extension also removes the patch, once Cursor restarts.
-  - It is not part of the extension packs: install `ide-kit.workbench-look` on its own. It is not published on the Visual Studio Marketplace: in VS Code, install it from the `.vsix` of its [GitHub release](https://github.com/lNewSkyl/ide-kit/releases).
+  - It is not part of the extension packs: install `ide-kit.workbench-look` on its own.
 - **What it adds to the other extensions.**
   - Cmd+click on a method declaration opens [Find Usages](https://github.com/lNewSkyl/ide-kit#rails-navigation); a click on a Related gutter icon opens the related file.
   - In the Find in Files and usages popups one click previews a result and a second click opens it.
@@ -48,6 +48,6 @@ Optional workbench patch for a JetBrains-like layout: panel actions row, popups 
 | IDE Kit: Apply UI Patch | `ideKit.uiPatch.apply` |
 | IDE Kit: Remove UI Patch | `ideKit.uiPatch.remove` |
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#workbench-look), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#workbench-look), small extensions that bring JetBrains IDE habits to Cursor. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

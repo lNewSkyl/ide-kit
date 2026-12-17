@@ -1,6 +1,6 @@
 # IDE Kit
 
-JetBrains-style workflow in Cursor and VS Code: branches popup, Changes and Shelf, blame, Search Files, Find in Files, navigation bar, test folders and Debug Console scroll buttons.
+JetBrains-style workflow in Cursor: branches popup, Changes and Shelf, blame, Search Files, Find in Files, navigation bar, test folders and Debug Console scroll buttons.
 
 ## What it installs
 
@@ -17,6 +17,6 @@ JetBrains-style workflow in Cursor and VS Code: branches popup, Changes and Shel
 
 The optional [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look) is not part of the pack: it modifies Cursor's installed files, so install it on its own if you want it.
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#extension-packs), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#extension-packs), small extensions that bring JetBrains IDE habits to Cursor. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

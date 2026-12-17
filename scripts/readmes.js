@@ -93,7 +93,7 @@ function build() {
       const t = tables(pkg, body);
       if (t) parts.push(t);
     }
-    parts.push(`Part of [IDE Kit](${REPO}#${anchor}), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](${REPO}#readme).`, '', DISCLAIMER, '');
+    parts.push(`Part of [IDE Kit](${REPO}#${anchor}), small extensions that bring JetBrains IDE habits to Cursor. Full documentation, keymap and recommended settings are in the [main README](${REPO}#readme).`, '', DISCLAIMER, '');
     result[d] = parts.join('\n').replace(/\n{3,}/g, '\n\n');
   }
   return result;
