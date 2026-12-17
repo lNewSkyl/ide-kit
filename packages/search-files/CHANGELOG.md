@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.5 (unreleased)
+## 0.2.5 (2026-12-17)
 
 - Each file in the popup shows its icon from the current file icon theme, like in JetBrains IDEs.
 
