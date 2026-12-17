@@ -86,6 +86,11 @@
     ],
     "editor.codeLens": false
   },
+  "[haml][slim][erb][js-erb]": {
+    "editor.rulers": [
+      120
+    ]
+  },
   "rubyLsp.featureFlags": {
     "fullTestDiscovery": true
   },
