@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.8 (unreleased)
+## 0.2.8 (2026-12-17)
 
 - The Push Commits tab keeps its selection and does not reload when a diff opened from it is closed.
 
