@@ -310,13 +310,7 @@ async function checkoutRemote(remoteName, local) {
 }
 
 async function push(b) {
-  const remote = b.upstream ? b.upstream.split('/')[0] : 'origin';
-  const target = b.upstream ? b.upstream.split('/').slice(1).join('/') : b.name;
-  const log = (await git(['log', '--oneline', b.upstream ? `${b.upstream}..${b.name}` : b.name, '-n', b.upstream ? '50' : '10'], { allowFail: true })).stdout.trim();
-  const choice = await vscode.window.showInformationMessage(`Push ${b.name} → ${remote}/${target}?`, { modal: true, detail: log ? `Commits:\n${log}` : 'Nothing new to push.' }, 'Push', 'Force Push (with lease)');
-  if (!choice) return;
-  const args = ['push', ...(choice === 'Push' ? [] : ['--force-with-lease']), ...(b.upstream ? [] : ['-u']), remote, `${b.name}:${target}`];
-  return run(`Pushing ${b.name}`, args);
+  return require('./pushview').show(b, run);
 }
 
 async function rename(name, back) {

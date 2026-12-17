@@ -12,7 +12,12 @@ RubyMine-style branches popup in the status bar: checkout, new branch, merge, re
   - merge and rebase, including checkout and rebase onto the current branch;
   - pull with merge or rebase, and push;
   - delete, which recognizes squash-merged branches.
-- **Push** (Cmd+Shift+K) and **Update Project** (Cmd+T).
+- **Push** (Cmd+Shift+K) opens a **Push Commits** tab, like the JetBrains push dialog:
+  - the commits that will go out on the left, and the files of the branch or of the selected commit on the right, with their icons;
+  - double click a file to see its diff;
+  - **Push** (Cmd+Enter), or **Force Push (with lease)** from the arrow next to it, with an optional **Push tags**;
+  - a warning when the remote branch has commits this one does not, for example after an amend.
+- **Update Project** (Cmd+T).
 - Conflicts open in the resolver of [Changes & Shelf](https://github.com/lNewSkyl/ide-kit#changes--shelf) when it is installed, otherwise in Source Control.
 - Reading git status never takes the index lock, so a checkout or commit you start at the same moment does not fail with `index.lock: File exists`. The same goes for Changes & Shelf, Git Blame and Test Folders.
 

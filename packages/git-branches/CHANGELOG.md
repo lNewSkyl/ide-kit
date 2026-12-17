@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.7 (unreleased)
+
+- Push opens a Push Commits tab instead of a dialog: commits on the left, their files with icons on the right, diffs on double click, Push or Force Push (with lease) and Push tags.
+- A new branch lists only the commits that are not on the remote yet, not its last ten commits.
+- A warning shows when the remote branch has commits that the local one does not.
+
 ## 0.2.6 (2026-12-16)
 
 - The package keywords now show as tags on Open VSX.
