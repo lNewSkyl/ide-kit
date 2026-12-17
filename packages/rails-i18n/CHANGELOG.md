@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.7 (unreleased)
+## 0.2.7 (2026-12-17)
 
 - Translations no longer show over the wrong code after a file is closed, changed on disk (for example by a rollback) and opened again.
 

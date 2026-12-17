@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.11 (unreleased)
+## 0.2.11 (2026-12-17)
 
 - The merge window saves its result through the editor, so Ruby LSP and other extensions see the new text at once instead of keeping errors from the conflict markers.
 
