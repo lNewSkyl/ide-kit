@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.8 (unreleased)
+
+- The Push Commits tab keeps its selection and does not reload when a diff opened from it is closed.
+
 ## 0.2.7 (2026-12-17)
 
 - Push opens a Push Commits tab instead of a dialog: commits on the left, their files with icons on the right, diffs on double click, Push or Force Push (with lease) and Push tags.

@@ -277,7 +277,7 @@ async function show(b, run) {
     panel.webview.html = html(panel.webview);
     return;
   }
-  panel = vscode.window.createWebviewPanel('ideKit.pushCommits', title, vscode.ViewColumn.Active, { enableScripts: true, localResourceRoots: roots });
+  panel = vscode.window.createWebviewPanel('ideKit.pushCommits', title, vscode.ViewColumn.Active, { enableScripts: true, retainContextWhenHidden: true, localResourceRoots: roots });
   panel.iconPath = new vscode.ThemeIcon('arrow-up');
   panel.webview.html = html(panel.webview);
   panel.onDidDispose(() => { panel = null; });
