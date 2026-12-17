@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4 (unreleased)
+
+- A query with a path, like `app/views/devise/sessions/new.html+v2.slim`, finds the file: the whole path, its end, or folder prefixes like `a/c/web`. The exact path comes first; a project-absolute path, `./` and a `:line` suffix also work.
+
 ## 0.2.3 (2026-12-16)
 
 - The package keywords now show as tags on Open VSX.

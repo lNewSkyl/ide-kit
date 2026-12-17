@@ -17,7 +17,7 @@ function listFiles(root) {
 function toItem(root, rel) {
   const dir = path.dirname(rel);
   const test = /(^|\/)(spec|test)\//.test(rel);
-  return { label: path.basename(rel), description: (dir === '.' ? '' : dir) + (test ? '\u200b' : ''), uri: vscode.Uri.file(path.join(root, rel)) };
+  return { label: path.basename(rel), description: (dir === '.' ? '' : dir) + (test ? '\u200b' : ''), uri: vscode.Uri.file(path.join(root, rel)), rel };
 }
 
 function recentFiles(root) {
@@ -36,6 +36,41 @@ function recentFiles(root) {
     for (const tab of group.tabs) push(tab.input && tab.input.uri);
   }
   return out;
+}
+
+function pathQuery(root, value) {
+  let q = value.trim().replace(/\\/g, '/');
+  if (q.startsWith(root + '/')) q = q.slice(root.length + 1);
+  q = q.replace(/^\.?\/+/, '').replace(/:\d+(:\d+)?$/, '');
+  return q.includes('/') ? q.toLowerCase() : null;
+}
+
+function pathScore(rel, q) {
+  const r = rel.toLowerCase();
+  if (r === q) return 0;
+  if (r.endsWith('/' + q)) return 1;
+  const parts = q.split('/').filter(Boolean);
+  const segs = r.split('/');
+  const last = parts.pop();
+  if (!segs[segs.length - 1].includes(last)) return -1;
+  let i = 0;
+  let skipped = 0;
+  for (const part of parts) {
+    while (i < segs.length - 1 && !segs[i].startsWith(part)) { i++; skipped++; }
+    if (i >= segs.length - 1) return -1;
+    i++;
+  }
+  return 2 + skipped + (segs[segs.length - 1] === last ? 0 : 1);
+}
+
+function matchPath(items, q) {
+  const out = [];
+  for (const item of items) {
+    const score = pathScore(item.rel, q);
+    if (score >= 0) out.push({ item, score });
+  }
+  out.sort((a, b) => a.score - b.score || a.item.rel.length - b.item.rel.length || (a.item.rel < b.item.rel ? -1 : 1));
+  return out.slice(0, 300).map((x) => ({ ...x.item, alwaysShow: true }));
 }
 
 async function show(uri, preview) {
@@ -59,8 +94,10 @@ async function goToFile() {
   let accepted = null;
   let shown = vscode.window.activeTextEditor && vscode.window.activeTextEditor.document.uri.toString();
   const refresh = () => {
+    const q = qp.value && pathQuery(root, qp.value);
+    qp.sortByLabel = !q;
     if (!qp.value) qp.items = recent.length ? [{ label: 'Recent Files', kind: vscode.QuickPickItemKind.Separator }, ...recent] : [];
-    else if (all) qp.items = all;
+    else if (all) qp.items = q ? matchPath(all, q) : all;
   };
   qp.onDidChangeValue(refresh);
   qp.onDidChangeActive((items) => {
