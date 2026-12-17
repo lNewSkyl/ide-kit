@@ -179,9 +179,9 @@ function callEnd(text, from) {
 function parseScope(expr, text, depth = 0) {
   expr = expr.trim();
   let m;
-  if ((m = expr.match(/^(['"])([\w.]+)\1$/))) return m[2].split('.');
+  if ((m = expr.match(/^(['"])([\w.]+)\1$/))) return m[2].split('.').filter(Boolean);
   if ((m = expr.match(/^:(\w+)$/))) return [m[1]];
-  if ((m = expr.match(/^%i\[([\w\s]+)\]$/))) return m[1].trim().split(/\s+/);
+  if ((m = expr.match(/^%[iw]\[([\w.\s]+)\]$/))) return m[1].trim().split(/[\s.]+/).filter(Boolean);
   if ((m = expr.match(/^\[(.*)\]$/))) {
     const items = m[1].split(',').map((x) => x.trim().match(/^:?(['"]?)(\w+)\1$/));
     return items.every(Boolean) ? items.map((x) => x[2]) : null;
@@ -211,7 +211,7 @@ function findCalls(document) {
       if (close > 0) end = close;
     }
     const args = text.slice(m.index + m[0].length, end);
-    const scopeArg = args.match(/(?:\bscope:|:scope\s*=>)\s*(%i\[[^\]]*\]|\[[^\]]*\]|['"][^'"]*['"]|:\w+|[A-Za-z_][\w:]*)/);
+    const scopeArg = args.match(/(?:\bscope:|:scope\s*=>)\s*(%[iw]\[[^\]]*\]|\[[^\]]*\]|['"][^'"]*['"]|:\w+|[A-Za-z_][\w:]*)/);
     let key;
     if (scopeArg) {
       const scope = parseScope(scopeArg[1], text);
