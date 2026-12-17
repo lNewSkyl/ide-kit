@@ -40,7 +40,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 | Extension | ID | What it adds | For |
 | --- | --- | --- | --- |
-| [Changes & Shelf](#changes--shelf) | `ide-kit.changes-shelf` | Changes view with commit and rollback, Shelf, merge conflict flow, whitespace trim on changed lines | everyone |
+| [Changes & Shelf](#changes--shelf) | `ide-kit.changes-shelf` | Changes view with commit and rollback, Shelf, merge conflict flow with a JetBrains-style merge window, whitespace trim on changed lines | everyone |
 | [Debug Console Scroll](#debug-console-scroll) | `ide-kit.debug-console` | Scroll to Top / Bottom buttons in the Debug Console | everyone |
 | [Find in Files](#find-in-files) | `ide-kit.find-in-files` | Find in Files popup with live preview | everyone |
 | [Git Blame](#git-blame) | `ide-kit.git-blame` | Annotate with Git Blame and Select in Git Log from the line number menu | everyone, needs GitLens |
@@ -74,7 +74,7 @@ Every extension works on its own: install only the ones you want. A few of them 
   - Apply Non-Conflicting takes every change that has no conflict;
   - Prev and Next (F7, Shift+F7) jump between changes;
   - the Result can be edited by hand, with its own Undo (Cmd+Z);
-  - code is colored with the editor's grammars and theme;
+  - code is colored with the editor's grammars and theme, through a bundled [Shiki](https://github.com/shikijs/shiki);
   - set `ideKit.changes.mergeEditor` to `cursor` to use the merge editor built into Cursor.
 
 <p align="center"><img src="docs/screenshots/merge.png" width="760" alt="Merge window with Yours, Result and Theirs side by side and arrows on each change"></p>
@@ -339,4 +339,4 @@ The workflow can also be started by hand from the Actions tab for a package whos
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The bundled icons are from Atom Material Icons (MIT), see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+MIT, see [LICENSE](LICENSE). The bundled icons are from Atom Material Icons (MIT). The merge window of Changes & Shelf colors code with a bundled [Shiki](https://github.com/shikijs/shiki) (MIT) and Oniguruma (BSD). Their notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

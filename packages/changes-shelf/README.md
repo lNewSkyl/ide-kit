@@ -1,6 +1,6 @@
 # IDE Kit: Changes & Shelf
 
-JetBrains-style Changes view with commit, rollback and diff, a Shelf for parked changes, a merge conflict flow, and trailing whitespace trimmed only on changed lines.
+JetBrains-style Changes view with commit, rollback and diff, a Shelf for parked changes, a merge conflict flow with a JetBrains-style merge window, and trailing whitespace trimmed only on changed lines.
 
 ## Features
 
@@ -20,7 +20,7 @@ JetBrains-style Changes view with commit, rollback and diff, a Shelf for parked 
   - Apply Non-Conflicting takes every change that has no conflict;
   - Prev and Next (F7, Shift+F7) jump between changes;
   - the Result can be edited by hand, with its own Undo (Cmd+Z);
-  - code is colored with the editor's grammars and theme;
+  - code is colored with the editor's grammars and theme, through a bundled [Shiki](https://github.com/shikijs/shiki);
   - set `ideKit.changes.mergeEditor` to `cursor` to use the merge editor built into Cursor.
 
 <p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/merge.png" width="760" alt="Merge window with Yours, Result and Theirs side by side and arrows on each change"></p>
