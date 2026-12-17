@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 (unreleased)
+
+- Each file in the popup shows its icon from the current file icon theme, like in JetBrains IDEs.
+
 ## 0.2.4 (2026-12-17)
 
 - A query with a path, like `app/views/devise/sessions/new.html+v2.slim`, finds the file: the whole path, its end, or folder prefixes like `a/c/web`. The exact path comes first; a project-absolute path, `./` and a `:line` suffix also work.

@@ -3,6 +3,7 @@ const cp = require('child_process');
 const path = require('path');
 const previewTabs = require('./previewtabs');
 const { rgPath } = require('./rg');
+const icons = require('./icontheme');
 
 function listFiles(root) {
   return new Promise((resolve) => {
@@ -14,10 +15,15 @@ function listFiles(root) {
   });
 }
 
+const FILE = new vscode.ThemeIcon('file');
+const iconUris = new Map();
+
 function toItem(root, rel) {
   const dir = path.dirname(rel);
   const test = /(^|\/)(spec|test)\//.test(rel);
-  return { label: path.basename(rel), description: (dir === '.' ? '' : dir) + (test ? '\u200b' : ''), uri: vscode.Uri.file(path.join(root, rel)), rel };
+  const icon = icons.iconFile(rel, false);
+  if (icon && !iconUris.has(icon)) iconUris.set(icon, vscode.Uri.file(icon));
+  return { label: path.basename(rel), description: (dir === '.' ? '' : dir) + (test ? '\u200b' : ''), uri: vscode.Uri.file(path.join(root, rel)), rel, iconPath: icon ? iconUris.get(icon) : FILE };
 }
 
 function recentFiles(root) {
@@ -83,6 +89,7 @@ async function goToFile() {
   const folder = vscode.workspace.workspaceFolders && vscode.workspace.workspaceFolders[0];
   if (!folder) return;
   const root = folder.uri.fsPath;
+  icons.reset();
   const qp = vscode.window.createQuickPick();
   qp.title = 'Search Files';
   qp.placeholder = 'Type file name';

@@ -7,6 +7,7 @@ const { rollbackFiles } = require('./rollbackcore');
 const { parse } = require('./gitstatus');
 const { isTestPath } = require('./testpath');
 const { peer } = require('./peer');
+const icons = require('./icontheme');
 
 const EMPTY = 'rmchanges-empty';
 const LABEL = { M: 'modified', A: 'added', D: 'deleted', R: 'renamed', '?': 'unversioned', C: 'conflict' };
@@ -19,7 +20,6 @@ let selection = [];
 const checked = new Set();
 const seen = new Set();
 const changeEmitter = new vscode.EventEmitter();
-let iconTheme;
 
 function shelfApi() {
   return require('./shelf');
@@ -54,44 +54,15 @@ async function syncMergeMessage() {
   panel.webview.postMessage({ type: 'message', message: msg });
 }
 
-function activeIconTheme() {
-  const id = vscode.workspace.getConfiguration('workbench').get('iconTheme');
-  for (const ext of vscode.extensions.all) {
-    const themes = (ext.packageJSON.contributes && ext.packageJSON.contributes.iconThemes) || [];
-    const t = themes.find((x) => x.id === id);
-    if (t) return path.join(ext.extensionPath, t.path);
-  }
-  return null;
-}
-
-function loadIconTheme() {
-  if (iconTheme) return iconTheme;
-  try {
-    const file = activeIconTheme();
-    const th = JSON.parse(fs.readFileSync(file, 'utf8'));
-    iconTheme = { th: { iconDefinitions: {}, fileNames: {}, fileExtensions: {}, folderNames: {}, ...th }, dir: path.dirname(file) };
-  } catch {
-    iconTheme = { th: { iconDefinitions: {}, fileNames: {}, fileExtensions: {}, folderNames: {} }, dir: context.extensionPath };
-  }
-  return iconTheme;
-}
-
 function iconFor(rel, folder) {
-  const { th, dir } = loadIconTheme();
-  let id;
-  if (folder) id = th.folderNames[rel] || th.folderNames[path.basename(rel)] || th.folder;
-  else {
-    const base = path.basename(rel).toLowerCase();
-    id = th.fileNames[base];
-    if (!id) {
-      const parts = base.split('.');
-      for (let i = 1; i < parts.length && !id; i++) id = th.fileExtensions[parts.slice(i).join('.')];
-    }
-    id = id || th.file;
-  }
-  const def = th.iconDefinitions[id];
-  if (!def || !def.iconPath || !panel) return '';
-  return panel.webview.asWebviewUri(vscode.Uri.file(path.join(dir, def.iconPath))).toString();
+  const file = icons.iconFile(rel, folder);
+  if (!file || !panel) return '';
+  return panel.webview.asWebviewUri(vscode.Uri.file(file)).toString();
+}
+
+function iconRoots() {
+  const dir = icons.themeDir();
+  return dir ? [vscode.Uri.file(dir)] : [];
 }
 
 function model() {
@@ -517,7 +488,7 @@ const viewProvider = {
   resolveWebviewView(wv) {
     panel = wv;
     const codiconDir = vscode.Uri.file(path.join(vscode.env.appRoot, 'out', 'media'));
-    wv.webview.options = { enableScripts: true, localResourceRoots: [vscode.Uri.file(context.extensionPath), vscode.Uri.file(loadIconTheme().dir), codiconDir] };
+    wv.webview.options = { enableScripts: true, localResourceRoots: [vscode.Uri.file(context.extensionPath), ...iconRoots(), codiconDir] };
     wv.webview.html = html(wv.webview);
     wv.onDidDispose(() => { panel = undefined; });
     wv.webview.onDidReceiveMessage(async (m) => {
@@ -561,9 +532,9 @@ function activate(ctx) {
     vscode.window.registerWebviewViewProvider('ideKit.changes', viewProvider, { webviewOptions: { retainContextWhenHidden: true } }),
     vscode.workspace.onDidChangeConfiguration((e) => {
       if (!e.affectsConfiguration('workbench.iconTheme')) return;
-      iconTheme = null;
+      icons.reset();
       if (!panel) return;
-      panel.webview.options = { ...panel.webview.options, localResourceRoots: [vscode.Uri.file(context.extensionPath), vscode.Uri.file(loadIconTheme().dir), vscode.Uri.file(path.join(vscode.env.appRoot, 'out', 'media'))] };
+      panel.webview.options = { ...panel.webview.options, localResourceRoots: [vscode.Uri.file(context.extensionPath), ...iconRoots(), vscode.Uri.file(path.join(vscode.env.appRoot, 'out', 'media'))] };
       post();
     }),
     vscode.workspace.registerTextDocumentContentProvider(EMPTY, { provideTextDocumentContent: () => '' }),

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.8 (unreleased)
+
+- The icon theme lookup is shared with Search Files; nothing changes in the view.
+
 ## 0.2.7 (2026-12-17)
 
 - Changes view icons no longer depend on Cursor being installed in /Applications: the icon font is taken from the running editor.

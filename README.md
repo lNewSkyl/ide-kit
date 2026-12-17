@@ -171,7 +171,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 <p align="center"><img src="docs/screenshots/search-files.png" width="700" alt="Search Files popup with test files highlighted"></p>
 
-- **Search Files** (Shift Shift).
+- **Search Files** (Shift Shift). Each file shows its icon from the current file icon theme; themes that draw icons with a font, like Seti, get a plain file icon.
 - Its popup, like those of [Find in Files](#find-in-files) and [Rails Navigation](#rails-navigation), behaves the JetBrains way:
   - one click or the arrow keys preview the result in the background, and double click or Enter opens it;
   - previews reuse one tab and never evict your open tabs;
