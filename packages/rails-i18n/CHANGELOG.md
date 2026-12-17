@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.5 (unreleased)
+## 0.2.5 (2026-12-17)
 
 - A scope string with a leading dot, like `scope: '.devise.sessions.new'`, finds its translation instead of showing it as missing, as Rails ignores that dot.
 - `scope: %w[...]` is read like `scope: %i[...]`.

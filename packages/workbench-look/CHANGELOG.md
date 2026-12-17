@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.13 (unreleased)
+## 0.2.13 (2026-12-17)
 
 - The patch also finds the workbench folder in the older `electron-browser` layout.
 - The branch in the title bar keeps clear of the window buttons when nothing else stands before it.

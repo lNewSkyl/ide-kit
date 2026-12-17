@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.8 (unreleased)
+## 0.2.8 (2026-12-17)
 
 - Find Usages and Cmd+click find ripgrep on any platform, not only on Apple silicon.
 
