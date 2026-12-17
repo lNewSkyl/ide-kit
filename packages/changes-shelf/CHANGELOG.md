@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.9 (unreleased)
+## 0.2.9 (2026-12-17)
 
 - The description says JetBrains-style: the Changes view is the same in every JetBrains IDE.
 

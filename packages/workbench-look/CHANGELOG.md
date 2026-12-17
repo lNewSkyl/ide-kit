@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.14 (unreleased)
+## 0.2.14 (2026-12-17)
 
 - Setting descriptions say JetBrains-style instead of RubyMine-style.
 
