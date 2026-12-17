@@ -119,6 +119,19 @@ async function openGit(rel) {
   await vscode.commands.executeCommand('merge.columnLayout').then(undefined, () => {});
 }
 
+async function writeThroughEditor(fsPath, text) {
+  applying.add(fsPath);
+  try {
+    if (!fs.existsSync(fsPath)) { fs.mkdirSync(path.dirname(fsPath), { recursive: true }); fs.writeFileSync(fsPath, ''); }
+    const doc = await vscode.workspace.openTextDocument(vscode.Uri.file(fsPath));
+    const edit = new vscode.WorkspaceEdit();
+    edit.replace(doc.uri, new vscode.Range(doc.positionAt(0), doc.positionAt(doc.getText().length)), text);
+    if (!(await vscode.workspace.applyEdit(edit)) || !(await doc.save())) fs.writeFileSync(fsPath, text);
+  } finally {
+    setTimeout(() => applying.delete(fsPath), 3000);
+  }
+}
+
 async function openOwn(rel) {
   const stage = async (n) => { const r = await git(['show', `:${n}:${rel}`], { allowFail: true }); return r.code === 0 ? r.stdout : ''; };
   const [base, ours, theirs] = await Promise.all([stage(1), stage(2), stage(3)]);
@@ -126,7 +139,7 @@ async function openOwn(rel) {
   return require('./mergeview').open({
     rel, base, ours, theirs, left: s.left, right: s.right,
     onApply: async (text) => {
-      fs.writeFileSync(path.join(root(), rel), text);
+      await writeThroughEditor(path.join(root(), rel), text);
       if ((await gitConflicts()).some((c) => c.path === rel)) await git(['add', '--', rel]);
       await refreshScm();
       await next(`${path.basename(rel)} resolved.`);
@@ -407,4 +420,4 @@ function activate(context) {
   update();
 }
 
-module.exports = { activate, show, next, apply, openGit, openAny, operation, operationItems, describe, mergeMessage, continueOp, gitConflicts, isApplying: (p) => applying.has(p), parseConflicts, OPS };
+module.exports = { activate, show, next, apply, openGit, openAny, operation, operationItems, describe, mergeMessage, continueOp, gitConflicts, isApplying: (p) => applying.has(p), writeThroughEditor, parseConflicts, OPS };

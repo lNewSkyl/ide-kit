@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.11 (unreleased)
+
+- The merge window saves its result through the editor, so Ruby LSP and other extensions see the new text at once instead of keeping errors from the conflict markers.
+
 ## 0.2.10 (2026-12-17)
 
 - Merge conflicts open in a JetBrains-style merge window: Yours, Result and Theirs side by side, joined by colored bands, with arrows and crosses to accept or ignore each change, Accept Yours / Accept Theirs for the whole file, Apply Non-Conflicting, Prev / Next (F7), Reset, Undo and an editable Result.

@@ -338,8 +338,7 @@ async function openMerge(c) {
       rel: c.f.path, base: c.base || '', ours: c.local || '', theirs: c.theirs || '',
       left: { title: 'Yours', desc: 'local changes' }, right: { title: 'Theirs', desc: `shelf: ${name}` },
       onApply: async (text) => {
-        fs.mkdirSync(path.dirname(target.fsPath), { recursive: true });
-        fs.writeFileSync(target.fsPath, text);
+        await require('./conflicts').writeThroughEditor(target.fsPath, text);
         markResolved(c.f.path);
         await refreshScm();
         await require('./conflicts').next(`${path.basename(c.f.path)} resolved.`);
