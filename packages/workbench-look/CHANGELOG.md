@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.13 (unreleased)
+
+- Works in VS Code too: the patch finds the workbench folder of VS Code as well as Cursor's.
+
 ## 0.2.12 (2026-12-16)
 
 - `ideKit.ui.selectionOverDiff` now works: Cursor draws diff backgrounds in a layer above the selection, and they are now moved below it.

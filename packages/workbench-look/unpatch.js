@@ -5,7 +5,8 @@ const FILES = ['ide-kit-ui.css', 'ide-kit-ui.js'];
 const TAGS = ['<link rel="stylesheet" href="./ide-kit-ui.css">', '<script src="./ide-kit-ui.js"></script>'];
 
 function workbenchDir(appRoot) {
-  return path.join(appRoot, 'out', 'vs', 'code', 'electron-sandbox', 'workbench');
+  const dirs = ['electron-sandbox', 'electron-browser'].map((d) => path.join(appRoot, 'out', 'vs', 'code', d, 'workbench'));
+  return dirs.find((d) => fs.existsSync(path.join(d, 'workbench.html'))) || dirs[0];
 }
 
 function unpatch(dir) {

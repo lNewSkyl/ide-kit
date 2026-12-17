@@ -4,7 +4,7 @@
 
 Small Cursor / VS Code extensions for developers moving from RubyMine, IntelliJ IDEA, PyCharm, WebStorm and other JetBrains IDEs. Each one brings back a single JetBrains habit: the branches popup, the Changes view and Shelf, Search Files, Find in Files, the navigation bar and more. Rails developers get Rails-aware navigation, Slim / Haml support, i18n and file icons on top.
 
-Built for Cursor on macOS. Everything except Workbench Look also works in VS Code.
+Built for Cursor on macOS; everything also works in VS Code.
 
 <p align="center"><img src="docs/screenshots/hero.png" alt="Cursor with IDE Kit: Rails file icons, test folders and the navigation bar"></p>
 
@@ -205,11 +205,11 @@ Every extension works on its own: install only the ones you want. A few of them 
 `ide-kit.workbench-look`
 
 - **An optional workbench patch** that makes Cursor look closer to a JetBrains IDE.
-  - **Read before enabling.** It copies `ide-kit-ui.{js,css}` into Cursor's workbench folder and adds them to `workbench.html`. Cursor's End User License Agreement (section 1.3 "Use Restrictions", shipped as `LICENSE.txt` inside Cursor.app) does not allow modifying the software, so enabling the patch may breach it. The decision and the risk are yours.
+  - **Read before enabling.** It copies `ide-kit-ui.{js,css}` into the workbench folder of Cursor or VS Code and adds them to `workbench.html`. Cursor's End User License Agreement (section 1.3 "Use Restrictions", shipped as `LICENSE.txt` inside Cursor.app) does not allow modifying the software, so enabling the patch may breach it. The decision and the risk are yours.
   - It is off until you agree: on first start the extension asks, or run `IDE Kit: Apply UI Patch` (it sets `ideKit.uiPatch.enabled`).
   - Cursor may show a "your installation appears to be corrupt" notice, and a Cursor update removes the patch until the next start.
   - Run `IDE Kit: Remove UI Patch` to undo it. Uninstalling the extension also removes the patch, once Cursor restarts.
-  - It is not part of the extension packs: install `ide-kit.workbench-look` on its own. It is for Cursor only and is not published on the Visual Studio Marketplace.
+  - It is not part of the extension packs: install `ide-kit.workbench-look` on its own. It is not published on the Visual Studio Marketplace: in VS Code, install it from the `.vsix` of its [GitHub release](https://github.com/lNewSkyl/ide-kit/releases).
 - **What it adds to the other extensions.**
   - Cmd+click on a method declaration opens [Find Usages](#rails-navigation); a click on a Related gutter icon opens the related file.
   - In the Find in Files and usages popups one click previews a result and a second click opens it.
@@ -300,10 +300,10 @@ code --install-extension ide-kit.ide-kit-rails
 ```
 
 - **Cursor** installs from [Open VSX](https://open-vsx.org/namespace/ide-kit), where every extension is published.
-- **VS Code** installs from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/publishers/ide-kit), where every extension except Workbench Look is published.
+- **VS Code** installs from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/publishers/ide-kit), where every extension except Workbench Look is published; install Workbench Look from its `.vsix`.
 
 - [IDE Kit](https://open-vsx.org/extension/ide-kit/ide-kit) and [IDE Kit for Rails](https://open-vsx.org/extension/ide-kit/ide-kit-rails) install a whole set at once; see [Extension packs](#extension-packs).
-- [Workbench Look](https://open-vsx.org/extension/ide-kit/workbench-look) is not in the packs and is for Cursor only. [Read about it](#workbench-look) before installing.
+- [Workbench Look](https://open-vsx.org/extension/ide-kit/workbench-look) is not in the packs. [Read about it](#workbench-look) before installing.
 - Every release also attaches its `.vsix` to [GitHub Releases](https://github.com/lNewSkyl/ide-kit/releases), for `cursor --install-extension <file>.vsix` or `code --install-extension <file>.vsix`.
 
 Restart Cursor after installing Rails File Icons or Workbench Look: the first start generates the project icons and applies the patch, the second shows them.
