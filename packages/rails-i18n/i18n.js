@@ -193,6 +193,26 @@ function parseScope(expr, text, depth = 0) {
   return null;
 }
 
+function topLevel(args) {
+  let out = '';
+  let depth = 0;
+  let quote = null;
+  for (let i = 0; i < args.length; i++) {
+    const c = args[i];
+    if (quote) {
+      if (c === '\\') { out += depth ? '  ' : c + (args[i + 1] || ''); i++; continue; }
+      if (c === quote) quote = null;
+      out += depth ? ' ' : c;
+      continue;
+    }
+    if (c === "'" || c === '"') { quote = c; out += depth ? ' ' : c; continue; }
+    if (c === '(' || c === '{') depth++;
+    out += depth ? ' ' : c;
+    if ((c === ')' || c === '}') && depth > 0) depth--;
+  }
+  return out;
+}
+
 function findCalls(document) {
   const cached = callCache.get(document.uri.toString());
   if (cached && cached.version === document.version && cached.loaded === loaded) return cached.calls;
@@ -210,7 +230,7 @@ function findCalls(document) {
       const close = callEnd(text, m.index + m[0].indexOf('('));
       if (close > 0) end = close;
     }
-    const args = text.slice(m.index + m[0].length, end);
+    const args = topLevel(text.slice(m.index + m[0].length, end));
     const scopeArg = args.match(/(?:\bscope:|:scope\s*=>)\s*(%[iw]\[[^\]]*\]|\[[^\]]*\]|['"][^'"]*['"]|:\w+|[A-Za-z_][\w:]*)/);
     let key;
     if (scopeArg) {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6 (unreleased)
+
+- A `scope:` or `default:` inside a nested call, like `t('a.b', role: t(x, scope: %i[c d]))`, no longer applies to the outer key, which showed as missing.
+
 ## 0.2.5 (2026-12-17)
 
 - A scope string with a leading dot, like `scope: '.devise.sessions.new'`, finds its translation instead of showing it as missing, as Rails ignores that dot.
