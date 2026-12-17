@@ -4,6 +4,7 @@
 
 - Merge conflicts open in a JetBrains-style merge window: Yours, Result and Theirs side by side, joined by colored bands, with arrows and crosses to accept or ignore each change, Accept Yours / Accept Theirs for the whole file, Apply Non-Conflicting, Prev / Next (F7), Reset, Undo and an editable Result.
 - Code in the merge window is colored with the grammars and theme of the editor, through a bundled [Shiki](https://github.com/shikijs/shiki).
+- The Conflicts list closes when you click outside it or open a file from the Changes view.
 - The `ideKit.changes.mergeEditor` setting switches back to the merge editor built into Cursor.
 
 ## 0.2.9 (2026-12-17)

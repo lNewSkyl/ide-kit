@@ -135,6 +135,7 @@ async function openOwn(rel) {
 }
 
 async function openAny(rel) {
+  if (qp) qp.hide();
   if (shelf().getPending().some((c) => c.f.path === rel)) return shelf().openConflict(rel);
   return openGit(rel);
 }
@@ -213,7 +214,7 @@ async function show(info) {
   qp = self;
   self.title = info ? `Conflicts — ${info}` : 'Conflicts';
   self.placeholder = 'Click a file to merge it.  ← / → keep one side for the whole file';
-  self.ignoreFocusOut = true;
+  self.ignoreFocusOut = false;
   self.matchOnDescription = true;
   const LEFT = { iconPath: new vscode.ThemeIcon('arrow-left'), tooltip: `Accept ${label(s.left)}` };
   const RIGHT = { iconPath: new vscode.ThemeIcon('arrow-right'), tooltip: `Accept ${label(s.right)}` };
