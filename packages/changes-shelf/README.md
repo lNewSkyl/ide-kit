@@ -14,6 +14,17 @@ JetBrains-style Changes view with commit, rollback and diff, a Shelf for parked 
   - Commit and Push, through [Git Branches](https://github.com/lNewSkyl/ide-kit#git-branches) when it is installed.
 - **Shelf.** Shelve and unshelve changes, with a recycle bin.
 - **Merge conflicts.** A RubyMine-like resolve flow for merge, rebase, cherry-pick, revert and shelf conflicts, with continue and abort. [Git Branches](https://github.com/lNewSkyl/ide-kit#git-branches) uses it when both are installed.
+- **Merge window.** Conflicts open in a JetBrains-style window: Yours, Result and Theirs side by side, joined by colored bands.
+  - → or ← takes a change into the Result, × ignores it; in a conflict, taking both sides puts them one after another;
+  - Accept Yours and Accept Theirs keep one side for the whole file;
+  - Apply Non-Conflicting takes every change that has no conflict;
+  - Prev and Next (F7, Shift+F7) jump between changes;
+  - the Result can be edited by hand, with its own Undo (Cmd+Z);
+  - code is colored with the editor's grammars and theme;
+  - set `ideKit.changes.mergeEditor` to `cursor` to use the merge editor built into Cursor.
+
+<p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/merge.png" width="760" alt="Merge window with Yours, Result and Theirs side by side and arrows on each change"></p>
+
 - **Trailing whitespace** is trimmed on save, only on the lines you changed.
 
 ## Commands

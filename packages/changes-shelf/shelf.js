@@ -333,6 +333,19 @@ async function closeMergeTabs(fsPath) {
 async function openMerge(c) {
   const target = vscode.Uri.file(path.join(root(), c.f.path));
   const name = c.shelf.description || c.shelf.name;
+  if (require('./mergeview').enabled()) {
+    return require('./mergeview').open({
+      rel: c.f.path, base: c.base || '', ours: c.local || '', theirs: c.theirs || '',
+      left: { title: 'Yours', desc: 'local changes' }, right: { title: 'Theirs', desc: `shelf: ${name}` },
+      onApply: async (text) => {
+        fs.mkdirSync(path.dirname(target.fsPath), { recursive: true });
+        fs.writeFileSync(target.fsPath, text);
+        markResolved(c.f.path);
+        await refreshScm();
+        await require('./conflicts').next(`${path.basename(c.f.path)} resolved.`);
+      },
+    });
+  }
   const existing = mergeTabs(target.fsPath)[0];
   if (existing && existing.group.isActive) {
     await vscode.commands.executeCommand('workbench.action.openEditorAtIndex', existing.group.tabs.indexOf(existing));

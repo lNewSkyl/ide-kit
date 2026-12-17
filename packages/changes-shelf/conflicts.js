@@ -107,6 +107,7 @@ async function openGit(rel) {
   if (c.code !== 'UU' && c.code !== 'AA') return chooseSide(c, CODES[c.code]);
   if (await isBinary(rel)) return chooseSide(c, 'binary file');
   const target = vscode.Uri.file(path.join(root(), rel));
+  if (require('./mergeview').enabled()) return openOwn(rel);
   if (await focusExisting(target.fsPath)) return;
   const s = await sides(await operation());
   await vscode.commands.executeCommand('_open.mergeEditor', {
@@ -116,6 +117,21 @@ async function openGit(rel) {
     output: target,
   });
   await vscode.commands.executeCommand('merge.columnLayout').then(undefined, () => {});
+}
+
+async function openOwn(rel) {
+  const stage = async (n) => { const r = await git(['show', `:${n}:${rel}`], { allowFail: true }); return r.code === 0 ? r.stdout : ''; };
+  const [base, ours, theirs] = await Promise.all([stage(1), stage(2), stage(3)]);
+  const s = await sides(await operation());
+  return require('./mergeview').open({
+    rel, base, ours, theirs, left: s.left, right: s.right,
+    onApply: async (text) => {
+      fs.writeFileSync(path.join(root(), rel), text);
+      if ((await gitConflicts()).some((c) => c.path === rel)) await git(['add', '--', rel]);
+      await refreshScm();
+      await next(`${path.basename(rel)} resolved.`);
+    },
+  });
 }
 
 async function openAny(rel) {

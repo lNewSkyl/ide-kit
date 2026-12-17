@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Changes & Shelf",
   "description": "JetBrains-style Changes view with commit, rollback and diff, a Shelf for parked changes, a merge conflict flow, and trailing whitespace trimmed only on changed lines.",
   "icon": "icon.png",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -382,6 +382,24 @@
           "icon": "$(package)"
         }
       ]
+    },
+    "configuration": {
+      "title": "IDE Kit: Changes & Shelf",
+      "properties": {
+        "ideKit.changes.mergeEditor": {
+          "type": "string",
+          "enum": [
+            "ide-kit",
+            "cursor"
+          ],
+          "enumDescriptions": [
+            "JetBrains-style merge window: Yours, Result and Theirs side by side, with arrows to accept each change.",
+            "The merge editor built into Cursor."
+          ],
+          "default": "ide-kit",
+          "description": "Which window resolves merge conflicts."
+        }
+      }
     }
   }
 }
