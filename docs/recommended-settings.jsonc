@@ -128,6 +128,8 @@
   "git.confirmSync": false,
   "scm.diffDecorations": "all",
   "diffEditor.ignoreTrimWhitespace": false,
+  "diffEditor.renderIndicators": false,
+  "diffEditor.diffAlgorithm": "legacy",
   "diffEditor.hideUnchangedRegions.enabled": true,
   "mergeEditor.useWorkingCopy": true,
   "mergeEditor.showCheckboxes": true,
