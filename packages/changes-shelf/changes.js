@@ -312,7 +312,7 @@ async function autoAdd(e) {
 
 function html(webview) {
   const nonce = String(Math.random()).slice(2);
-  const codicon = webview.asWebviewUri(vscode.Uri.file('/Applications/Cursor.app/Contents/Resources/app/out/media/codicon.ttf'));
+  const codicon = webview.asWebviewUri(vscode.Uri.file(path.join(vscode.env.appRoot, 'out', 'media', 'codicon.ttf')));
   return `<!DOCTYPE html><html><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src ${webview.cspSource}; font-src ${webview.cspSource}; style-src 'unsafe-inline'; script-src 'nonce-${nonce}';">
 <style>
@@ -516,7 +516,7 @@ vscode.postMessage({type:'ready'});
 const viewProvider = {
   resolveWebviewView(wv) {
     panel = wv;
-    const codiconDir = vscode.Uri.file('/Applications/Cursor.app/Contents/Resources/app/out/media');
+    const codiconDir = vscode.Uri.file(path.join(vscode.env.appRoot, 'out', 'media'));
     wv.webview.options = { enableScripts: true, localResourceRoots: [vscode.Uri.file(context.extensionPath), vscode.Uri.file(loadIconTheme().dir), codiconDir] };
     wv.webview.html = html(wv.webview);
     wv.onDidDispose(() => { panel = undefined; });
@@ -563,7 +563,7 @@ function activate(ctx) {
       if (!e.affectsConfiguration('workbench.iconTheme')) return;
       iconTheme = null;
       if (!panel) return;
-      panel.webview.options = { ...panel.webview.options, localResourceRoots: [vscode.Uri.file(context.extensionPath), vscode.Uri.file(loadIconTheme().dir), vscode.Uri.file('/Applications/Cursor.app/Contents/Resources/app/out/media')] };
+      panel.webview.options = { ...panel.webview.options, localResourceRoots: [vscode.Uri.file(context.extensionPath), vscode.Uri.file(loadIconTheme().dir), vscode.Uri.file(path.join(vscode.env.appRoot, 'out', 'media'))] };
       post();
     }),
     vscode.workspace.registerTextDocumentContentProvider(EMPTY, { provideTextDocumentContent: () => '' }),

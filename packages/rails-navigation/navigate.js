@@ -18,10 +18,15 @@ const pending = new Set();
 
 function rgPath() {
   const base = vscode.env.appRoot;
-  return [
-    path.join(base, 'node_modules/@cursor/ripgrep-darwin-arm64/bin/rg'),
-    path.join(base, 'node_modules/@vscode/ripgrep/bin/rg'),
-  ].find((p) => fs.existsSync(p)) || 'rg';
+  const exe = process.platform === 'win32' ? 'rg.exe' : 'rg';
+  const target = `${process.platform}-${process.arch}`;
+  const candidates = [
+    path.join(base, `node_modules/@cursor/ripgrep-${target}/bin/${exe}`),
+    path.join(base, `node_modules/@vscode/ripgrep/bin/${exe}`),
+    path.join(base, `node_modules.asar.unpacked/@vscode/ripgrep/bin/${exe}`),
+    path.join(base, `node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/${target}/${exe}`),
+  ];
+  return candidates.find((p) => fs.existsSync(p)) || 'rg';
 }
 
 function escape(s) {

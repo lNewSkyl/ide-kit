@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7 (unreleased)
+
+- Changes view icons load in VS Code too: the icon font is taken from the running editor instead of a fixed Cursor path.
+
 ## 0.2.6 (2026-12-16)
 
 - The package keywords now show as tags on Open VSX.

@@ -9,7 +9,7 @@ Optional workbench patch for a JetBrains-like layout: panel actions row, popups 
   - It is off until you agree: on first start the extension asks, or run `IDE Kit: Apply UI Patch` (it sets `ideKit.uiPatch.enabled`).
   - Cursor may show a "your installation appears to be corrupt" notice, and a Cursor update removes the patch until the next start.
   - Run `IDE Kit: Remove UI Patch` to undo it. Uninstalling the extension also removes the patch, once Cursor restarts.
-  - It is not part of the extension packs: install `ide-kit.workbench-look` on its own.
+  - It is not part of the extension packs: install `ide-kit.workbench-look` on its own. It is for Cursor only and is not published on the Visual Studio Marketplace.
 - **What it adds to the other extensions.**
   - Cmd+click on a method declaration opens [Find Usages](https://github.com/lNewSkyl/ide-kit#rails-navigation); a click on a Related gutter icon opens the related file.
   - In the Find in Files and usages popups one click previews a result and a second click opens it.

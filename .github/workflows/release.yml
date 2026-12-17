@@ -11,10 +11,15 @@ on:
         required: true
         type: string
       publish:
-        description: Also publish to Open VSX
+        description: Where to publish besides the GitHub release
         required: true
-        type: boolean
-        default: true
+        type: choice
+        options:
+          - both
+          - open-vsx
+          - vs-marketplace
+          - none
+        default: both
 
 concurrency:
   group: release-${{ github.ref_name }}-${{ inputs.package }}
@@ -75,7 +80,7 @@ jobs:
 
   open-vsx:
     needs: build
-    if: github.event_name == 'push' || inputs.publish
+    if: github.event_name == 'push' || inputs.publish == 'both' || inputs.publish == 'open-vsx'
     runs-on: ubuntu-latest
     environment: open-vsx
     permissions:
@@ -92,3 +97,23 @@ jobs:
       - env:
           VSIX: ${{ needs.build.outputs.vsix }}
         run: npx --yes ovsx@1.5.0 publish "$VSIX" --trusted-publishing
+
+  vs-marketplace:
+    needs: build
+    if: needs.build.outputs.name != 'workbench-look' && (github.event_name == 'push' || inputs.publish == 'both' || inputs.publish == 'vs-marketplace')
+    runs-on: ubuntu-latest
+    environment: vs-marketplace
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: vsix
+          path: dist
+      - env:
+          VSIX: ${{ needs.build.outputs.vsix }}
+        run: npx --yes @vscode/vsce@4.1.1 publish --packagePath "$VSIX" --oidc --skip-duplicate
