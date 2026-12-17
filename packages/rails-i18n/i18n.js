@@ -214,9 +214,9 @@ function topLevel(args) {
 }
 
 function findCalls(document) {
-  const cached = callCache.get(document.uri.toString());
-  if (cached && cached.version === document.version && cached.loaded === loaded) return cached.calls;
   const text = document.getText();
+  const cached = callCache.get(document.uri.toString());
+  if (cached && cached.version === document.version && cached.loaded === loaded && cached.text === text) return cached.calls;
   const calls = [];
   const rel = vscode.workspace.asRelativePath(document.uri, false);
   const bareAllowed = !/^\s*def\s+(?:self\.)?(?:t|translate)\b/m.test(text) && (document.languageId !== 'ruby' || /^app\/(views|controllers|helpers|mailers)\//.test(rel));
@@ -255,7 +255,7 @@ function findCalls(document) {
       full: key ? LOCALE + '.' + key : null,
     });
   }
-  callCache.set(document.uri.toString(), { version: document.version, loaded, calls });
+  callCache.set(document.uri.toString(), { version: document.version, loaded, text, calls });
   return calls;
 }
 
@@ -574,7 +574,7 @@ function activate(context) {
       scheduleDiagnose(e.document);
     }),
     vscode.workspace.onDidOpenTextDocument(diagnose),
-    vscode.workspace.onDidCloseTextDocument((d) => diagnostics.delete(d.uri)),
+    vscode.workspace.onDidCloseTextDocument((d) => { diagnostics.delete(d.uri); callCache.delete(d.uri.toString()); }),
     vscode.languages.registerHoverProvider(selector, {
       provideHover(document, position) {
         const call = callAt(document, position);

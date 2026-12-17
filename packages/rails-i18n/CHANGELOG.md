@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7 (unreleased)
+
+- Translations no longer show over the wrong code after a file is closed, changed on disk (for example by a rollback) and opened again.
+
 ## 0.2.6 (2026-12-17)
 
 - A `scope:` or `default:` inside a nested call, like `t('a.b', role: t(x, scope: %i[c d]))`, no longer applies to the outer key, which showed as missing.
