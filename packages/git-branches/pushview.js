@@ -2,6 +2,7 @@ const vscode = require('vscode');
 const path = require('path');
 const { root, git, out, gitUri } = require('./gitutil');
 const icons = require('./icontheme');
+const { isTestPath } = require('./testpath');
 
 const EMPTY_TREE = '4b825dc642cb6eb9a060e54bf8d69288fbee4904';
 const COLOR = { M: '#80CBC4', A: '#C3E887', D: '#F77669', R: '#80CBC4', C: '#80CBC4', T: '#80CBC4' };
@@ -57,12 +58,13 @@ function iconUri(rel, folder) {
 async function sendFiles(sel) {
   const files = await filesFor(sel);
   const dirIcons = {};
+  const testDirs = {};
   const view = files.map((f) => {
     const dir = path.dirname(f.path);
-    if (dir !== '.') { let d = ''; for (const part of dir.split('/')) { d = d ? d + '/' + part : part; if (!(d in dirIcons)) dirIcons[d] = iconUri(d, true); } }
-    return { ...f, name: path.basename(f.path), dir, icon: iconUri(f.path, false), color: COLOR[f.status] || '' };
+    if (dir !== '.') { let d = ''; for (const part of dir.split('/')) { d = d ? d + '/' + part : part; if (!(d in dirIcons)) { dirIcons[d] = iconUri(d, true); testDirs[d] = isTestPath(d); } } }
+    return { ...f, name: path.basename(f.path), dir, icon: iconUri(f.path, false), color: COLOR[f.status] || '', test: isTestPath(f.path) };
   });
-  panel.webview.postMessage({ type: 'files', sel, files: view, dirIcons });
+  panel.webview.postMessage({ type: 'files', sel, files: view, dirIcons, testDirs });
 }
 
 async function openDiff(sel, f) {
@@ -111,7 +113,9 @@ body{display:flex;flex-direction:column;font-family:var(--vscode-font-family);fo
 #right{flex:1;min-width:120px}
 #split{flex:none;width:5px;cursor:col-resize;border-left:1px solid var(--vscode-panel-border,#3c3f41)}
 .row{display:flex;align-items:center;height:22px;padding-right:8px;cursor:default;white-space:nowrap}
+.row.test{background:#293a24}
 .row:hover{background:var(--vscode-list-hoverBackground)}
+.row.test:hover{background:#304529}
 .row.sel{background:var(--vscode-list-inactiveSelectionBackground)}
 .pane:focus .row.sel{background:var(--vscode-list-activeSelectionBackground);color:var(--vscode-list-activeSelectionForeground)}
 .tw{width:16px;flex:none;font-family:codicon;font-size:14px;text-align:center;color:var(--vscode-icon-foreground)}
@@ -150,7 +154,7 @@ const vscode=acquireVsCodeApi();
 const st=vscode.getState()||{leftW:null,collapsed:{}};
 const L=document.getElementById('left'),R=document.getElementById('right'),warn=document.getElementById('warn'),menu=document.getElementById('menu'),tags=document.getElementById('tags');
 const CH_R='\\ueab6',CH_D='\\ueab4',BRANCH='\\uea68',COMMIT='\\ueafc';
-let data=null,sel='all',lrows=[],lfocus=0,files=[],dirIcons={},rrows=[],rfocus=-1,branchOpen=true;
+let data=null,sel='all',lrows=[],lfocus=0,files=[],dirIcons={},testDirs={},rrows=[],rfocus=-1,branchOpen=true;
 if(st.leftW)L.style.width=st.leftW+'px';
 const save=()=>vscode.setState(st);
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
@@ -204,7 +208,8 @@ function renderRight(){
   R.textContent='';
   if(!rrows.length){R.appendChild(el('div','empty',data&&data.commits.length?'No file changes':'Nothing to push'));return;}
   rrows.forEach((r,i)=>{
-    const d=el('div','row'+(i===rfocus?' sel':''));d.style.paddingLeft=(4+r.level*16)+'px';
+    const isTest=r.kind==='file'?r.f.test:r.kind==='dir'?!!testDirs[r.dir]:false;
+    const d=el('div','row'+(isTest?' test':'')+(i===rfocus?' sel':''));d.style.paddingLeft=(4+r.level*16)+'px';
     const tw=el('span','tw',r.kind==='file'?'':(st.collapsed[r.key]?CH_R:CH_D));
     tw.addEventListener('click',e=>{e.stopPropagation();toggle(r);});d.appendChild(tw);
     if(r.kind==='file'){
@@ -261,7 +266,7 @@ window.addEventListener('message',e=>{
     if(data.behind){warn.style.display='block';warn.textContent=data.remote+'/'+data.target+' has '+data.behind+' commit'+(data.behind===1?'':'s')+' that this branch does not. A regular Push will be rejected: update the branch, or use Force Push if you rewrote its history.';}
     else warn.style.display='none';
     renderLeft();L.focus();vscode.postMessage({type:'files',sel:'all'});}
-  if(d.type==='files'&&d.sel===sel){files=d.files;dirIcons=d.dirIcons;rfocus=-1;renderRight();}
+  if(d.type==='files'&&d.sel===sel){files=d.files;dirIcons=d.dirIcons;testDirs=d.testDirs||{};rfocus=-1;renderRight();}
 });
 vscode.postMessage({type:'ready'});
 </script></body></html>`;

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.10 (unreleased)
+
+- Push Commits marks test files and folders green, like Changes.
+
 ## 0.2.9 (2026-12-17)
 
 - A notification says what was pushed after the Push Commits tab closes.
