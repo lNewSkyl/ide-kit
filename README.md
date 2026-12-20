@@ -125,7 +125,7 @@ Every extension works on its own: install only the ones you want. A few of them 
   - merge and rebase, including checkout and rebase onto the current branch;
   - pull with merge or rebase, and push;
   - delete, which recognizes squash-merged branches.
-  - how far each branch is from its remote, next to its name: ↓ for commits to pull, ↑ for commits to push.
+  - how far each branch is from its remote, next to its name: ↓ for commits to pull, ↑ for commits to push. The branch button shows the same arrows for the current branch.
 - **Push** (Cmd+Shift+K) opens a **Push Commits** tab, like the JetBrains push dialog:
   - the commits that will go out on the left, and the files of the branch or of the selected commit on the right, with their icons;
   - double click a file to see its diff;
@@ -232,7 +232,7 @@ Every extension works on its own: install only the ones you want. A few of them 
   - In the Find in Files and usages popups one click previews a result and a second click opens it.
   - Green rows for test files in the popups, and blame colored by commit age.
   - The [Git Branches](#git-branches) widget can move to the top left of the window, in the title bar, like RubyMine.
-  - In the branches popup the ↓ (to pull) and ↑ (to push) arrows are blue and green, like in JetBrains IDEs.
+  - In the branches popup the ↓ (to pull) and ↑ (to push) arrows are blue and green, like in JetBrains IDEs, and so are the arrows on the branch button.
   - The indicator of the separate [Claude Usage](https://github.com/lNewSkyl/cursor-claude-usage) extension is drawn in color.
 - **Settings.** Every tweak can be switched off under `ideKit.ui.*`, and changes apply live:
 

@@ -382,7 +382,8 @@ async function updateStatus() {
   try {
     const cur = await current();
     const doing = await require('./gitops').conflicts().describe();
-    statusItem.text = `$(git-branch) ${doing || cur}`;
+    const track = doing ? '' : (await git(['for-each-ref', '--format=%(upstream:track,nobracket)', `refs/heads/${cur}`], { allowFail: true })).stdout.trim();
+    statusItem.text = [`$(git-branch) ${doing || cur}`, trackText({ track })].filter(Boolean).join('  ');
     statusItem.show();
   } catch {
     statusItem.hide();
@@ -396,12 +397,16 @@ function activate(ctx) {
   statusItem.command = 'ideKit.branches';
   statusItem.tooltip = 'Git Branches';
   statusItem.accessibilityInformation = { label: 'IDE Kit Branches', role: 'button' };
-  const watcher = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(root() || '', '.git/HEAD'));
+  const watcher = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(root() || '', '.git/{HEAD,packed-refs,refs/heads/**,refs/remotes/**}'));
+  let timer;
+  const soon = () => { clearTimeout(timer); timer = setTimeout(updateStatus, 300); };
   ctx.subscriptions.push(
     statusItem,
     watcher,
-    watcher.onDidChange(updateStatus),
-    watcher.onDidCreate(updateStatus),
+    watcher.onDidChange(soon),
+    watcher.onDidCreate(soon),
+    watcher.onDidDelete(soon),
+    vscode.window.onDidChangeWindowState((w) => w.focused && soon()),
     vscode.commands.registerCommand('ideKit.branches', showBranches),
     vscode.commands.registerCommand('ideKit.push', pushCurrent),
   );
