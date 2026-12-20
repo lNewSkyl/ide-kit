@@ -12,6 +12,7 @@ JetBrains-style branches popup in the status bar: checkout, new branch, merge, r
   - merge and rebase, including checkout and rebase onto the current branch;
   - pull with merge or rebase, and push;
   - delete, which recognizes squash-merged branches.
+  - how far each branch is from its remote, next to its name: ↓ for commits to pull, ↑ for commits to push.
 - **Push** (Cmd+Shift+K) opens a **Push Commits** tab, like the JetBrains push dialog:
   - the commits that will go out on the left, and the files of the branch or of the selected commit on the right, with their icons;
   - double click a file to see its diff;

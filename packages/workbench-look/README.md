@@ -15,6 +15,7 @@ Optional workbench patch for a JetBrains-like layout: panel actions row, popups 
   - In the Find in Files and usages popups one click previews a result and a second click opens it.
   - Green rows for test files in the popups, and blame colored by commit age.
   - The [Git Branches](https://github.com/lNewSkyl/ide-kit#git-branches) widget can move to the top left of the window, in the title bar, like RubyMine.
+  - In the branches popup the ↓ (to pull) and ↑ (to push) arrows are blue and green, like in JetBrains IDEs.
   - The indicator of the separate [Claude Usage](https://github.com/lNewSkyl/cursor-claude-usage) extension is drawn in color.
 - **Settings.** Every tweak can be switched off under `ideKit.ui.*`, and changes apply live:
 

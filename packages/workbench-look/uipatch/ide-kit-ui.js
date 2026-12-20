@@ -138,6 +138,7 @@
     const title = widget.querySelector('.quick-input-title');
     const text = title ? title.textContent || '' : '';
     const usages = USAGES.test(text);
+    toggle(widget, 'rm-branches', !!title && /^(Git Branches|Local branch |Remote branch )/.test(text));
     const on = flag('popupsNearCursor') && widget.style.display !== 'none' && !!title && (POPUP.test(text) || usages) && !!anchor && Date.now() - anchor.t < (usages ? 15000 : 1500);
     toggle(widget, 'rm-popup', on);
     const compact = on && COMPACT.test(text);

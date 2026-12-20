@@ -50,8 +50,10 @@ async function loadBranches() {
 }
 
 function trackText(b) {
-  if (!b.track) return '';
-  return b.track.replace(/ahead (\d+)/, '↑$1').replace(/behind (\d+)/, '↓$1').replace(/, /, ' ');
+  if (!b.track || b.track === 'gone') return '';
+  const ahead = (b.track.match(/ahead (\d+)/) || [])[1];
+  const behind = (b.track.match(/behind (\d+)/) || [])[1];
+  return [behind ? `$(arrow-small-down)${behind}` : '', ahead ? `$(arrow-small-up)${ahead}` : ''].filter(Boolean).join(' ');
 }
 
 const FETCH = { iconPath: new vscode.ThemeIcon('repo-fetch'), tooltip: 'Fetch All Remotes' };
@@ -62,8 +64,8 @@ function branchItem(b, cur, favs) {
   const fav = favs.has(b.name);
   const isCur = b.name === cur;
   return {
-    label: `${isCur ? '$(tag)' : fav ? '$(star-full)' : '$(git-branch)'} ${b.name}`,
-    description: [trackText(b), b.upstream && !b.remote ? `→ ${b.upstream}` : '', b.date].filter(Boolean).join('   '),
+    label: [`${isCur ? '$(tag)' : fav ? '$(star-full)' : '$(git-branch)'} ${b.name}`, trackText(b)].filter(Boolean).join('  '),
+    description: [b.track === 'gone' ? 'gone' : '', b.upstream && !b.remote ? `→ ${b.upstream}` : '', b.date].filter(Boolean).join('   '),
     buttons: b.remote ? [] : [fav ? STAR_ON : STAR_OFF],
     branch: b,
   };

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.15 (unreleased)
+
+- Colors the ↓ (to pull) and ↑ (to push) arrows in the Git Branches popup blue and green.
+
 ## 0.2.14 (2026-12-17)
 
 - Setting descriptions say JetBrains-style instead of RubyMine-style.

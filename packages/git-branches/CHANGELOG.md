@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.11 (unreleased)
+
+- The ↓ and ↑ counts of a branch sit next to its name as arrows, not in the gray description.
+
 ## 0.2.10 (2026-12-18)
 
 - Push Commits marks test files and folders green, like Changes.

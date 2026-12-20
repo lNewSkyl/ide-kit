@@ -404,3 +404,8 @@
 .rm-selection-over-diff .monaco-editor .lines-content .cdr.line-delete,
 .rm-selection-over-diff .monaco-editor .lines-content .cdr.char-insert,
 .rm-selection-over-diff .monaco-editor .lines-content .cdr.char-delete { z-index: 0; }
+
+.quick-input-widget.rm-branches .quick-input-list .codicon-arrow-small-down { color: #589df6 !important; }
+.quick-input-widget.rm-branches .quick-input-list .codicon-arrow-small-up { color: #5fb865 !important; }
+.quick-input-widget.rm-branches .quick-input-list .monaco-list-row.focused .codicon-arrow-small-down,
+.quick-input-widget.rm-branches .quick-input-list .monaco-list-row.focused .codicon-arrow-small-up { color: inherit !important; }
