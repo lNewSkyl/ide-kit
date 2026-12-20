@@ -185,7 +185,13 @@ async function showBranches() {
 async function run(title, args, { onLocalChanges } = {}) {
   return vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title }, async () => {
     try {
-      await git(args);
+      for (const a of Array.isArray(args[0]) ? args : [args]) {
+        try { await git(a); } catch (e) {
+          if (a[0] !== 'fetch' || !/lock/i.test(e.message)) throw e;
+          await new Promise((r) => setTimeout(r, 1500));
+          await git(a);
+        }
+      }
       await refreshScm();
       updateStatus();
       return true;
@@ -291,10 +297,10 @@ async function branchActions(b, back) {
     add(`Merge '${b.name}' into '${cur}'`, () => run(`Merging ${b.name} into ${cur}`, ['merge', b.name]));
   }
   if (b.remote) {
-    add(`Pull into '${cur}' Using Rebase`, () => run(`Pulling ${b.name}`, ['pull', '--rebase', b.name.split('/')[0], local]));
-    add(`Pull into '${cur}' Using Merge`, () => run(`Pulling ${b.name}`, ['pull', '--no-rebase', b.name.split('/')[0], local]));
+    add(`Pull into '${cur}' Using Rebase`, () => run(`Pulling ${b.name}`, [['fetch', b.name.split('/')[0], local], ['rebase', b.name]]));
+    add(`Pull into '${cur}' Using Merge`, () => run(`Pulling ${b.name}`, [['fetch', b.name.split('/')[0], local], ['merge', '--no-edit', b.name]]));
   } else {
-    if (isCur) add('Update', () => run(`Updating ${cur}`, ['pull', '--rebase']));
+    if (isCur) add('Update', () => run(`Updating ${cur}`, [['fetch', b.upstream.split('/')[0]], ['rebase', b.upstream]]));
     else if (b.upstream) add('Update', () => run(`Updating ${b.name}`, ['fetch', b.upstream.split('/')[0], `${b.upstream.split('/').slice(1).join('/')}:${b.name}`]));
     add('Push…', () => push(b));
     add('Rename…', () => rename(b.name, self));

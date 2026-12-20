@@ -25,7 +25,13 @@ async function updateProject() {
   try {
     await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: `Updating ${branch} from ${upstream}…` }, async () => {
       const before = (await out(['rev-parse', 'HEAD'])).trim();
-      const res = await git(['pull', '--rebase', '--autostash'], { allowFail: true });
+      const remote = (await git(['config', `branch.${branch}.remote`], { allowFail: true })).stdout.trim() || upstream.split('/')[0];
+      let res = await git(['fetch', remote], { allowFail: true });
+      if (res.code !== 0 && /lock/i.test(res.stderr)) {
+        await new Promise((r) => setTimeout(r, 1500));
+        res = await git(['fetch', remote], { allowFail: true });
+      }
+      if (res.code === 0) res = await git(['rebase', '--autostash', upstream], { allowFail: true });
       await refreshScm();
       const text = `${res.stdout}\n${res.stderr}`;
       const left = await conflicts.gitConflicts();
