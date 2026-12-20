@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.15 (unreleased)
+## 0.2.15 (2026-12-20)
 
 - Colors the ↓ (to pull) and ↑ (to push) arrows in the Git Branches popup blue and green.
 - Colors the same arrows on the branch button in the status bar and in the title bar.

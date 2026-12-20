@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.11 (unreleased)
+## 0.2.11 (2026-12-20)
 
 - Update Project and Update no longer fail with "Cannot rebase onto multiple branches" when Cursor fetches in the background at the same time: they fetch and then rebase instead of running git pull.
 - The ↓ and ↑ counts of a branch sit next to its name as arrows, not in the gray description.
