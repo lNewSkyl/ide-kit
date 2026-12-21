@@ -108,7 +108,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 <p align="center"><img src="docs/screenshots/git-blame.png" width="700" alt="Git blame annotations with dates and authors in the gutter"></p>
 
 - **Annotate with Git Blame** and **Close Annotations** in the line number context menu.
-- **Select in Git Log** opens the commit of the current line in GitLens Commit Details (message, author, changed files) and, next to it, the diff of this file in that commit at that line. It works on private repositories without GitLens Pro.
+- **Select in Git Log** opens the commit of the current line in GitLens Commit Details (message, author, changed files) and, next to it, the diff of this file in that commit at that line. It works on private repositories without GitLens Pro. The diff opens in one tab that is replaced by the next one; set `ideKit.diff.singleTab` to `false` to open each in its own tab.
 - With the [recommended settings](#recommended-setup), the blame column looks like RubyMine:
   - compact `date author` column;
   - colored by commit age (setting `ideKit.ui.blameColors` of [Workbench Look](#workbench-look)).
@@ -128,7 +128,7 @@ Every extension works on its own: install only the ones you want. A few of them 
   - how far each branch is from its remote, next to its name: ↓ for commits to pull, ↑ for commits to push. The branch button shows the same arrows for the current branch.
 - **Push** (Cmd+Shift+K) opens a **Push Commits** tab, like the JetBrains push dialog:
   - the commits that will go out on the left, and the files of the branch or of the selected commit on the right, with their icons;
-  - double click a file to see its diff;
+  - double click a file to see its diff; diffs open in one tab that is replaced as you go from file to file (set `ideKit.diff.singleTab` to `false` to open each in its own tab);
   - **Push** (Cmd+Enter), or **Force Push (with lease)** from the arrow next to it, with an optional **Push tags**;
   - a warning when the remote branch has commits this one does not, for example after an amend.
 - **Update Project** (Cmd+T).
