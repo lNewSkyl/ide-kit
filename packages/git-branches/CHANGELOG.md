@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.12 (unreleased)
+## 0.2.12 (2026-12-21)
 
 - Diffs open in one tab that is replaced as you go from file to file, like in JetBrains IDEs. A diff tab you edited or pinned is kept. Set `ideKit.diff.singleTab` to false to open each diff in its own tab.
 
