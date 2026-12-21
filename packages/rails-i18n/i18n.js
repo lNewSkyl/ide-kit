@@ -183,7 +183,7 @@ function parseScope(expr, text, depth = 0) {
   if ((m = expr.match(/^:(\w+)$/))) return [m[1]];
   if ((m = expr.match(/^%[iw]\[([\w.\s]+)\]$/))) return m[1].trim().split(/[\s.]+/).filter(Boolean);
   if ((m = expr.match(/^\[(.*)\]$/))) {
-    const items = m[1].split(',').map((x) => x.trim().match(/^:?(['"]?)(\w+)\1$/));
+    const items = m[1].split(',').map((x) => x.trim().match(/^(?::|(['"]))(\w+)\1$/));
     return items.every(Boolean) ? items.map((x) => x[2]) : null;
   }
   if (depth === 0 && /^[A-Z]\w*$/.test(expr)) {
