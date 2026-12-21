@@ -2,7 +2,8 @@
 
 ## 0.2.13 (unreleased)
 
-- The Shelf menu has what the JetBrains one has: Show Diff (on a shelf, move through its files to see their diffs), Show Diff in a New Window, Compare with Local, Create Patch…, Copy as Patch to Clipboard, Import Patches… and Rename….
+- The Shelf menu has what the JetBrains one has: Show Diff, Show Diff in a New Window, Compare with Local, Create Patch…, Copy as Patch to Clipboard, Import Patches… and Rename…. On a whole shelf the diffs open as one multi-file diff, with every file of the shelf in it.
+- Delete on a shelf moves it to Recycled, with Undo, like in JetBrains IDEs. Delete on a recycled shelf removes it for good, after a confirmation.
 - Shelf keys: Shift+Cmd+U unshelves, Cmd+D shows the diff, F2 renames, Delete deletes.
 
 ## 0.2.12 (2026-12-21)

@@ -137,15 +137,13 @@ function diffParts({ shelf, file, index }) {
   };
 }
 
-async function showDiff(arg, opts = {}) {
-  if (!arg || !arg.file) {
-    const node = selected(arg);
-    if (!node || !node.shelf) return;
-    if (node.file) return showDiff({ shelf: node.shelf, file: node.file, index: node.index });
-    return browseFiles(node.shelf);
-  }
-  const { left, right, title } = diffParts(arg);
-  await require('./difftab').open(left, right, title, { preview: true, ...opts });
+function emptyUri(f) {
+  return vscode.Uri.from({ scheme: SCHEME, path: '/' + f.path, query: JSON.stringify({ empty: true }) });
+}
+
+function localUri(f) {
+  const local = path.join(root(), f.path);
+  return fs.existsSync(local) ? vscode.Uri.file(local) : emptyUri(f);
 }
 
 function selected(node) {
@@ -157,46 +155,41 @@ function fileArgs(shelf) {
   return readFiles(shelf).map((file, index) => ({ shelf, file, index }));
 }
 
-function browseFiles(shelf) {
-  const args = fileArgs(shelf);
-  if (!args.length) return;
-  if (args.length === 1) return showDiff(args[0]);
-  const qp = vscode.window.createQuickPick();
-  qp.title = `Show Diff: ${shelfLabel(shelf)}`;
-  qp.placeholder = 'Move through the files to see their diffs';
-  qp.items = args.map((arg) => ({ label: path.basename(arg.file.path), description: path.dirname(arg.file.path), arg }));
-  qp.onDidChangeActive((a) => a[0] && showDiff(a[0].arg, { preserveFocus: true }));
-  qp.onDidAccept(() => { const a = qp.activeItems[0]; qp.hide(); if (a) showDiff(a.arg); });
-  qp.onDidHide(() => qp.dispose());
-  qp.show();
+function sides(arg, mode) {
+  if (mode === 'local') return { left: sideUri(arg.shelf, arg.index, 'shelf', arg.file), right: localUri(arg.file) };
+  return diffParts(arg);
 }
 
-async function pickFile(node, title) {
+async function openSides(node, mode, newWindow) {
   node = selected(node);
-  if (!node || !node.shelf) return null;
-  if (node.file) return { shelf: node.shelf, file: node.file, index: node.index };
-  const args = fileArgs(node.shelf);
-  if (args.length <= 1) return args[0] || null;
-  const picked = await vscode.window.showQuickPick(args.map((arg) => ({ label: path.basename(arg.file.path), description: path.dirname(arg.file.path), arg })), { title: `${title}: ${shelfLabel(node.shelf)}`, placeHolder: 'File' });
-  return picked ? picked.arg : null;
+  if (!node || !node.shelf) return;
+  const name = shelfLabel(node.shelf);
+  const suffix = mode === 'local' ? 'Shelf ↔ Local' : `Shelf: ${name}`;
+  if (node.file) {
+    const arg = { shelf: node.shelf, file: node.file, index: node.index };
+    const { left, right } = sides(arg, mode);
+    const title = `${path.basename(arg.file.path)} (${suffix})`;
+    if (!newWindow) return require('./difftab').open(left, right, title, { preview: true });
+    await vscode.commands.executeCommand('vscode.diff', left, right, title, { preview: false });
+  } else {
+    const args = fileArgs(node.shelf);
+    if (!args.length) return;
+    const resources = args.map((arg) => { const { left, right } = sides(arg, mode); return [vscode.Uri.file(path.join(root(), arg.file.path)), left, right]; });
+    await vscode.commands.executeCommand('vscode.changes', mode === 'local' ? `${name} (Shelf ↔ Local)` : `${name} (Shelf)`, resources);
+  }
+  if (newWindow) await vscode.commands.executeCommand('workbench.action.moveEditorToNewWindow');
 }
 
-async function diffInNewWindow(node) {
-  const arg = await pickFile(node, 'Show Diff in a New Window');
-  if (!arg) return;
-  const { left, right, title } = diffParts(arg);
-  await vscode.commands.executeCommand('vscode.diff', left, right, title, { preview: false });
-  await vscode.commands.executeCommand('workbench.action.moveEditorToNewWindow');
+async function showDiff(arg) {
+  if (arg && arg.file && arg.shelf && !arg.item) {
+    const { left, right, title } = diffParts(arg);
+    return require('./difftab').open(left, right, title, { preview: true });
+  }
+  return openSides(arg, 'shelf', false);
 }
 
-async function compareWithLocal(node) {
-  const arg = await pickFile(node, 'Compare with Local');
-  if (!arg) return;
-  const local = path.join(root(), arg.file.path);
-  const left = sideUri(arg.shelf, arg.index, 'shelf', arg.file);
-  const right = fs.existsSync(local) ? vscode.Uri.file(local) : vscode.Uri.from({ scheme: SCHEME, path: '/' + arg.file.path, query: JSON.stringify({ empty: true }) });
-  await require('./difftab').open(left, right, `${path.basename(arg.file.path)} (Shelf ↔ Local)`, { preview: true });
-}
+const diffInNewWindow = (node) => openSides(node, 'shelf', true);
+const compareWithLocal = (node) => openSides(node, 'local', false);
 
 function patchFiles(node) {
   node = selected(node);
@@ -222,10 +215,10 @@ async function copyPatch(node) {
   vscode.window.setStatusBarMessage(`$(check) Copied a patch of ${t.files.length} file(s)`, 3000);
 }
 
-async function importPatches() {
+async function importPatches(arg) {
   const r = root();
   if (!r) return;
-  const uris = await vscode.window.showOpenDialog({ title: 'Import Patches', openLabel: 'Import', canSelectMany: true, defaultUri: vscode.Uri.file(r), filters: { Patches: ['patch', 'diff'] } });
+  const uris = arg && Array.isArray(arg.uris) ? arg.uris : await vscode.window.showOpenDialog({ title: 'Import Patches', openLabel: 'Import', canSelectMany: true, defaultUri: vscode.Uri.file(r), filters: { Patches: ['patch', 'diff'] } });
   if (!uris || !uris.length) return;
   const bad = [];
   let done = 0;
@@ -493,6 +486,13 @@ async function deleteShelf(node) {
   node = selected(node);
   if (!node || !node.shelf || node.file) return;
   const shelf = node.shelf;
+  if (!shelf.recycled) {
+    core.setRecycled(shelf.xmlPath, true);
+    provider.refresh();
+    const undo = await vscode.window.showInformationMessage(`Moved "${shelfLabel(shelf)}" to Recycled.`, 'Undo');
+    if (undo) { core.setRecycled(shelf.xmlPath, false); provider.refresh(); }
+    return;
+  }
   const choice = await vscode.window.showWarningMessage(`Delete shelf "${shelf.description || shelf.name}"?`, { modal: true, detail: 'The shelved changes will be removed permanently.' }, 'Delete');
   if (choice !== 'Delete') return;
   fs.rmSync(shelf.xmlPath, { force: true });
