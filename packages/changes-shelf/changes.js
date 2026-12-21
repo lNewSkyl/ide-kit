@@ -128,7 +128,7 @@ async function openDiff(f, opts) {
   const left = f.status === 'A' ? empty : await gitUri(path.join(root(), f.oldPath || f.path), 'HEAD');
   const right = f.status === 'D' ? empty : vscode.Uri.file(abs);
   const title = `${path.basename(f.path)} (${f.status === 'D' ? 'Deleted' : f.status === 'A' ? 'Added' : 'HEAD ↔ Local'})`;
-  return vscode.commands.executeCommand('vscode.diff', left, right, title, opts);
+  return require('./difftab').open(left, right, title, opts);
 }
 
 async function openFile(rel, { preview, preserveFocus }) {

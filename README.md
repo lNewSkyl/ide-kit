@@ -62,7 +62,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 - **Changes view.** A JetBrains-style tree in Source Control: inside a folder its subfolders come first, then its files, and folders without files of their own are joined into one path. It has:
   - a commit message box (Cmd+K focuses it);
-  - rollback and diff;
+  - rollback and diff; diffs open in one tab that is replaced as you go from file to file, like in JetBrains IDEs (set `ideKit.diff.singleTab` to `false` to open each in its own tab; it applies to diffs from Git Branches and Git Blame too);
   - Add to VCS for a file, a folder or the whole Unversioned Files group;
   - delete with the Delete key;
   - Commit and Push, through [Git Branches](#git-branches) when it is installed.

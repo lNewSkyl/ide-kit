@@ -35,7 +35,7 @@ async function selectInGitLog(arg) {
   }
   const right = await gitUri(path.join(repoPath, file), sha);
   const at = Math.max(0, Number(origLine || line) - 1);
-  await vscode.commands.executeCommand('vscode.diff', left, right, `${path.basename(file)} (${sha.slice(0, 7)})`, { selection: new vscode.Range(at, 0, at, 0), preview: true });
+  await require('./difftab').open(left, right, `${path.basename(file)} (${sha.slice(0, 7)})`, { selection: new vscode.Range(at, 0, at, 0), preview: true });
 }
 
 function activate(context) {

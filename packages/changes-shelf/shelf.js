@@ -127,7 +127,7 @@ async function showDiff(arg) {
   const { shelf, file, index } = arg;
   const left = sideUri(shelf, index, 'base', file);
   const right = sideUri(shelf, index, 'shelf', file);
-  await vscode.commands.executeCommand('vscode.diff', left, right, `${path.basename(file.path)} (Shelf: ${shelf.description || shelf.name})`, { preview: true });
+  await require('./difftab').open(left, right, `${path.basename(file.path)} (Shelf: ${shelf.description || shelf.name})`, { preview: true });
 }
 
 async function mergeFile(current, base, theirs) {

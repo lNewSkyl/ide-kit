@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7 (unreleased)
+
+- Diffs open in one tab that is replaced as you go from file to file, like in JetBrains IDEs. A diff tab you edited or pinned is kept. Set `ideKit.diff.singleTab` to false to open each diff in its own tab.
+
 ## 0.2.6 (2026-12-16)
 
 - Select in Git Log also opens the diff of the file in that commit, at the line, so you do not have to look for the file in the commit.

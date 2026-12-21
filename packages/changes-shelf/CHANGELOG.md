@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.12 (unreleased)
+
+- Diffs open in one tab that is replaced as you go from file to file, like in JetBrains IDEs. A diff tab you edited or pinned is kept. Set `ideKit.diff.singleTab` to false to open each diff in its own tab.
+
 ## 0.2.11 (2026-12-17)
 
 - The merge window saves its result through the editor, so Ruby LSP and other extensions see the new text at once instead of keeping errors from the conflict markers.

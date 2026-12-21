@@ -83,7 +83,7 @@ async function openDiff(sel, f) {
   const leftPath = f.oldPath || f.path;
   const l = f.status === 'A' ? await gitUri(path.join(r, f.path), EMPTY_TREE) : await gitUri(path.join(r, leftPath), left);
   const rr = f.status === 'D' ? await gitUri(path.join(r, f.path), EMPTY_TREE) : await gitUri(path.join(r, f.path), right);
-  return vscode.commands.executeCommand('vscode.diff', l, rr, title, { preview: true });
+  return require('./difftab').open(l, rr, title, { preview: true });
 }
 
 async function doPush({ force, tags }) {

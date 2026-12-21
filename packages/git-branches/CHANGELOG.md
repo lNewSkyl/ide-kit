@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.12 (unreleased)
+
+- Diffs open in one tab that is replaced as you go from file to file, like in JetBrains IDEs. A diff tab you edited or pinned is kept. Set `ideKit.diff.singleTab` to false to open each diff in its own tab.
+
 ## 0.2.11 (2026-12-20)
 
 - Update Project and Update no longer fail with "Cannot rebase onto multiple branches" when Cursor fetches in the background at the same time: they fetch and then rebase instead of running git pull.

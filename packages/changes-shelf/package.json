@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Changes & Shelf",
   "description": "JetBrains-style Changes view with commit, rollback and diff, a Shelf for parked changes, a merge conflict flow with a JetBrains-style merge window, and trailing whitespace trimmed only on changed lines.",
   "icon": "icon.png",
-  "version": "0.2.11",
+  "version": "0.2.12",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -18,8 +18,23 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": ["SCM Providers", "Other"],
-  "keywords": ["git", "changes", "commit", "rollback", "shelf", "stash", "changelist", "merge conflicts", "vcs", "jetbrains", "rubymine"],
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "changes",
+    "commit",
+    "rollback",
+    "shelf",
+    "stash",
+    "changelist",
+    "merge conflicts",
+    "vcs",
+    "jetbrains",
+    "rubymine"
+  ],
   "main": "./extension.js",
   "activationEvents": [
     "onStartupFinished"
@@ -398,6 +413,11 @@
           ],
           "default": "ide-kit",
           "description": "Which window resolves merge conflicts."
+        },
+        "ideKit.diff.singleTab": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open diffs from Changes, Shelf, Push Commits, Compare and Git Blame in one tab that is replaced as you go from file to file, like the diff window in JetBrains IDEs. A diff tab you edited or pinned is kept. Turn off to open each diff in its own tab."
         }
       }
     }

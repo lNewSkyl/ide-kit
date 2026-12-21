@@ -260,7 +260,7 @@ async function pickFilesAndDiff(title, nameStatusArgs, leftRef, rightRef, back) 
   const open = async (item, preserveFocus) => {
     const left = await gitUri(path.join(r, item.oldFile), item.status === 'A' ? '' : leftRef);
     const right = rightRef === null ? vscode.Uri.file(path.join(r, item.file)) : await gitUri(path.join(r, item.file), rightRef);
-    await vscode.commands.executeCommand('vscode.diff', left, right, `${path.basename(item.file)} (${leftRef.slice(0, 12)} ↔ ${rightRef === null ? 'Working Tree' : rightRef.slice(0, 12)})`, { preview: true, preserveFocus });
+    await require('./difftab').open(left, right, `${path.basename(item.file)} (${leftRef.slice(0, 12)} ↔ ${rightRef === null ? 'Working Tree' : rightRef.slice(0, 12)})`, { preview: true, preserveFocus });
   };
   const chosen = await pick(items, { title: `${title} — ${items.length} files`, matchOnDescription: true, back: !!back, onActive: (a) => open(a, true) });
   if (chosen === BACK) return back();
