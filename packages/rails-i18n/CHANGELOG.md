@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.8 (unreleased)
+## 0.2.8 (2026-12-21)
 
 - A variable in a `scope:` array, like `scope: [:datetime, :formats, date_format]`, is no longer read as a part of the key. Such a key is not known until the code runs, so it gets no inline translation and no false "Missing translation" warning.
 
