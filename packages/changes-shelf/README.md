@@ -12,7 +12,11 @@ JetBrains-style Changes view with commit, rollback and diff, a Shelf for parked 
   - Add to VCS for a file, a folder or the whole Unversioned Files group;
   - delete with the Delete key;
   - Commit and Push, through [Git Branches](https://github.com/lNewSkyl/ide-kit#git-branches) when it is installed.
-- **Shelf.** Shelve and unshelve changes, with a recycle bin.
+- **Shelf.** Shelve and unshelve changes, with a recycle bin. The menu of a shelf or a file in it, like in JetBrains IDEs:
+  - Unshelve (Shift+Cmd+U) and Restore for a recycled shelf;
+  - Show Diff (Cmd+D; on a shelf, move through its files to see their diffs), Show Diff in a New Window, Compare with Local;
+  - Create Patch…, Copy as Patch to Clipboard and Import Patches…, in the git patch format;
+  - Rename… (F2) and Delete… (Delete).
 - **Merge conflicts.** A RubyMine-like resolve flow for merge, rebase, cherry-pick, revert and shelf conflicts, with continue and abort. [Git Branches](https://github.com/lNewSkyl/ide-kit#git-branches) uses it when both are installed.
 - **Merge window.** Conflicts open in a JetBrains-style window: Yours, Result and Theirs side by side, joined by colored bands.
   - → or ← takes a change into the Result, × ignores it; in a conflict, taking both sides puts them one after another;
@@ -46,6 +50,7 @@ JetBrains-style Changes view with commit, rollback and diff, a Shelf for parked 
 | IDE Kit: Merge / Rebase in Progress… | `ideKit.conflicts.operation` |
 | IDE Kit: Continue Rebase / Merge / Cherry-Pick | `ideKit.conflicts.continue` |
 | IDE Kit: Abort Rebase / Merge / Cherry-Pick | `ideKit.conflicts.abort` |
+| IDE Kit: Import Patches… | `ideKit.shelf.importPatches` |
 
 Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#changes--shelf), small extensions that bring JetBrains IDE habits to Cursor. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 

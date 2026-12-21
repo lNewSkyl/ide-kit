@@ -207,6 +207,26 @@ function writeShelf(root, description, patchText) {
   return { name, xmlPath, patchPath };
 }
 
+function setDescription(xmlPath, description) {
+  const xml = fs.readFileSync(xmlPath, 'utf8');
+  const opt = `<option name="DESCRIPTION" value="${xmlEncode(description)}" />`;
+  const next = /<option name="DESCRIPTION" value="[^"]*"\s*\/>/.test(xml) ? xml.replace(/<option name="DESCRIPTION" value="[^"]*"\s*\/>/, () => opt) : xml.replace(/<\/changelist>/, () => `  ${opt}\n</changelist>`);
+  fs.writeFileSync(xmlPath, next);
+}
+
+function gitPatch(files) {
+  let text = '';
+  for (const f of files) {
+    const oldPath = f.oldPath || f.path;
+    text += `diff --git a/${oldPath} b/${f.path}\n`;
+    if (f.isNew) text += 'new file mode 100644\n';
+    if (f.isDeleted) text += 'deleted file mode 100644\n';
+    text += `--- ${f.isNew ? '/dev/null' : 'a/' + oldPath}\n+++ ${f.isDeleted ? '/dev/null' : 'b/' + f.path}\n`;
+    for (const h of f.hunks) text += `@@ -${h.oldStart},${h.oldCount} +${h.newStart},${h.newCount} @@\n${h.lines.join('\n')}\n`;
+  }
+  return text;
+}
+
 function setRecycled(xmlPath, recycled) {
   const xml = fs.readFileSync(xmlPath, 'utf8');
   const next = /recycled="\w+"/.test(xml) ? xml.replace(/recycled="\w+"/, `recycled="${recycled}"`) : xml.replace(/<changelist /, `<changelist recycled="${recycled}" `);
@@ -237,4 +257,4 @@ function tmpFile(content) {
   return p;
 }
 
-module.exports = { listShelves, parsePatch, applyHunks, applyHunksFuzzy, writeShelf, setRecycled, toIdeaPatch, tmpFile, splitText };
+module.exports = { listShelves, parsePatch, applyHunks, applyHunksFuzzy, writeShelf, setRecycled, setDescription, gitPatch, toIdeaPatch, tmpFile, splitText };

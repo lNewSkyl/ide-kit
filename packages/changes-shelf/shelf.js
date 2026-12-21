@@ -7,6 +7,7 @@ const core = require('./shelfcore');
 const SCHEME = 'rmshelf';
 const MERGE_SCHEME = 'rmshelf-merge';
 let provider;
+let view;
 let showRecycled = true;
 
 function fmtDate(ms) {
@@ -111,7 +112,8 @@ function sideUri(shelf, index, side, f) {
 
 const contentProvider = {
   async provideTextDocumentContent(uri) {
-    const { xml, index, side } = JSON.parse(uri.query);
+    const { xml, index, side, empty } = JSON.parse(uri.query);
+    if (empty) return '';
     const shelf = core.listShelves(root()).find((s) => s.xmlPath === xml);
     if (!shelf) return '';
     const f = readFiles(shelf)[index];
@@ -123,11 +125,130 @@ const contentProvider = {
   },
 };
 
-async function showDiff(arg) {
-  const { shelf, file, index } = arg;
-  const left = sideUri(shelf, index, 'base', file);
-  const right = sideUri(shelf, index, 'shelf', file);
-  await require('./difftab').open(left, right, `${path.basename(file.path)} (Shelf: ${shelf.description || shelf.name})`, { preview: true });
+function shelfLabel(shelf) {
+  return shelf.description || shelf.name;
+}
+
+function diffParts({ shelf, file, index }) {
+  return {
+    left: sideUri(shelf, index, 'base', file),
+    right: sideUri(shelf, index, 'shelf', file),
+    title: `${path.basename(file.path)} (Shelf: ${shelfLabel(shelf)})`,
+  };
+}
+
+async function showDiff(arg, opts = {}) {
+  if (!arg || !arg.file) {
+    const node = selected(arg);
+    if (!node || !node.shelf) return;
+    if (node.file) return showDiff({ shelf: node.shelf, file: node.file, index: node.index });
+    return browseFiles(node.shelf);
+  }
+  const { left, right, title } = diffParts(arg);
+  await require('./difftab').open(left, right, title, { preview: true, ...opts });
+}
+
+function selected(node) {
+  if (node && node.shelf) return node;
+  return view && view.selection[0];
+}
+
+function fileArgs(shelf) {
+  return readFiles(shelf).map((file, index) => ({ shelf, file, index }));
+}
+
+function browseFiles(shelf) {
+  const args = fileArgs(shelf);
+  if (!args.length) return;
+  if (args.length === 1) return showDiff(args[0]);
+  const qp = vscode.window.createQuickPick();
+  qp.title = `Show Diff: ${shelfLabel(shelf)}`;
+  qp.placeholder = 'Move through the files to see their diffs';
+  qp.items = args.map((arg) => ({ label: path.basename(arg.file.path), description: path.dirname(arg.file.path), arg }));
+  qp.onDidChangeActive((a) => a[0] && showDiff(a[0].arg, { preserveFocus: true }));
+  qp.onDidAccept(() => { const a = qp.activeItems[0]; qp.hide(); if (a) showDiff(a.arg); });
+  qp.onDidHide(() => qp.dispose());
+  qp.show();
+}
+
+async function pickFile(node, title) {
+  node = selected(node);
+  if (!node || !node.shelf) return null;
+  if (node.file) return { shelf: node.shelf, file: node.file, index: node.index };
+  const args = fileArgs(node.shelf);
+  if (args.length <= 1) return args[0] || null;
+  const picked = await vscode.window.showQuickPick(args.map((arg) => ({ label: path.basename(arg.file.path), description: path.dirname(arg.file.path), arg })), { title: `${title}: ${shelfLabel(node.shelf)}`, placeHolder: 'File' });
+  return picked ? picked.arg : null;
+}
+
+async function diffInNewWindow(node) {
+  const arg = await pickFile(node, 'Show Diff in a New Window');
+  if (!arg) return;
+  const { left, right, title } = diffParts(arg);
+  await vscode.commands.executeCommand('vscode.diff', left, right, title, { preview: false });
+  await vscode.commands.executeCommand('workbench.action.moveEditorToNewWindow');
+}
+
+async function compareWithLocal(node) {
+  const arg = await pickFile(node, 'Compare with Local');
+  if (!arg) return;
+  const local = path.join(root(), arg.file.path);
+  const left = sideUri(arg.shelf, arg.index, 'shelf', arg.file);
+  const right = fs.existsSync(local) ? vscode.Uri.file(local) : vscode.Uri.from({ scheme: SCHEME, path: '/' + arg.file.path, query: JSON.stringify({ empty: true }) });
+  await require('./difftab').open(left, right, `${path.basename(arg.file.path)} (Shelf ↔ Local)`, { preview: true });
+}
+
+function patchFiles(node) {
+  node = selected(node);
+  if (!node || !node.shelf) return null;
+  return { node, files: node.file ? [node.file] : readFiles(node.shelf) };
+}
+
+async function createPatch(node) {
+  const t = patchFiles(node);
+  if (!t || !t.files.length) return;
+  const name = (t.node.file ? path.basename(t.node.file.path) : shelfLabel(t.node.shelf)).replace(/[\\/:*?"<>|]/g, '_');
+  const uri = await vscode.window.showSaveDialog({ title: 'Create Patch', defaultUri: vscode.Uri.file(path.join(root(), name + '.patch')), filters: { Patch: ['patch', 'diff'] } });
+  if (!uri) return;
+  fs.writeFileSync(uri.fsPath, core.gitPatch(t.files));
+  const choice = await vscode.window.showInformationMessage(`Created ${path.basename(uri.fsPath)}`, 'Reveal in Finder');
+  if (choice) vscode.commands.executeCommand('revealFileInOS', uri);
+}
+
+async function copyPatch(node) {
+  const t = patchFiles(node);
+  if (!t || !t.files.length) return;
+  await vscode.env.clipboard.writeText(core.gitPatch(t.files));
+  vscode.window.setStatusBarMessage(`$(check) Copied a patch of ${t.files.length} file(s)`, 3000);
+}
+
+async function importPatches() {
+  const r = root();
+  if (!r) return;
+  const uris = await vscode.window.showOpenDialog({ title: 'Import Patches', openLabel: 'Import', canSelectMany: true, defaultUri: vscode.Uri.file(r), filters: { Patches: ['patch', 'diff'] } });
+  if (!uris || !uris.length) return;
+  const bad = [];
+  let done = 0;
+  for (const u of uris) {
+    let text = '';
+    try { text = fs.readFileSync(u.fsPath, 'utf8'); } catch {}
+    if (!core.parsePatch(text).some((f) => f.hunks.length)) { bad.push(path.basename(u.fsPath)); continue; }
+    core.writeShelf(r, path.basename(u.fsPath).replace(/\.(patch|diff)$/i, ''), text);
+    done++;
+  }
+  provider.refresh();
+  if (done) vscode.window.showInformationMessage(`Imported ${done} patch(es) to the Shelf.`);
+  if (bad.length) vscode.window.showWarningMessage(`Not a patch with text changes: ${bad.join(', ')}`);
+}
+
+async function renameShelf(node) {
+  node = selected(node);
+  if (!node || !node.shelf || node.file) return;
+  const old = shelfLabel(node.shelf);
+  const name = await vscode.window.showInputBox({ title: 'Rename Shelf', value: old, validateInput: (v) => (v.trim() ? null : 'Enter a name') });
+  if (!name || name.trim() === old) return;
+  core.setDescription(node.shelf.xmlPath, name.trim());
+  provider.refresh();
 }
 
 async function mergeFile(current, base, theirs) {
@@ -291,7 +412,8 @@ async function unshelveFile(shelf, f) {
 }
 
 async function unshelve(node) {
-  if (!node) return;
+  node = selected(node);
+  if (!node || !node.shelf) return;
   const shelf = node.shelf;
   const files = node.file ? [node.file] : readFiles(shelf);
   const results = await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: `Unshelving ${shelf.description || shelf.name}` }, async () => {
@@ -368,7 +490,8 @@ function accept(c, side) {
 }
 
 async function deleteShelf(node) {
-  if (!node || !node.shelf) return;
+  node = selected(node);
+  if (!node || !node.shelf || node.file) return;
   const shelf = node.shelf;
   const choice = await vscode.window.showWarningMessage(`Delete shelf "${shelf.description || shelf.name}"?`, { modal: true, detail: 'The shelved changes will be removed permanently.' }, 'Delete');
   if (choice !== 'Delete') return;
@@ -378,7 +501,8 @@ async function deleteShelf(node) {
 }
 
 function restoreShelf(node) {
-  if (!node || !node.shelf) return;
+  node = selected(node);
+  if (!node || !node.shelf || !node.shelf.recycled) return;
   core.setRecycled(node.shelf.xmlPath, false);
   provider.refresh();
 }
@@ -439,7 +563,7 @@ function activate(context) {
   extContext = context;
   context.subscriptions.push(vscode.workspace.onDidSaveTextDocument(onSaved));
   provider = new Provider();
-  const view = vscode.window.createTreeView('ideKit.shelf', { treeDataProvider: provider, showCollapseAll: true });
+  view = vscode.window.createTreeView('ideKit.shelf', { treeDataProvider: provider, showCollapseAll: true });
   const r = root();
   const watcher = r && vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(r, '.idea/shelf/*.xml'));
   context.subscriptions.push(
@@ -453,6 +577,12 @@ function activate(context) {
     vscode.commands.registerCommand('ideKit.shelf.delete', deleteShelf),
     vscode.commands.registerCommand('ideKit.shelf.restore', restoreShelf),
     vscode.commands.registerCommand('ideKit.shelf.diff', showDiff),
+    vscode.commands.registerCommand('ideKit.shelf.diffNewWindow', diffInNewWindow),
+    vscode.commands.registerCommand('ideKit.shelf.compareLocal', compareWithLocal),
+    vscode.commands.registerCommand('ideKit.shelf.createPatch', createPatch),
+    vscode.commands.registerCommand('ideKit.shelf.copyPatch', copyPatch),
+    vscode.commands.registerCommand('ideKit.shelf.importPatches', importPatches),
+    vscode.commands.registerCommand('ideKit.shelf.rename', renameShelf),
     vscode.commands.registerCommand('ideKit.shelf.refresh', () => provider.refresh()),
     vscode.commands.registerCommand('ideKit.shelf.toggleRecycled', () => { showRecycled = !showRecycled; provider.refresh(); }),
   );

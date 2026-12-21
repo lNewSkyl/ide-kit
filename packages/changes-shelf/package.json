@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Changes & Shelf",
   "description": "JetBrains-style Changes view with commit, rollback and diff, a Shelf for parked changes, a merge conflict flow with a JetBrains-style merge window, and trailing whitespace trimmed only on changed lines.",
   "icon": "icon.png",
-  "version": "0.2.12",
+  "version": "0.2.13",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -55,13 +55,13 @@
       },
       {
         "command": "ideKit.shelf.delete",
-        "title": "Delete",
+        "title": "Delete…",
         "category": "IDE Kit",
         "icon": "$(trash)"
       },
       {
         "command": "ideKit.shelf.restore",
-        "title": "Restore from Recycled",
+        "title": "Restore",
         "category": "IDE Kit",
         "icon": "$(discard)"
       },
@@ -183,6 +183,42 @@
         "command": "ideKit.conflicts.abort",
         "title": "Abort Rebase / Merge / Cherry-Pick",
         "category": "IDE Kit"
+      },
+      {
+        "command": "ideKit.shelf.diffNewWindow",
+        "title": "Show Diff in a New Window",
+        "category": "IDE Kit",
+        "icon": "$(multiple-windows)"
+      },
+      {
+        "command": "ideKit.shelf.compareLocal",
+        "title": "Compare with Local",
+        "category": "IDE Kit",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "ideKit.shelf.createPatch",
+        "title": "Create Patch…",
+        "category": "IDE Kit",
+        "icon": "$(save)"
+      },
+      {
+        "command": "ideKit.shelf.copyPatch",
+        "title": "Copy as Patch to Clipboard",
+        "category": "IDE Kit",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "ideKit.shelf.importPatches",
+        "title": "Import Patches…",
+        "category": "IDE Kit",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "ideKit.shelf.rename",
+        "title": "Rename…",
+        "category": "IDE Kit",
+        "icon": "$(edit)"
       }
     ],
     "menus": {
@@ -238,6 +274,26 @@
         {
           "command": "ideKit.conflicts.abort",
           "when": "ideKit.gitOperation"
+        },
+        {
+          "command": "ideKit.shelf.diffNewWindow",
+          "when": "false"
+        },
+        {
+          "command": "ideKit.shelf.compareLocal",
+          "when": "false"
+        },
+        {
+          "command": "ideKit.shelf.createPatch",
+          "when": "false"
+        },
+        {
+          "command": "ideKit.shelf.copyPatch",
+          "when": "false"
+        },
+        {
+          "command": "ideKit.shelf.rename",
+          "when": "false"
         }
       ],
       "view/title": [
@@ -285,6 +341,11 @@
           "command": "ideKit.changes.rollbackAll",
           "when": "view == ideKit.changes",
           "group": "navigation@2"
+        },
+        {
+          "command": "ideKit.shelf.importPatches",
+          "when": "view == ideKit.shelf",
+          "group": "1_patch@1"
         }
       ],
       "view/item/context": [
@@ -304,9 +365,44 @@
           "group": "1_main@2"
         },
         {
+          "command": "ideKit.shelf.diff",
+          "when": "view == ideKit.shelf && viewItem =~ /^shelf(File|Recycled)?$/",
+          "group": "2_diff@1"
+        },
+        {
+          "command": "ideKit.shelf.diffNewWindow",
+          "when": "view == ideKit.shelf && viewItem =~ /^shelf(File|Recycled)?$/",
+          "group": "2_diff@2"
+        },
+        {
+          "command": "ideKit.shelf.compareLocal",
+          "when": "view == ideKit.shelf && viewItem =~ /^shelf(File|Recycled)?$/",
+          "group": "2_diff@3"
+        },
+        {
+          "command": "ideKit.shelf.createPatch",
+          "when": "view == ideKit.shelf && viewItem =~ /^shelf(File|Recycled)?$/",
+          "group": "3_patch@1"
+        },
+        {
+          "command": "ideKit.shelf.copyPatch",
+          "when": "view == ideKit.shelf && viewItem =~ /^shelf(File|Recycled)?$/",
+          "group": "3_patch@2"
+        },
+        {
+          "command": "ideKit.shelf.importPatches",
+          "when": "view == ideKit.shelf",
+          "group": "3_patch@3"
+        },
+        {
+          "command": "ideKit.shelf.rename",
+          "when": "view == ideKit.shelf && viewItem =~ /^shelf(Recycled)?$/",
+          "group": "4_edit@1"
+        },
+        {
           "command": "ideKit.shelf.delete",
           "when": "view == ideKit.shelf && viewItem =~ /^shelf(Recycled)?$/",
-          "group": "2_danger@1"
+          "group": "4_edit@2"
         }
       ],
       "scm/title": [
@@ -381,6 +477,31 @@
         "key": "cmd+s",
         "command": "ideKit.conflicts.apply",
         "when": "isMergeEditor && ideKit.ownMerge"
+      },
+      {
+        "key": "shift+cmd+u",
+        "command": "ideKit.shelf.unshelve",
+        "when": "focusedView == ideKit.shelf && !inputFocus"
+      },
+      {
+        "key": "cmd+d",
+        "command": "ideKit.shelf.diff",
+        "when": "focusedView == ideKit.shelf && !inputFocus"
+      },
+      {
+        "key": "f2",
+        "command": "ideKit.shelf.rename",
+        "when": "focusedView == ideKit.shelf && !inputFocus"
+      },
+      {
+        "key": "delete",
+        "command": "ideKit.shelf.delete",
+        "when": "focusedView == ideKit.shelf && !inputFocus"
+      },
+      {
+        "key": "cmd+backspace",
+        "command": "ideKit.shelf.delete",
+        "when": "focusedView == ideKit.shelf && !inputFocus"
       }
     ],
     "views": {
