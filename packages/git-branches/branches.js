@@ -72,6 +72,30 @@ function branchItem(b, cur, favs) {
 }
 
 const BACK = Symbol('back');
+const REOPEN_GUARD = 500;
+let popup = null;
+let dismissedAt = 0;
+
+function track(input) {
+  popup = input;
+  input.onDidHide(() => {
+    if (popup === input) popup = null;
+    dismissedAt = Date.now();
+  });
+}
+
+function toggleBranches() {
+  if (popup) {
+    popup.hide();
+    return 'closed';
+  }
+  if (Date.now() - dismissedAt < REOPEN_GUARD) {
+    dismissedAt = 0;
+    return 'closed';
+  }
+  showBranches();
+  return 'opened';
+}
 
 function pick(items, { title, placeholder, matchOnDescription, back, onActive } = {}) {
   return new Promise((resolve) => {
@@ -82,6 +106,7 @@ function pick(items, { title, placeholder, matchOnDescription, back, onActive } 
     qp.items = items;
     if (back) qp.buttons = [vscode.QuickInputButtons.Back];
     let result;
+    track(qp);
     qp.onDidTriggerButton((b) => { if (b === vscode.QuickInputButtons.Back) { result = BACK; qp.hide(); } });
     if (onActive) qp.onDidChangeActive((a) => a[0] && onActive(a[0]));
     qp.onDidAccept(() => { result = qp.activeItems[0]; if (result) qp.hide(); });
@@ -105,6 +130,7 @@ function ask({ title, prompt, value, validateInput, back, toggle }) {
     };
     render();
     let result;
+    track(ib);
     ib.onDidTriggerButton((b) => {
       if (b === vscode.QuickInputButtons.Back) { result = BACK; ib.hide(); }
       else if (b.toggle) { toggle.on = !toggle.on; render(); }
@@ -119,6 +145,7 @@ function ask({ title, prompt, value, validateInput, back, toggle }) {
 async function showBranches() {
   if (!root()) return;
   const qp = vscode.window.createQuickPick();
+  track(qp);
   qp.placeholder = 'Search for branches and actions';
   qp.matchOnDescription = false;
   qp.sortByLabel = false;
@@ -394,7 +421,7 @@ function activate(ctx) {
   context = ctx;
   statusItem = vscode.window.createStatusBarItem('ideKit.branch', vscode.StatusBarAlignment.Left, 10000);
   statusItem.name = 'Git Branches (IDE Kit)';
-  statusItem.command = 'ideKit.branches';
+  statusItem.command = 'ideKit.branches.toggle';
   statusItem.tooltip = 'Git Branches';
   statusItem.accessibilityInformation = { label: 'IDE Kit Branches', role: 'button' };
   const watcher = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(root() || '', '.git/{HEAD,packed-refs,refs/heads/**,refs/remotes/**}'));
@@ -408,6 +435,7 @@ function activate(ctx) {
     watcher.onDidDelete(soon),
     vscode.window.onDidChangeWindowState((w) => w.focused && soon()),
     vscode.commands.registerCommand('ideKit.branches', showBranches),
+    vscode.commands.registerCommand('ideKit.branches.toggle', toggleBranches),
     vscode.commands.registerCommand('ideKit.push', pushCurrent),
   );
   updateStatus();

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.13 (unreleased)
+
+- A second click on the branch button closes the branches popup instead of opening it again.
+
 ## 0.2.12 (2026-12-21)
 
 - Diffs open in one tab that is replaced as you go from file to file, like in JetBrains IDEs. A diff tab you edited or pinned is kept. Set `ideKit.diff.singleTab` to false to open each diff in its own tab.
