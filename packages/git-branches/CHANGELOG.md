@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.13 (unreleased)
+## 0.2.13 (2026-12-22)
 
 - A second click on the branch button closes the branches popup instead of opening it again.
 

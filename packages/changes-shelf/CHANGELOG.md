@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.14 (unreleased)
+## 0.2.14 (2026-12-22)
 
 - The change bars in the gutter come back when you return to a file after editing it in a diff in another window or column. Cursor hides them while that diff is active and did not bring them back.
 
