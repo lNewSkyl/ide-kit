@@ -111,11 +111,10 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 <p align="center"><img src="docs/screenshots/git-blame.png" width="700" alt="Git blame annotations with dates and authors in the gutter"></p>
 
-- **Annotate with Git Blame** and **Close Annotations** in the line number context menu.
+- **Annotate with Git Blame** and **Close Annotations** in the line number context menu and the Command Palette.
 - **Select in Git Log** opens the commit of the current line in GitLens Commit Details (message, author, changed files) and, next to it, the diff of this file in that commit at that line. It works on private repositories without GitLens Pro. The diff opens in one tab that is replaced by the next one; set `ideKit.diff.singleTab` to `false` to open each in its own tab.
-- With the [recommended settings](#recommended-setup), the blame column looks like RubyMine:
-  - compact `date author` column;
-  - colored by commit age (setting `ideKit.ui.blameColors` of [Workbench Look](#workbench-look)).
+- The blame column shows the date and the author, like in RubyMine. The extension only changes the GitLens defaults, so your own `gitlens.blame.*` settings win.
+- The column can be colored by commit age (setting `ideKit.ui.blameColors` of [Workbench Look](#workbench-look)).
 
 ### Git Branches
 
@@ -217,6 +216,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 - Test sources are green and excluded folders grey in the explorer and tabs, like test roots in JetBrains IDEs.
 - Modified, added and deleted test files get their own colors.
+- It draws the git colors and letters of all files, so it turns off the built-in ones (`git.decorations.enabled`) by default.
 - Folders come from the `ideKit.testFolders.folders` setting: each entry has a `path` relative to the workspace root and a `kind`, `test` or `excluded`.
   - By default `spec`, `test` and `features` are test folders, and `log`, `tmp`, `coverage`, `node_modules`, `.bundle`, `public/packs*`, `public/system` and `vendor/bundle|cache` are excluded.
   - Until you set it, an existing `folder-path-color.folders` list is used instead (`custom1` = test, `custom2` = excluded).

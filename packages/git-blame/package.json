@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Git Blame",
   "description": "Annotate with Git Blame and Select in Git Log from the line number context menu, like in JetBrains IDEs. Uses GitLens.",
   "icon": "icon.png",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -23,6 +23,13 @@
   "main": "./extension.js",
   "activationEvents": [],
   "contributes": {
+    "configurationDefaults": {
+      "gitlens.blame.format": "${date|8} ${author|10}",
+      "gitlens.blame.dateFormat": "short",
+      "gitlens.blame.avatars": false,
+      "gitlens.blame.compact": false,
+      "gitlens.blame.separateLines": false
+    },
     "commands": [
       {
         "command": "ideKit.annotateBlame",
@@ -44,15 +51,15 @@
       "commandPalette": [
         {
           "command": "ideKit.annotateBlame",
-          "when": "false"
+          "when": "resource in gitlens:tabs:blameable && resource not in gitlens:tabs:annotated && !gitlens:window:annotated"
         },
         {
           "command": "ideKit.closeAnnotations",
-          "when": "false"
+          "when": "resource in gitlens:tabs:blameable && (gitlens:window:annotated || resource in gitlens:tabs:annotated)"
         },
         {
           "command": "ideKit.selectInGitLog",
-          "when": "false"
+          "when": "resource in gitlens:tabs:blameable"
         }
       ],
       "editor/lineNumber/context": [

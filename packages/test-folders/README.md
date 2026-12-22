@@ -8,6 +8,7 @@ Test sources in green and excluded folders in grey in the explorer and tabs, wit
 
 - Test sources are green and excluded folders grey in the explorer and tabs, like test roots in JetBrains IDEs.
 - Modified, added and deleted test files get their own colors.
+- It draws the git colors and letters of all files, so it turns off the built-in ones (`git.decorations.enabled`) by default.
 - Folders come from the `ideKit.testFolders.folders` setting: each entry has a `path` relative to the workspace root and a `kind`, `test` or `excluded`.
   - By default `spec`, `test` and `features` are test folders, and `log`, `tmp`, `coverage`, `node_modules`, `.bundle`, `public/packs*`, `public/system` and `vendor/bundle|cache` are excluded.
   - Until you set it, an existing `folder-path-color.folders` list is used instead (`custom1` = test, `custom2` = excluded).

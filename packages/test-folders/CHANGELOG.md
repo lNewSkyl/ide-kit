@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.6 (2026-12-22)
+
+- A changed file no longer shows its git letter twice ("M, M"): the extension turns off the built-in git decorations, which it replaces. If you set `git.decorations.enabled` to true yourself, the built-in letters are used.
+- Git colors and letters now work in every repository of the window: when the opened folder is inside a repository, in workspaces with several folders, and in nested repositories.
+
 ## 0.2.5 (2026-12-16)
 
 - The package keywords now show as tags on Open VSX.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.8 (2026-12-22)
+
+- Annotate with Git Blame, Close Annotations and Select in Git Log are in the Command Palette, and Annotate with Git Blame also works from a keyboard shortcut. Before, it only worked from the line number menu.
+- The blame column shows the date and the author, like in JetBrains IDEs, without changing any settings. Your own `gitlens.blame.*` settings still win.
+
 ## 0.2.7 (2026-12-21)
 
 - Diffs open in one tab that is replaced as you go from file to file, like in JetBrains IDEs. A diff tab you edited or pinned is kept. Set `ideKit.diff.singleTab` to false to open each diff in its own tab.

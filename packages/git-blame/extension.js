@@ -40,7 +40,11 @@ async function selectInGitLog(arg) {
 
 function activate(context) {
   context.subscriptions.push(
-    vscode.commands.registerCommand('ideKit.annotateBlame', (arg) => vscode.commands.executeCommand('gitlens.toggleFileBlame', arg && arg.uri ? arg.uri : undefined)),
+    vscode.commands.registerCommand('ideKit.annotateBlame', (arg) => {
+      const editor = vscode.window.activeTextEditor;
+      const uri = (arg && arg.uri) || (editor && editor.document.uri);
+      return uri && vscode.commands.executeCommand('gitlens.toggleFileBlame', uri);
+    }),
     vscode.commands.registerCommand('ideKit.closeAnnotations', () => vscode.commands.executeCommand('gitlens.clearFileAnnotations')),
     vscode.commands.registerCommand('ideKit.selectInGitLog', selectInGitLog),
   );

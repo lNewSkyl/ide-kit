@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Test Folders",
   "description": "Test sources in green and excluded folders in grey in the explorer and tabs, with their own VCS colors, like test roots in JetBrains IDEs.",
   "icon": "icon.png",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -25,6 +25,9 @@
     "onStartupFinished"
   ],
   "contributes": {
+    "configurationDefaults": {
+      "git.decorations.enabled": false
+    },
     "colors": [
       {
         "id": "ideKit.excludedSources",
