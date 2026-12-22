@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.14 (unreleased)
+
+- The change bars in the gutter come back when you return to a file after editing it in a diff in another window or column. Cursor hides them while that diff is active and did not bring them back.
+
 ## 0.2.13 (2026-12-21)
 
 - The Shelf menu has what the JetBrains one has: Show Diff, Show Diff in a New Window, Compare with Local, Create Patch…, Copy as Patch to Clipboard, Import Patches… and Rename…. On a whole shelf the diffs open as one multi-file diff, with every file of the shelf in it.

@@ -4,6 +4,7 @@ function activate(context) {
   require('./conflicts').activate(context);
   require('./mergeview').activate(context);
   require('./trim').activate(context);
+  require('./changebars').activate(context);
   return { conflicts: require('./conflicts') };
 }
 
