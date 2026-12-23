@@ -2,8 +2,9 @@
 const fs = require('fs');
 const path = require('path');
 
-// A name is unique in the whole Marketplace, not per publisher, and other publishers have these.
-const TAKEN = ['git-blame', 'git-branches', 'rails-i18n', 'rails-navigation', 'search-files'];
+// A name is unique in the whole Marketplace, not per publisher. Other publishers have most of these, and its search does not show every one,
+// so all of ours get a prefix there except the few that were published without it.
+const TAKEN = ['changes-shelf', 'find-in-files', 'git-blame', 'git-branches', 'rails-i18n', 'rails-icons', 'rails-navigation', 'search-files', 'slim-haml'];
 const nameOf = (name) => (TAKEN.includes(name) ? `ide-kit-${name}` : name);
 const idOf = (id) => id.replace(/^ide-kit\.(.+)$/, (_, name) => `ide-kit.${nameOf(name)}`);
 
