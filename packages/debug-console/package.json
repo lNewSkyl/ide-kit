@@ -1,9 +1,9 @@
 {
   "name": "debug-console",
-  "displayName": "IDE Kit: Debug Console Scroll",
-  "description": "Scroll to Top and Scroll to Bottom buttons in the Debug Console toolbar, so long debugger output is easy to jump through.",
+  "displayName": "IDE Kit: Evaluate Expression & Debug Console",
+  "description": "Evaluate Expression in a window of its own, as in RubyMine and IntelliJ IDEA: several lines, completion, history and a result you can open. Plus scroll buttons for the Debug Console.",
   "icon": "icon.png",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -11,19 +11,48 @@
     "url": "https://github.com/lNewSkyl/ide-kit",
     "directory": "packages/debug-console"
   },
-  "homepage": "https://github.com/lNewSkyl/ide-kit#debug-console-scroll",
+  "homepage": "https://github.com/lNewSkyl/ide-kit#evaluate-expression",
   "bugs": {
     "url": "https://github.com/lNewSkyl/ide-kit/issues"
   },
   "engines": {
-    "vscode": "^1.80.0"
+    "vscode": "^1.90.0"
   },
-  "categories": ["Debuggers", "Other"],
-  "keywords": ["debug console", "debugger", "repl", "scroll", "rdbg", "ruby", "jetbrains"],
+  "categories": [
+    "Debuggers",
+    "Other"
+  ],
+  "keywords": [
+    "evaluate expression",
+    "debugger",
+    "debug console",
+    "repl",
+    "rdbg",
+    "ruby",
+    "jetbrains",
+    "rubymine",
+    "intellij",
+    "scroll"
+  ],
   "main": "./extension.js",
   "activationEvents": [],
   "contributes": {
     "commands": [
+      {
+        "command": "ideKit.debugConsole.evaluate",
+        "title": "Evaluate Expression…",
+        "category": "IDE Kit"
+      },
+      {
+        "command": "ideKit.debugConsole.copyValue",
+        "title": "Copy Value",
+        "category": "IDE Kit"
+      },
+      {
+        "command": "ideKit.debugConsole.copyName",
+        "title": "Copy Name",
+        "category": "IDE Kit"
+      },
       {
         "command": "ideKit.debugConsole.scrollTop",
         "title": "Scroll Debug Console to Top",
@@ -38,6 +67,27 @@
       }
     ],
     "menus": {
+      "editor/context": [
+        {
+          "command": "ideKit.debugConsole.evaluate",
+          "when": "debugState == 'stopped'",
+          "group": "debug@0"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "ideKit.debugConsole.evaluate",
+          "when": "inDebugMode"
+        },
+        {
+          "command": "ideKit.debugConsole.copyValue",
+          "when": "false"
+        },
+        {
+          "command": "ideKit.debugConsole.copyName",
+          "when": "false"
+        }
+      ],
       "view/title": [
         {
           "command": "ideKit.debugConsole.scrollTop",
@@ -49,7 +99,60 @@
           "when": "view == workbench.panel.repl.view",
           "group": "navigation@2"
         }
+      ],
+      "webview/context": [
+        {
+          "command": "ideKit.debugConsole.copyValue",
+          "when": "webviewId == 'ideKit.evaluate' && webviewSection == 'value'",
+          "group": "1_copy@1"
+        },
+        {
+          "command": "ideKit.debugConsole.copyName",
+          "when": "webviewId == 'ideKit.evaluate' && webviewSection == 'value'",
+          "group": "1_copy@2"
+        }
       ]
-    }
+    },
+    "keybindings": [
+      {
+        "command": "ideKit.debugConsole.evaluate",
+        "key": "alt+f8",
+        "when": "inDebugMode"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "ideKit.evaluate",
+        "displayName": "Evaluate",
+        "selector": [
+          {
+            "filenamePattern": "ide-kit-evaluate:/Evaluate"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "colors": [
+      {
+        "id": "ideKit.evaluateNameForeground",
+        "description": "Names in the result of Evaluate Expression",
+        "defaults": {
+          "dark": "#ec8790",
+          "light": "#871f1f",
+          "highContrast": "#ffa7ae",
+          "highContrastLight": "#7a0000"
+        }
+      },
+      {
+        "id": "ideKit.evaluateButtonBackground",
+        "description": "The Evaluate button of the Evaluate window",
+        "defaults": {
+          "dark": "#568af2",
+          "light": "#3574f0",
+          "highContrast": "button.background",
+          "highContrastLight": "button.background"
+        }
+      }
+    ]
   }
 }

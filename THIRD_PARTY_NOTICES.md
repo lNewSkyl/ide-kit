@@ -38,7 +38,7 @@ The badge of the IDE Kit: Rails I18n icon uses the "translate" glyph from Google
 
 ## Shiki and its dependencies
 
-Changes & Shelf bundles [Shiki](https://github.com/shikijs/shiki) 4.6.1 into `media/shiki.js` to color code in its merge window, and ships `media/onig.wasm` from [vscode-oniguruma](https://github.com/microsoft/vscode-oniguruma) 1.7.0. `scripts/vendor-shiki.sh` rebuilds both. The bundled packages are used under the MIT License:
+Changes & Shelf and Debug Console bundle [Shiki](https://github.com/shikijs/shiki) 4.6.1 into `media/shiki.js` to color code in the merge window and in the Evaluate window, and ship `media/onig.wasm` from [vscode-oniguruma](https://github.com/microsoft/vscode-oniguruma) 1.7.0. `scripts/vendor-shiki.sh` rebuilds both. The bundled packages are used under the MIT License:
 
 - `@shikijs/core`, `@shikijs/engine-oniguruma`, `@shikijs/primitive`, `@shikijs/types` 4.6.1: Copyright (c) 2021 Pine Wu, Copyright (c) 2023 Anthony Fu
 - `@shikijs/vscode-textmate` 10.1.0 and `vscode-oniguruma` 1.7.0: Copyright (c) Microsoft Corporation

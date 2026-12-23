@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 (2026-12-24)
+
+- **Evaluate Expression**: stopped at a breakpoint, right-click or press Option+F8 to open a window like the one in RubyMine and IntelliJ IDEA. It takes several lines of code, completes them from the running program, shows the result as a tree and keeps a history.
+- Shift+Cmd+Enter in that window adds the expression to Watches.
+
 ## 0.2.3 (2026-12-16)
 
 - The package keywords now show as tags on Open VSX.

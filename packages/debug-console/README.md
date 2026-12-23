@@ -1,21 +1,42 @@
-# IDE Kit: Debug Console Scroll
+# IDE Kit: Evaluate Expression & Debug Console
 
-Scroll to Top and Scroll to Bottom buttons in the Debug Console toolbar, so long debugger output is easy to jump through.
+Evaluate Expression in a window of its own, as in RubyMine and IntelliJ IDEA: several lines, completion, history and a result you can open. Plus scroll buttons for the Debug Console.
 
 ## Features
 
-<p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/debug-console.png" width="480" alt="Debug Console with scroll to top and bottom buttons"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/evaluate-expression.png" width="640" alt="Evaluate window with two lines of Ruby and the result opened as a tree"></p>
 
-- **Scroll to Top** and **Scroll to Bottom** buttons in the Debug Console toolbar.
-- The [keymap](https://github.com/lNewSkyl/ide-kit#keymap) binds them to Cmd+Up and Cmd+Down while the Debug Console has focus.
+Stop at a breakpoint, right-click and choose **Evaluate Expression…**, or press Option+F8. A window like the one in RubyMine and IntelliJ IDEA opens with the selected code, or with the expression under the caret.
+
+- **Several lines** of code in the colors of your theme, with completion from the running program. Cmd+Enter or **Evaluate** runs them in the frame chosen in the Call Stack; the last line is the result.
+- **The result is a tree**: open hashes, lists and objects, see the whole value with **…Inspect**, copy it from the context menu.
+- **One line or many**: the arrows in the corner fold the field. Folded, Enter evaluates and the arrow at the end lists earlier expressions; Option+Up and Option+Down go through them in both forms.
+- **Shift+Cmd+Enter** adds the expression to Watches.
+- Errors show in full, with the class of the exception for Ruby.
+- Works with any debugger that can evaluate expressions. Tested with rdbg (the debug gem) and Node.js.
+- The window goes away when the program ends. In editors that cannot open a small window it opens as a tab in a window of its own.
+
+The same extension adds **Scroll to Top** and **Scroll to Bottom** buttons to the Debug Console toolbar. The [keymap](https://github.com/lNewSkyl/ide-kit#keymap) binds them to Cmd+Up and Cmd+Down while the Debug Console has focus.
+
+<p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/debug-console.png" width="480" alt="Debug Console with scroll to top and bottom buttons"></p>
 
 ## Commands
 
 | Command | ID |
 | --- | --- |
+| IDE Kit: Evaluate Expression… | `ideKit.debugConsole.evaluate` |
 | IDE Kit: Scroll Debug Console to Top | `ideKit.debugConsole.scrollTop` |
 | IDE Kit: Scroll Debug Console to Bottom | `ideKit.debugConsole.scrollBottom` |
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#debug-console-scroll), small extensions that bring JetBrains IDE habits to Cursor. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
+## Theme colors
+
+Override them under `workbench.colorCustomizations`.
+
+| Color | Description |
+| --- | --- |
+| `ideKit.evaluateNameForeground` | Names in the result of Evaluate Expression |
+| `ideKit.evaluateButtonBackground` | The Evaluate button of the Evaluate window |
+
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#evaluate-expression), small extensions that bring JetBrains IDE habits to Cursor. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

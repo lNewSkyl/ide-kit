@@ -10,7 +10,7 @@ JetBrains-style workflow in Cursor: branches popup, Changes and Shelf, blame, Se
 - [IDE Kit: Search Files](https://open-vsx.org/extension/ide-kit/search-files): A Search Files popup (Shift Shift) that previews files in one reusable tab and returns you where you started.
 - [IDE Kit: Find in Files](https://open-vsx.org/extension/ide-kit/find-in-files): A JetBrains-style Find in Files popup with live preview in one reusable tab, match case, words and regex toggles.
 - [IDE Kit: Navigation Bar](https://open-vsx.org/extension/ide-kit/navigation-bar): File path and symbol breadcrumbs in the status bar with a Navigate to popup, like the JetBrains navigation bar.
-- [IDE Kit: Debug Console Scroll](https://open-vsx.org/extension/ide-kit/debug-console): Scroll to Top and Scroll to Bottom buttons in the Debug Console toolbar, so long debugger output is easy to jump through.
+- [IDE Kit: Evaluate Expression & Debug Console](https://open-vsx.org/extension/ide-kit/debug-console): Evaluate Expression in a window of its own, as in RubyMine and IntelliJ IDEA: several lines, completion, history and a result you can open. Plus scroll buttons for the Debug Console.
 - [IDE Kit: Test Folders](https://open-vsx.org/extension/ide-kit/test-folders): Test sources in green and excluded folders in grey in the explorer and tabs, with their own VCS colors, like test roots in JetBrains IDEs.
 - [GitLens](https://open-vsx.org/extension/eamodio/gitlens): blame, history and the git log that Git Blame opens
 - [Git Graph](https://open-vsx.org/extension/mhutchie/git-graph): the git log graph that Cmd+6 opens in the keymap

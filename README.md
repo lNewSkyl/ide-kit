@@ -14,7 +14,7 @@ Built for Cursor on macOS.
 
 - [Extensions](#extensions)
   - [Changes & Shelf](#changes--shelf)
-  - [Debug Console Scroll](#debug-console-scroll)
+  - [Evaluate Expression](#evaluate-expression)
   - [Find in Files](#find-in-files)
   - [Git Blame](#git-blame)
   - [Git Branches](#git-branches)
@@ -41,7 +41,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 | Extension | ID | What it adds | For |
 | --- | --- | --- | --- |
 | [Changes & Shelf](#changes--shelf) | `ide-kit.changes-shelf` | Changes view with commit and rollback, Shelf, merge conflict flow with a JetBrains-style merge window, whitespace trim on changed lines | everyone |
-| [Debug Console Scroll](#debug-console-scroll) | `ide-kit.debug-console` | Scroll to Top / Bottom buttons in the Debug Console | everyone |
+| [Evaluate Expression](#evaluate-expression) | `ide-kit.debug-console` | The Evaluate window of JetBrains IDEs for any debugger, and Scroll to Top / Bottom buttons in the Debug Console | everyone |
 | [Find in Files](#find-in-files) | `ide-kit.find-in-files` | Find in Files popup with live preview | everyone |
 | [Git Blame](#git-blame) | `ide-kit.git-blame` | Annotate with Git Blame and Select in Git Log from the line number menu | everyone, needs GitLens |
 | [Git Branches](#git-branches) | `ide-kit.git-branches` | Branches popup in the status bar (or the title bar), Push, Update Project | everyone |
@@ -85,14 +85,25 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 - **Trailing whitespace** is trimmed on save, only on the lines you changed.
 
-### Debug Console Scroll
+### Evaluate Expression
 
 `ide-kit.debug-console`
 
-<p align="center"><img src="docs/screenshots/debug-console.png" width="480" alt="Debug Console with scroll to top and bottom buttons"></p>
+<p align="center"><img src="docs/screenshots/evaluate-expression.png" width="640" alt="Evaluate window with two lines of Ruby and the result opened as a tree"></p>
 
-- **Scroll to Top** and **Scroll to Bottom** buttons in the Debug Console toolbar.
-- The [keymap](#keymap) binds them to Cmd+Up and Cmd+Down while the Debug Console has focus.
+Stop at a breakpoint, right-click and choose **Evaluate Expression…**, or press Option+F8. A window like the one in RubyMine and IntelliJ IDEA opens with the selected code, or with the expression under the caret.
+
+- **Several lines** of code in the colors of your theme, with completion from the running program. Cmd+Enter or **Evaluate** runs them in the frame chosen in the Call Stack; the last line is the result.
+- **The result is a tree**: open hashes, lists and objects, see the whole value with **…Inspect**, copy it from the context menu.
+- **One line or many**: the arrows in the corner fold the field. Folded, Enter evaluates and the arrow at the end lists earlier expressions; Option+Up and Option+Down go through them in both forms.
+- **Shift+Cmd+Enter** adds the expression to Watches.
+- Errors show in full, with the class of the exception for Ruby.
+- Works with any debugger that can evaluate expressions. Tested with rdbg (the debug gem) and Node.js.
+- The window goes away when the program ends. In editors that cannot open a small window it opens as a tab in a window of its own.
+
+The same extension adds **Scroll to Top** and **Scroll to Bottom** buttons to the Debug Console toolbar. The [keymap](#keymap) binds them to Cmd+Up and Cmd+Down while the Debug Console has focus.
+
+<p align="center"><img src="docs/screenshots/debug-console.png" width="480" alt="Debug Console with scroll to top and bottom buttons"></p>
 
 ### Find in Files
 
@@ -268,7 +279,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 | Pack | ID | Installs |
 | --- | --- | --- |
-| IDE Kit | `ide-kit.ide-kit` | Changes & Shelf, Debug Console Scroll, Find in Files, Git Blame, Git Branches, Navigation Bar, Search Files, Test Folders, plus GitLens and Git Graph |
+| IDE Kit | `ide-kit.ide-kit` | Changes & Shelf, Evaluate Expression, Find in Files, Git Blame, Git Branches, Navigation Bar, Search Files, Test Folders, plus GitLens and Git Graph |
 | IDE Kit for Rails | `ide-kit.ide-kit-rails` | The IDE Kit pack, plus Rails File Icons, Rails I18n, Rails Navigation, Slim, Haml & js.erb, Ruby LSP and the Haml and Slim language extensions |
 
 ## Recommended setup
@@ -301,7 +312,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 | Ctrl+Cmd+Up / Cmd+Shift+T | Go to Related / Go to Test | [Rails Navigation](#rails-navigation) |
 | Cmd+K | Commit | [Changes & Shelf](#changes--shelf) |
 | Cmd+Shift+K / Cmd+T | Push / Update Project | [Git Branches](#git-branches) |
-| Cmd+Up / Cmd+Down in the Debug Console | Scroll to top / bottom | [Debug Console Scroll](#debug-console-scroll) |
+| Cmd+Up / Cmd+Down in the Debug Console | Scroll to top / bottom | [Evaluate Expression](#evaluate-expression) |
 | Cmd+2 / Cmd+3 / Cmd+4 / Cmd+5 | Changes / Debug / Terminal / side panel | |
 | Cmd+6 | Git log graph ([Git Graph](https://open-vsx.org/extension/mhutchie/git-graph); the GitLens graph needs GitLens Pro on private repositories) | |
 | Ctrl+R / Ctrl+D | Run / Debug | |

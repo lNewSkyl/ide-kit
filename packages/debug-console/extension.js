@@ -1,4 +1,5 @@
 const vscode = require('vscode');
+const evaluate = require('./evaluate');
 let busy = false;
 async function toTop() {
   await vscode.commands.executeCommand('workbench.panel.repl.view.focus');
@@ -19,6 +20,7 @@ async function toBottom() {
   }
 }
 function activate(context) {
+  evaluate.activate(context);
   context.subscriptions.push(
     vscode.commands.registerCommand('ideKit.debugConsole.scrollTop', toTop),
     vscode.commands.registerCommand('ideKit.debugConsole.scrollBottom', toBottom)

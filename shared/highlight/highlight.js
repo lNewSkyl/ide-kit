@@ -182,8 +182,10 @@ function currentTheme() {
 async function scopeFor(uri) {
   let lang = null;
   try { lang = (await vscode.workspace.openTextDocument(uri)).languageId; } catch {}
-  return lang ? index().byLang.get(lang) || null : null;
+  return lang ? scopeOf(lang) : null;
 }
+
+const scopeOf = (lang) => index().byLang.get(lang) || null;
 
 async function tokenize(text, scope) {
   const lines = text.split(/\r?\n/);
@@ -213,4 +215,4 @@ function activate(ctx) {
   }), vscode.extensions.onDidChange(reset));
 }
 
-module.exports = { activate, tokenize, scopeFor, currentTheme };
+module.exports = { activate, tokenize, scopeFor, scopeOf, currentTheme };

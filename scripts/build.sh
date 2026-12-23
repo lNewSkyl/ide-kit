@@ -11,6 +11,12 @@ for dir in packages/*/; do
   mkdir -p "$stage/extension"
   rsync -a "$dir" "$stage/extension/"
   [ -f "$dir/extension.js" ] && cp shared/*.js "$stage/extension/"
+  # Colors for code in a webview, only where one shows code: it is over half a megabyte.
+  if grep -qs "require('./highlight')" "$dir"*.js; then
+    mkdir -p "$stage/extension/media"
+    cp shared/highlight/highlight.js "$stage/extension/"
+    cp shared/highlight/shiki.js shared/highlight/onig.wasm "$stage/extension/media/"
+  fi
   # With an extension of its own: a file without one has no content type in the package.
   cp LICENSE "$stage/extension/LICENSE.txt"
   cp THIRD_PARTY_NOTICES.md "$stage/extension/"
