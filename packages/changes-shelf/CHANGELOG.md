@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.16 (2026-12-23)
+
+- When a commit fails, for example because of a hook, the files are no longer left staged, so the change bars in the gutter stay. What you had staged yourself is kept.
+- A commit of a file with brackets in its name, like `[id].tsx`, no longer takes other files that fit the name as a pattern.
+
 ## 0.2.15 (2026-12-23)
 
 - Checkboxes fit dark themes: an empty one is dark, a ticked one has the color of the buttons. It was the other way round.

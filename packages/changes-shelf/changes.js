@@ -235,16 +235,25 @@ async function commit({ message, amend, push }) {
   if (!list.length && !amend && op !== 'merge') { vscode.window.showWarningMessage('Select files to commit.'); return false; }
   if (!message.trim()) { vscode.window.showWarningMessage('Enter a commit message.'); return false; }
   const paths = [...new Set(list.flatMap((f) => (f.oldPath ? [f.oldPath, f.path] : [f.path])))];
+  // Without this git reads a name like [id].tsx as a pattern and takes i.tsx too.
+  const literal = (list) => list.map((p) => `:(literal)${p}`);
   const msgFile = path.join(os.tmpdir(), `rm-commit-${process.pid}-${Date.now()}.txt`);
   fs.writeFileSync(msgFile, message);
+  const tip = async () => (await git(['rev-parse', '--verify', '-q', 'HEAD'], { allowFail: true })).stdout.trim();
+  const before = await tip();
+  const staged = (await git(['write-tree'], { allowFail: true })).stdout.trim();
   try {
     await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: amend ? 'Amending commit' : 'Committing' }, async () => {
       const addPaths = list.filter((f) => !(f.status === 'D' && f.code[0] === 'D')).map((f) => f.path);
-      if (addPaths.length) await git(['add', '-A', '--', ...addPaths]);
+      if (addPaths.length) await git(['add', '-A', '--', ...literal(addPaths)]);
       if (op === 'merge') await git(['commit', '--cleanup=strip', '-F', msgFile]);
-      else await git(['commit', '--cleanup=strip', ...(amend ? ['--amend'] : []), '-F', msgFile, '--only', '--', ...paths]);
+      else await git(['commit', '--cleanup=strip', ...(amend ? ['--amend'] : []), '-F', msgFile, '--only', '--', ...literal(paths)]);
     });
   } catch (e) {
+    // The files were staged for this commit only: without it, what was staged before comes back.
+    if (staged && paths.length && (await tip()) === before) await git(['reset', '-q', staged, '--', ...literal(paths)], { allowFail: true });
+    await refreshScm();
+    await reload();
     vscode.window.showErrorMessage(`Commit failed: ${e.message.split('\n').slice(0, 8).join(' ')}`);
     return false;
   } finally {
