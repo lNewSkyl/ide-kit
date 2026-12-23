@@ -11,7 +11,9 @@ for dir in packages/*/; do
   mkdir -p "$stage/extension"
   rsync -a "$dir" "$stage/extension/"
   [ -f "$dir/extension.js" ] && cp shared/*.js "$stage/extension/"
-  cp LICENSE THIRD_PARTY_NOTICES.md "$stage/extension/"
+  # With an extension of its own: a file without one has no content type in the package.
+  cp LICENSE "$stage/extension/LICENSE.txt"
+  cp THIRD_PARTY_NOTICES.md "$stage/extension/"
   [ -f "$dir/icon.png" ] || cp logo/icon.png "$stage/extension/icon.png"
   [ -f "$dir/icon-theme.base.json" ] && cp "$dir/icon-theme.base.json" "$stage/extension/ide-kit-icon-theme.json"
   node "$ROOT/scripts/manifest.js" "$stage/extension/package.json" "$stage"
