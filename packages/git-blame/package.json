@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Git Blame",
   "description": "Annotate with Git Blame and Select in Git Log from the line number context menu, like in JetBrains IDEs. Uses GitLens.",
   "icon": "icon.png",
-  "version": "0.2.8",
+  "version": "0.3.0",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -51,11 +51,11 @@
       "commandPalette": [
         {
           "command": "ideKit.annotateBlame",
-          "when": "resource in gitlens:tabs:blameable && resource not in gitlens:tabs:annotated && !gitlens:window:annotated"
+          "when": "resource in gitlens:tabs:blameable && resource not in gitlens:tabs:annotated && resource not in ideKit.blame.annotated && !gitlens:window:annotated"
         },
         {
           "command": "ideKit.closeAnnotations",
-          "when": "resource in gitlens:tabs:blameable && (gitlens:window:annotated || resource in gitlens:tabs:annotated)"
+          "when": "resource in gitlens:tabs:blameable && (gitlens:window:annotated || resource in gitlens:tabs:annotated || resource in ideKit.blame.annotated)"
         },
         {
           "command": "ideKit.selectInGitLog",
@@ -65,12 +65,12 @@
       "editor/lineNumber/context": [
         {
           "command": "ideKit.annotateBlame",
-          "when": "resource in gitlens:tabs:blameable && resource not in gitlens:tabs:annotated && !gitlens:window:annotated",
+          "when": "resource in gitlens:tabs:blameable && resource not in gitlens:tabs:annotated && resource not in ideKit.blame.annotated && !gitlens:window:annotated",
           "group": "0_idekit@1"
         },
         {
           "command": "ideKit.closeAnnotations",
-          "when": "resource in gitlens:tabs:blameable && (gitlens:window:annotated || resource in gitlens:tabs:annotated)",
+          "when": "resource in gitlens:tabs:blameable && (gitlens:window:annotated || resource in gitlens:tabs:annotated || resource in ideKit.blame.annotated)",
           "group": "0_idekit@1"
         },
         {

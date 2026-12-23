@@ -285,7 +285,7 @@ function render(editor) {
     hide.push(range);
     fold.push({
       range,
-      renderOptions: { before: { contentText: display(found.value), color: '#878e9b', backgroundColor: '#313741', textDecoration: 'none; border-radius: 3px; padding: 0 2px;' } },
+      renderOptions: { before: { contentText: display(found.value), color: '#878e9b', backgroundColor: '#313741', textDecoration: 'none; border-radius: 3px; padding: 0 2px;' }, light: { before: { color: '#6c707e', backgroundColor: '#ebecf0' } } },
     });
   }
   editor.setDecorations(hideType, hide);

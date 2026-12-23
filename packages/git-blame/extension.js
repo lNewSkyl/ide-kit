@@ -1,4 +1,5 @@
 const vscode = require('vscode');
+const annotate = require('./annotate');
 
 async function selectInGitLog(arg) {
   const path = require('path');
@@ -38,14 +39,31 @@ async function selectInGitLog(arg) {
   await require('./difftab').open(left, right, `${path.basename(file)} (${sha.slice(0, 7)})`, { selection: new vscode.Range(at, 0, at, 0), preview: true });
 }
 
+async function toggle(arg) {
+  const active = vscode.window.activeTextEditor;
+  const uri = (arg && arg.uri) || (active && active.document.uri);
+  if (!uri) return;
+  const editor = [active, ...vscode.window.visibleTextEditors].find((e) => e && e.document.uri.toString() === uri.toString());
+  if (editor && (await annotate.close(editor.document))) return;
+  if (!editor || uri.scheme !== 'file' || annotate.gitlensDraws()) {
+    await vscode.commands.executeCommand('gitlens.toggleFileBlame', uri);
+    return;
+  }
+  try {
+    await annotate.open(editor);
+  } catch (e) {
+    vscode.window.showWarningMessage(`Git blame failed: ${e.message}`);
+  }
+}
+
 function activate(context) {
+  annotate.activate(context);
   context.subscriptions.push(
-    vscode.commands.registerCommand('ideKit.annotateBlame', (arg) => {
+    vscode.commands.registerCommand('ideKit.annotateBlame', toggle),
+    vscode.commands.registerCommand('ideKit.closeAnnotations', async () => {
       const editor = vscode.window.activeTextEditor;
-      const uri = (arg && arg.uri) || (editor && editor.document.uri);
-      return uri && vscode.commands.executeCommand('gitlens.toggleFileBlame', uri);
+      if (!editor || !(await annotate.close(editor.document))) await vscode.commands.executeCommand('gitlens.clearFileAnnotations');
     }),
-    vscode.commands.registerCommand('ideKit.closeAnnotations', () => vscode.commands.executeCommand('gitlens.clearFileAnnotations')),
     vscode.commands.registerCommand('ideKit.selectInGitLog', selectInGitLog),
   );
 }

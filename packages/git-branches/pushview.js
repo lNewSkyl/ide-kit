@@ -5,7 +5,8 @@ const icons = require('./icontheme');
 const { isTestPath } = require('./testpath');
 
 const EMPTY_TREE = '4b825dc642cb6eb9a060e54bf8d69288fbee4904';
-const COLOR = { M: '#80CBC4', A: '#C3E887', D: '#F77669', R: '#80CBC4', C: '#80CBC4', T: '#80CBC4' };
+/** Colors of the file names, defined in the styles below: light themes bring their own. */
+const COLOR = { M: 'var(--git-M)', A: 'var(--git-A)', D: 'var(--git-D)', R: 'var(--git-R)', C: 'var(--git-C)', T: 'var(--git-T)' };
 
 let panel = null;
 let state = null;
@@ -116,6 +117,8 @@ body{display:flex;flex-direction:column;font-family:var(--vscode-font-family);fo
 .row.test{background:#293a24}
 .row:hover{background:var(--vscode-list-hoverBackground)}
 .row.test:hover{background:#304529}
+:where(body.vscode-light) .row.test{background:#effae7}
+:where(body.vscode-light) .row.test:hover{background:#e3f2d8}
 .row.sel{background:var(--vscode-list-inactiveSelectionBackground)}
 .pane:focus .row.sel{background:var(--vscode-list-activeSelectionBackground);color:var(--vscode-list-activeSelectionForeground)}
 .tw{width:16px;flex:none;font-family:codicon;font-size:14px;text-align:center;color:var(--vscode-icon-foreground)}
@@ -129,7 +132,10 @@ body{display:flex;flex-direction:column;font-family:var(--vscode-font-family);fo
 #warn{display:none;padding:6px 12px;color:var(--vscode-editorWarning-foreground,#e5c07b);border-bottom:1px solid var(--vscode-panel-border,#3c3f41)}
 #bar{flex:none;display:flex;align-items:center;gap:10px;padding:10px 14px}
 #bar label{display:flex;align-items:center;gap:5px;cursor:pointer;color:var(--vscode-descriptionForeground)}
-input[type=checkbox]{margin:0;width:13px;height:13px;accent-color:var(--vscode-checkbox-selectBackground,#3574f0)}
+input[type=checkbox]{margin:0;width:13px;height:13px;accent-color:var(--vscode-button-background,#3574f0)}
+body.vscode-dark,body.vscode-high-contrast:not(.vscode-high-contrast-light){color-scheme:dark}
+body{--git-M:#80CBC4;--git-A:#C3E887;--git-D:#F77669;--git-R:#80CBC4;--git-C:#80CBC4;--git-T:#80CBC4}
+body.vscode-light,body.vscode-high-contrast-light{--git-M:var(--vscode-gitDecoration-modifiedResourceForeground);--git-A:var(--vscode-gitDecoration-addedResourceForeground);--git-D:var(--vscode-gitDecoration-deletedResourceForeground);--git-R:var(--vscode-gitDecoration-renamedResourceForeground);--git-C:var(--vscode-gitDecoration-modifiedResourceForeground);--git-T:var(--vscode-gitDecoration-modifiedResourceForeground)}
 .sp{flex:1}
 button{font-family:inherit;font-size:inherit;padding:4px 16px;border-radius:3px;border:1px solid var(--vscode-button-border,transparent);cursor:pointer;white-space:nowrap}
 .secondary{color:var(--vscode-button-secondaryForeground);background:var(--vscode-button-secondaryBackground)}

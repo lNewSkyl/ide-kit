@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.14 (2026-12-23)
+
+- The Push window fits light themes: file names take their colors from the theme, test files have a light green background. Its checkbox fits dark ones.
+
 ## 0.2.13 (2026-12-22)
 
 - A second click on the branch button closes the branches popup instead of opening it again.

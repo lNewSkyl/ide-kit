@@ -277,6 +277,8 @@
   "test.js": "testjs",
   "text.erb": "erb",
   "text.haml": "haml",
+  "tf": "terraform",
+  "tfvars": "terraform",
   "tgz": "archive",
   "tmpl": "goTemplate",
   "toml": "toml",
@@ -901,6 +903,9 @@
   },
   "template": {
    "iconPath": "./icons/template.svg"
+  },
+  "terraform": {
+   "iconPath": "./icons/terraform.svg"
   },
   "testjs": {
    "iconPath": "./icons/testjs.svg"

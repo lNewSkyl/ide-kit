@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 (2026-12-23)
+
+- The blame column is as wide as the longest name in the file, with no gap before the code, and shows last names, like in JetBrains IDEs. Lines you have not committed stay empty, and the column keeps up while you type.
+- Point at a date to see the commit message and open the commit.
+- GitLens still draws the column if you turned on its colors by age or avatars, or wrote your own `gitlens.blame.format`.
+
 ## 0.2.8 (2026-12-22)
 
 - Annotate with Git Blame, Close Annotations and Select in Git Log are in the Command Palette, and Annotate with Git Blame also works from a keyboard shortcut. Before, it only worked from the line number menu.

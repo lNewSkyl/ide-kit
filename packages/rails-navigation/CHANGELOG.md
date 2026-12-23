@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.9 (2026-12-23)
+
+- Cmd+click on a class, constant, method or scope where it is declared always shows its usages, also while Ruby LSP is still starting or finds none. Workbench Look is no longer needed for it.
+- The list of usages opens in VS Code and Devin Desktop too. There nothing used to happen.
+- Find Usages works on constants assigned in a class and on methods declared with `private def`.
+
 ## 0.2.8 (2026-12-17)
 
 - Find Usages and Cmd+click find ripgrep on any platform, not only on Apple silicon.

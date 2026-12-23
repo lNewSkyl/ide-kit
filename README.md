@@ -113,7 +113,8 @@ Every extension works on its own: install only the ones you want. A few of them 
 
 - **Annotate with Git Blame** and **Close Annotations** in the line number context menu and the Command Palette.
 - **Select in Git Log** opens the commit of the current line in GitLens Commit Details (message, author, changed files) and, next to it, the diff of this file in that commit at that line. It works on private repositories without GitLens Pro. The diff opens in one tab that is replaced by the next one; set `ideKit.diff.singleTab` to `false` to open each in its own tab.
-- The blame column shows the date and the author, like in RubyMine. The extension only changes the GitLens defaults, so your own `gitlens.blame.*` settings win.
+- The blame column shows the date and the last name of the author, like in RubyMine, and is no wider than the names in the file need. Point at a date to see the commit message.
+- GitLens draws the column instead if you turned on its colors by age or avatars, or wrote your own `gitlens.blame.format`.
 - The column can be colored by commit age (setting `ideKit.ui.blameColors` of [Workbench Look](#workbench-look)).
 
 ### Git Branches
@@ -177,7 +178,7 @@ Every extension works on its own: install only the ones you want. A few of them 
   - Relations (`has_many :authors, class_name: 'User'`, `through:`, `source:`) jump to the model class.
   - Constants resolve to the class in the Rails autoload path.
   - It also handles methods, columns, partials, FactoryBot factories and traits, i18n keys and gem methods.
-  - Cmd+click on a declaration shows its usages (needs [Workbench Look](#workbench-look)).
+  - Cmd+click on a declaration shows its usages: in the editor's own references view, or in the Find Usages popup with [Workbench Look](#workbench-look).
 - **Choose Declaration popup.** When a method has several definitions, the one on the receiver's model wins: `Order.paid(...).recent`, `orders.paid`, `current_user.admin?`. Otherwise a RubyMine-style list opens.
 - **Find Usages** (Alt+F7).
   - Results are grouped by file, line and code, with test files highlighted in green and listed after the app code.

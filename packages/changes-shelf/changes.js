@@ -11,7 +11,8 @@ const icons = require('./icontheme');
 
 const EMPTY = 'rmchanges-empty';
 const LABEL = { M: 'modified', A: 'added', D: 'deleted', R: 'renamed', '?': 'unversioned', C: 'conflict' };
-const COLOR = { M: '#80CBC4', A: '#C3E887', D: '#F77669', R: '#80CBC4', '?': '#F77669', C: '#FFCB6B', S: '#FFCB6B' };
+/** Colors of the file names, defined in the styles below: light themes bring their own. */
+const COLOR = { M: 'var(--git-M)', A: 'var(--git-A)', D: 'var(--git-D)', R: 'var(--git-R)', '?': 'var(--git-U)', C: 'var(--git-C)', S: 'var(--git-S)' };
 
 let context;
 let panel;
@@ -295,11 +296,16 @@ body{display:flex;flex-direction:column;font-family:var(--vscode-font-family);fo
 .row.test{background:#293a24}
 .row:hover{background:var(--vscode-list-hoverBackground)}
 .row.test:hover{background:#304529}
+:where(body.vscode-light) .row.test{background:#effae7}
+:where(body.vscode-light) .row.test:hover{background:#e3f2d8}
 .row.sel{background:var(--vscode-list-inactiveSelectionBackground)}
 #tree:focus .row.sel{background:var(--vscode-list-activeSelectionBackground);color:var(--vscode-list-activeSelectionForeground)}
 #tree:focus .row.focus{outline:1px solid var(--vscode-list-focusOutline);outline-offset:-1px}
 .tw{width:16px;flex:none;font-family:codicon;font-size:14px;text-align:center;color:var(--vscode-icon-foreground)}
-input[type=checkbox]{margin:0 5px 0 1px;flex:none;width:13px;height:13px;accent-color:var(--vscode-checkbox-selectBackground,#3574f0)}
+input[type=checkbox]{margin:0 5px 0 1px;flex:none;width:13px;height:13px;accent-color:var(--vscode-button-background,#3574f0)}
+body.vscode-dark,body.vscode-high-contrast:not(.vscode-high-contrast-light){color-scheme:dark}
+body{--git-M:#80CBC4;--git-A:#C3E887;--git-D:#F77669;--git-R:#80CBC4;--git-U:#F77669;--git-C:#FFCB6B;--git-S:#FFCB6B}
+body.vscode-light,body.vscode-high-contrast-light{--git-M:var(--vscode-gitDecoration-modifiedResourceForeground);--git-A:var(--vscode-gitDecoration-addedResourceForeground);--git-D:var(--vscode-gitDecoration-deletedResourceForeground);--git-R:var(--vscode-gitDecoration-renamedResourceForeground);--git-U:var(--vscode-gitDecoration-untrackedResourceForeground);--git-C:var(--vscode-gitDecoration-conflictingResourceForeground);--git-S:var(--vscode-gitDecoration-conflictingResourceForeground)}
 .ic{width:16px;height:16px;flex:none;margin-right:5px;background-size:16px 16px;background-repeat:no-repeat;background-position:center}
 .name{overflow:hidden;text-overflow:ellipsis}
 .desc{margin-left:6px;color:var(--vscode-descriptionForeground);overflow:hidden;text-overflow:ellipsis;font-size:.95em}

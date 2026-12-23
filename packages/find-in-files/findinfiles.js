@@ -88,7 +88,6 @@ function toItem(root, r) {
     highlights: { label: [[start, Math.min(label.length, start + r.len)]] },
     result: r,
     uri: vscode.Uri.file(path.join(root, r.file)),
-    tooltip: r.file,
   };
 }
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6 (2026-12-23)
+
+- Results show up in VS Code and Devin Desktop too. There the list used to stay empty.
+
 ## 0.2.5 (2026-12-16)
 
 - The package keywords now show as tags on Open VSX.

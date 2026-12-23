@@ -10,7 +10,8 @@ Annotate with Git Blame and Select in Git Log from the line number context menu,
 
 - **Annotate with Git Blame** and **Close Annotations** in the line number context menu and the Command Palette.
 - **Select in Git Log** opens the commit of the current line in GitLens Commit Details (message, author, changed files) and, next to it, the diff of this file in that commit at that line. It works on private repositories without GitLens Pro. The diff opens in one tab that is replaced by the next one; set `ideKit.diff.singleTab` to `false` to open each in its own tab.
-- The blame column shows the date and the author, like in RubyMine. The extension only changes the GitLens defaults, so your own `gitlens.blame.*` settings win.
+- The blame column shows the date and the last name of the author, like in RubyMine, and is no wider than the names in the file need. Point at a date to see the commit message.
+- GitLens draws the column instead if you turned on its colors by age or avatars, or wrote your own `gitlens.blame.format`.
 - The column can be colored by commit age (setting `ideKit.ui.blameColors` of [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look)).
 
 ## Commands

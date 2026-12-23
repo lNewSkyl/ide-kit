@@ -49,7 +49,9 @@ function rg(root, pattern, paths = ['.']) {
 
 function namespaceAt(doc, line) {
   const chain = [];
-  let indent = Infinity;
+  // Only what encloses the line: a class that ended above it has the same indent.
+  const own = doc.lineAt(line).text;
+  let indent = /^\s*(?:class|module)\s/.test(own) ? Infinity : /^\s*/.exec(own)[0].length;
   for (let i = line; i >= 0; i -= 1) {
     const m = /^(\s*)(?:class|module)\s+([A-Z][\w:]*)/.exec(doc.lineAt(i).text);
     if (m && m[1].length < indent) {
@@ -69,6 +71,8 @@ function symbolAt(doc, pos) {
   const before = text.slice(0, range.start.character);
   if (/^[A-Z]/.test(name)) {
     const decl = /^\s*(?:class|module)\s+([A-Z][\w:]*)$/.exec(before + name);
+    const assigned = /^\s*$/.test(before) && /^\s*=(?![=~>])/.test(text.slice(range.end.character));
+    if (assigned) return { kind: 'const', name, chain: [...namespaceAt(doc, pos.line), name], range, decl: true, file: doc.uri.fsPath };
     let chain;
     if (decl) {
       chain = namespaceAt(doc, pos.line);
@@ -78,7 +82,7 @@ function symbolAt(doc, pos) {
     }
     return { kind: 'const', name, chain, range, decl: !!decl };
   }
-  const def = /^\s*def\s+(self\.)?$/.exec(before);
+  const def = /^\s*(?:\w+\s+)?def\s+(self\.)?$/.exec(before);
   const dsl = /^\s*(scope|alias_method|alias_attribute|define_method|enum)\s*\(?\s*:$/.exec(before) || /^\s*(attr_reader|attr_writer|attr_accessor|delegate|store_accessor|attribute)\s*\(?\s*(?::\w+[?!]?\s*,\s*)*:$/.exec(before);
   const decl = !!def || !!dsl;
   const sym = { kind: 'method', name, range, decl };
@@ -94,7 +98,8 @@ function symbolAt(doc, pos) {
 function constOk(hit, sym) {
   if (/^\s*(?:class|module)\s+$/.test(hit.before.replace(/(?:[A-Z]\w*::)*$/, ''))) return false;
   const q = /((?:[A-Z]\w*::)*)$/.exec(hit.before)[1].split('::').filter(Boolean);
-  if (!q.length) return true;
+  // The short form of a constant that is assigned in a class works only inside it.
+  if (!q.length) return !sym.file || hit.file === sym.file;
   const want = [...q, sym.name];
   const chain = sym.chain;
   if (want.length > chain.length) return false;
@@ -136,7 +141,7 @@ async function find(root, sym, file, doc) {
   return hits.filter((h) => ownerOk(h, sym, mentions, own));
 }
 
-const DECL = /^\s*(?:def\s+(?:self\.)?|(?:scope|alias_method|alias_attribute|define_method|attr_reader|attr_writer|attr_accessor|delegate|store_accessor|attribute)\s*\(?\s*(?::\w+[?!]?\s*,\s*)*:)$/;
+const DECL = /^\s*(?:(?:\w+\s+)?def\s+(?:self\.)?|(?:scope|alias_method|alias_attribute|define_method|attr_reader|attr_writer|attr_accessor|delegate|store_accessor|attribute)\s*\(?\s*(?::\w+[?!]?\s*,\s*)*:)$/;
 const described = new Map();
 
 function describedClass(file) {
@@ -201,7 +206,7 @@ const highlight = vscode.window.createTextEditorDecorationType({
 
 function header(doc, sym, rel) {
   if (sym.kind === 'const') {
-    const kind = sym.decl ? (/^\s*module\b/.test(doc.lineAt(sym.range.start.line).text) ? 'Module' : 'Class') : 'Class';
+    const kind = sym.file ? 'Constant' : sym.decl ? (/^\s*module\b/.test(doc.lineAt(sym.range.start.line).text) ? 'Module' : 'Class') : 'Class';
     return `${kind} ${sym.chain.join('::')}`;
   }
   if (!sym.decl) return `Method ${sym.name}`;
@@ -224,7 +229,6 @@ function usageItems(hits, root, len) {
       iconPath: vscode.ThemeIcon.File,
       resourceUri: vscode.Uri.file(h.file),
       highlights: { description: [[start, Math.min(text.length, start + len)]] },
-      tooltip: rel(h.file),
       hit: h,
     };
   });
@@ -466,8 +470,23 @@ async function cmdClick() {
   pick(`Choose Declaration of ${name}   ${hits.length} results`, usageItems(hits, root, name.length), 0, back);
 }
 
+/** Usages for the editor's own "Go to References", which it also runs on Cmd+click on a declaration. */
+async function provideReferences(doc, pos, { includeDeclaration } = {}, token) {
+  const folder = vscode.workspace.getWorkspaceFolder(doc.uri);
+  const sym = folder && symbolAt(doc, pos);
+  // Any other lower case word may be a local variable: a text search would find strangers.
+  if (!sym || (!sym.decl && sym.kind !== 'const')) return null;
+  const hits = await find(folder.uri.fsPath, sym, doc.uri.fsPath, doc);
+  if (token && token.isCancellationRequested) return null;
+  const here = (h) => sym.decl && h.file === doc.uri.fsPath && h.line === sym.range.start.line && h.col === sym.range.start.character;
+  const found = hits.filter((h) => !here(h)).slice(0, LIMIT)
+    .map((h) => new vscode.Location(vscode.Uri.file(h.file), new vscode.Range(h.line, h.col, h.line, h.col + sym.name.length)));
+  return includeDeclaration && sym.decl ? [new vscode.Location(doc.uri, sym.range), ...found] : found;
+}
+
 function activate(context) {
   context.subscriptions.push(
+    vscode.languages.registerReferenceProvider({ language: 'ruby', scheme: 'file' }, { provideReferences }),
     highlight,
     vscode.commands.registerCommand('ideKit.usages', showUsages),
     vscode.commands.registerCommand('ideKit.cmdClick', cmdClick),

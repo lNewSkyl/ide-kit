@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.15 (2026-12-23)
+
+- Checkboxes fit dark themes: an empty one is dark, a ticked one has the color of the buttons. It was the other way round.
+- In light themes the names of changed files take their colors from the theme, and test files have a light green background instead of a dark one.
+
 ## 0.2.14 (2026-12-22)
 
 - The change bars in the gutter come back when you return to a file after editing it in a diff in another window or column. Cursor hides them while that diff is active and did not bring them back.

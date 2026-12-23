@@ -13,7 +13,7 @@ Rails-aware Cmd+click, Find Usages limited to the right model, Choose Declaratio
   - Relations (`has_many :authors, class_name: 'User'`, `through:`, `source:`) jump to the model class.
   - Constants resolve to the class in the Rails autoload path.
   - It also handles methods, columns, partials, FactoryBot factories and traits, i18n keys and gem methods.
-  - Cmd+click on a declaration shows its usages (needs [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look)).
+  - Cmd+click on a declaration shows its usages: in the editor's own references view, or in the Find Usages popup with [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look).
 - **Choose Declaration popup.** When a method has several definitions, the one on the receiver's model wins: `Order.paid(...).recent`, `orders.paid`, `current_user.admin?`. Otherwise a RubyMine-style list opens.
 - **Find Usages** (Alt+F7).
   - Results are grouped by file, line and code, with test files highlighted in green and listed after the app code.
