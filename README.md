@@ -340,7 +340,7 @@ Every package has its own version and `CHANGELOG.md`. To release one:
 1. Bump `version` in `packages/<package>/package.json` and add a `## <version> (<date>)` entry to its `CHANGELOG.md`.
 2. Commit, then tag and push: `git tag -a rails-navigation-v0.2.5 -m "rails-navigation 0.2.5" && git push origin main rails-navigation-v0.2.5`. GitHub starts no workflow for a push of more than three tags, so push at most three at a time.
 
-The tag starts the [Release workflow](.github/workflows/release.yml). It checks that the tag matches the version, builds the `.vsix`, attaches it to a GitHub release with the changelog entry as notes, and publishes it to Open VSX through [trusted publishing](https://github.com/eclipse/openvsx/wiki/Trusted-Publishing), without an access token. Release a pack after the extensions it lists.
+The tag starts the [Release workflow](.github/workflows/release.yml). It checks that the tag matches the version, builds the `.vsix`, attaches it to a GitHub release with the changelog entry as notes, and publishes it to Open VSX through [trusted publishing](https://github.com/eclipse/openvsx/wiki/Trusted-Publishing), without an access token, and to the VS Code Marketplace the same way, except Workbench Look, which changes the files of Cursor. Release a pack after the extensions it lists.
 
 The workflow can also be started by hand from the Actions tab for a package whose tag already exists, with or without publishing to Open VSX.
 

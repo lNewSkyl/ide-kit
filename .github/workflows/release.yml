@@ -10,11 +10,12 @@ on:
         description: Package folder name in packages/, released at the version in its package.json (the tag must already exist)
         required: true
         type: string
-      publish:
-        description: Also publish to Open VSX
+      target:
+        description: Where to release it
         required: true
-        type: boolean
-        default: true
+        type: choice
+        options: [all, github, open-vsx, vs-marketplace]
+        default: all
 
 concurrency:
   group: release-${{ github.ref_name }}-${{ inputs.package }}
@@ -51,6 +52,7 @@ jobs:
 
   github-release:
     needs: build
+    if: github.event_name == 'push' || contains(fromJSON('["all", "github"]'), inputs.target)
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -75,7 +77,7 @@ jobs:
 
   open-vsx:
     needs: build
-    if: github.event_name == 'push' || inputs.publish
+    if: github.event_name == 'push' || contains(fromJSON('["all", "open-vsx"]'), inputs.target)
     runs-on: ubuntu-latest
     environment: open-vsx
     permissions:
@@ -92,3 +94,23 @@ jobs:
       - env:
           VSIX: ${{ needs.build.outputs.vsix }}
         run: npx --yes ovsx@1.5.0 publish "$VSIX" --trusted-publishing
+
+  vs-marketplace:
+    needs: build
+    # Workbench Look changes the files of Cursor, so it has no place in the store of VS Code.
+    if: needs.build.outputs.name != 'workbench-look' && (github.event_name == 'push' || contains(fromJSON('["all", "vs-marketplace"]'), inputs.target))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: vsix
+          path: dist
+      - env:
+          VSIX: ${{ needs.build.outputs.vsix }}
+        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --packagePath "$VSIX"
