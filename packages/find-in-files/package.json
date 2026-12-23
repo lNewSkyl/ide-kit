@@ -19,7 +19,7 @@
     "vscode": "^1.80.0"
   },
   "categories": ["Other"],
-  "keywords": ["search", "find in files", "replace", "grep", "ripgrep", "jetbrains", "rubymine"],
+  "keywords": ["search", "find in files", "jetbrains", "rubymine"],
   "main": "./extension.js",
   "activationEvents": [],
   "contributes": {
