@@ -49,6 +49,12 @@ jobs:
           name: vsix
           path: ${{ steps.info.outputs.vsix }}
           if-no-files-found: error
+      - if: steps.info.outputs.name != 'workbench-look'
+        uses: actions/upload-artifact@v4
+        with:
+          name: vsix-vscode
+          path: dist/vscode/ide-kit.${{ steps.info.outputs.name }}-${{ steps.info.outputs.version }}.vsix
+          if-no-files-found: error
 
   github-release:
     needs: build
@@ -97,7 +103,6 @@ jobs:
 
   vs-marketplace:
     needs: build
-    # Workbench Look changes the files of Cursor, so it has no place in the store of VS Code.
     if: needs.build.outputs.name != 'workbench-look' && (github.event_name == 'push' || contains(fromJSON('["all", "vs-marketplace"]'), inputs.target))
     runs-on: ubuntu-latest
     permissions:
@@ -109,7 +114,7 @@ jobs:
           node-version: 22
       - uses: actions/download-artifact@v4
         with:
-          name: vsix
+          name: vsix-vscode
           path: dist
       - env:
           VSIX: ${{ needs.build.outputs.vsix }}

@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 ROOT=$(pwd)
 node scripts/readmes.js
 rm -rf dist
-mkdir -p dist/stage
+mkdir -p dist/stage dist/vscode
 for dir in packages/*/; do
   name=$(basename "$dir")
   stage="dist/stage/$name"
@@ -20,5 +20,10 @@ for dir in packages/*/; do
   file=$(node -p "const p=require('$ROOT/$dir/package.json'); p.publisher+'.'+p.name+'-'+p.version+'.vsix'")
   (cd "$stage" && zip -qrX -D "$ROOT/dist/$file" extension.vsixmanifest '[Content_Types].xml' extension)
   echo "Built dist/$file"
+  # Workbench Look changes the files of Cursor, so it has no place in the store of VS Code.
+  [ "$name" = workbench-look ] && continue
+  node "$ROOT/scripts/vscode.js" "$stage/extension"
+  node "$ROOT/scripts/manifest.js" "$stage/extension/package.json" "$stage"
+  (cd "$stage" && zip -qrX -D "$ROOT/dist/vscode/$file" extension.vsixmanifest '[Content_Types].xml' extension)
 done
 rm -rf dist/stage
