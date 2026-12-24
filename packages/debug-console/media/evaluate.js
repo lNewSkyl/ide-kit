@@ -98,13 +98,18 @@ function fold(value) {
   folded = value;
   document.body.classList.toggle('folded', folded);
   $('caption').textContent = folded ? 'Expression:' : 'Code fragment:';
-  $('hint').textContent = folded ? HINTS.folded : HINTS.wide;
+  $('hint').textContent = $('hint').title = folded ? HINTS.folded : HINTS.wide;
   const name = folded ? 'Expand' : 'Collapse';
   Object.assign($('fold'), { innerHTML: svg(folded ? ICONS.grow : ICONS.shrink), title: `${name} the field` });
   $('fold').setAttribute('aria-label', `${name} the field`);
   code.value = folded ? now.replaceAll('\n', RETURN) : now;
   code.setSelectionRange(a, b);
   draw(tokens);
+}
+
+/** The height of the field with several lines, or 0 for the usual one. It gives way when the window is lower. */
+function stretch(tall) {
+  if (tall) field.style.setProperty('--tall', `${tall}px`); else field.style.removeProperty('--tall');
 }
 
 function look(l) {
@@ -139,6 +144,8 @@ function pick(kind, labels, take, x, y, above, width) {
   const box = document.createElement('div');
   box.className = 'pop pick';
   box.setAttribute('role', 'listbox');
+  // In a low view it stays below the field instead of covering it.
+  box.style.maxHeight = `${Math.max(56, Math.min(230, Math.max(innerHeight - y - 8, above - 8)))}px`;
   if (width) box.style.width = `${width}px`; else box.style.maxWidth = `${innerWidth - 24}px`;
   const items = labels.map((label, i) => {
     const el = document.createElement('div');
@@ -317,12 +324,13 @@ function whole(id, words) {
 // Mouse and keys.
 
 $('evaluate').onclick = evaluate;
-$('close').onclick = () => vscode.postMessage({ type: 'close' });
+if ($('close')) $('close').onclick = () => vscode.postMessage({ type: 'close' });
 $('help').onclick = () => vscode.postMessage({ type: 'help' });
 $('recent').onclick = showHistory;
 $('fold').onclick = () => { closePop(); fold(!folded); code.focus(); vscode.postMessage({ type: 'folded', folded }); };
 addEventListener('mousedown', (e) => { if (pop && !pop.box.contains(e.target) && !$('recent').contains(e.target)) closePop(); });
-addEventListener('blur', () => { if (pop?.kind !== 'whole') closePop(); });
+addEventListener('blur', () => { if (pop?.kind !== 'whole') closePop(); vscode.postMessage({ type: 'away', away: true }); });
+addEventListener('focus', () => vscode.postMessage({ type: 'away', away: false }));
 scroll.addEventListener('mousedown', (e) => { if (e.target === scroll || e.target === paint) { e.preventDefault(); code.focus(); } });
 
 code.addEventListener('input', (e) => {
@@ -391,6 +399,31 @@ tree.addEventListener('mousedown', (e) => {
 });
 tree.addEventListener('dblclick', (e) => { if (!e.target.closest('.turn, .link')) toggle(e.target.closest('.node')); });
 
+// The lower edge of the field: pulled down, one line becomes several; pushed up to one line, it folds again.
+const grip = $('grip'), LOWEST = 36;
+grip.addEventListener('mousedown', (e) => e.preventDefault());
+grip.addEventListener('pointerdown', (e) => {
+  if (e.button) return;
+  closePop();
+  grip.setPointerCapture(e.pointerId);
+  const off = field.getBoundingClientRect().bottom - e.clientY, before = folded;
+  let moved = false;
+  grip.onpointermove = (m) => {
+    if (!moved && Math.abs(m.clientY - e.clientY) < 3) return;
+    moved = true;
+    const tall = Math.round(m.clientY + off - field.getBoundingClientRect().top);
+    if (folded !== tall < LOWEST) fold(tall < LOWEST);
+    if (!folded) stretch(tall);
+  };
+  grip.onlostpointercapture = () => {
+    grip.onpointermove = grip.onlostpointercapture = null;
+    if (!moved) return;
+    if (!folded) { const tall = field.offsetHeight; stretch(tall); vscode.postMessage({ type: 'tall', tall }); }
+    if (folded !== before) vscode.postMessage({ type: 'folded', folded });
+  };
+});
+grip.addEventListener('dblclick', () => { if (!folded) { stretch(0); vscode.postMessage({ type: 'tall', tall: 0 }); } });
+
 let bounds = '', settled;
 addEventListener('resize', () => {
   clearTimeout(settled);
@@ -409,11 +442,11 @@ addEventListener('message', ({ data: m }) => {
     at = -1;
     code.value = '';
     fold(m.folded);
+    stretch(m.tall);
     code.value = folded ? m.text.replace(/\r\n?|\n/g, RETURN) : m.text;
     draw(m.tokens && flat(m.tokens));
     answer(m.answer);
-    code.focus();
-    if (m.select) code.select();
+    if (m.select) { code.focus(); code.select(); }
   }
   if (m.type === 'look') { look(m.look); if (m.tokens) draw(flat(m.tokens)); }
   if (m.type === 'tokens' && m.tokens && m.text === text()) draw(flat(m.tokens));
@@ -432,3 +465,4 @@ addEventListener('message', ({ data: m }) => {
   }
 });
 vscode.postMessage({ type: 'ready' });
+vscode.postMessage({ type: 'away', away: !document.hasFocus() });

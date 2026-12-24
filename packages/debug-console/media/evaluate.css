@@ -16,31 +16,35 @@ svg { display: block; width: 16px; height: 16px; fill: none; stroke: currentColo
 :focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
 
 #caption { flex: none; margin: 4px 12px 5px; }
-#field { flex: none; position: relative; display: flex; height: 160px; margin: 0 12px; background: var(--vscode-editor-background); border: 1px solid var(--line); }
+#field { flex: 0 1 var(--tall, 160px); min-height: 46px; position: relative; display: flex; margin: 0 12px; background: var(--vscode-editor-background); border: 1px solid var(--line); }
 #field:focus-within { border-color: var(--vscode-focusBorder); }
-#scroll { position: relative; flex: 1; min-width: 0; overflow: auto; padding-right: 28px; }
+#scroll { position: relative; flex: 1; min-width: 0; overflow: auto; padding-right: 36px; }
 #paint, #code { font-family: var(--code-font); font-size: var(--code-size); font-weight: var(--code-weight); font-feature-settings: var(--code-features); line-height: 22px; letter-spacing: 0; tab-size: var(--code-tab, 2); white-space: pre; margin: 0; padding: 1px 2px; border: 0; }
-#paint { min-width: 100%; width: max-content; min-height: 100%; color: var(--code-color); pointer-events: none; }
+#paint { position: relative; z-index: 1; min-width: 100%; width: max-content; min-height: 100%; color: var(--code-color); pointer-events: none; }
 #code { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; overflow: hidden; outline: 0; background: none; color: transparent; caret-color: var(--vscode-editorCursor-foreground); user-select: text; -webkit-user-select: text; }
 #code::selection { background: var(--vscode-editor-selectionBackground); color: transparent; }
 #paint .break { opacity: .7; }
 #fold, #recent { display: grid; place-items: center; cursor: pointer; }
-#fold { position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border-radius: 3px; }
+#fold { position: absolute; z-index: 1; top: 4px; right: 12px; width: 20px; height: 20px; border-radius: 3px; background: var(--vscode-editor-background); }
 #fold svg { width: 14px; height: 14px; }
 #recent { display: none; width: 22px; border-left: 1px solid var(--line); color: var(--vscode-textLink-foreground); }
 #fold:hover, #recent:hover { background: var(--vscode-toolbar-hoverBackground); }
 #hint { flex: none; height: 17px; margin: 0 12px; text-align: right; color: var(--quiet); font-size: 11px; line-height: 16px; }
 #answer { flex: none; margin: 3px 12px 0; }
 .folded #caption { margin-bottom: 8px; }
-.folded #field { height: 24px; margin: 0 15px; border-radius: 2px; }
-.folded #scroll { overflow: auto hidden; scrollbar-width: none; padding-right: 26px; }
+.folded #field { flex: none; height: 24px; min-height: 0; margin: 0 15px; border-radius: 2px; }
+/* The code ends before the icon and does not run under it. */
+.folded #scroll { overflow: auto hidden; scrollbar-width: none; padding-right: 0; margin-right: 24px; }
 .folded #scroll::-webkit-scrollbar { display: none; }
 .folded #paint, .folded #code { line-height: 20px; padding: 1px 5px; }
 .folded #fold { top: 1px; right: 23px; }
 .folded #recent { display: grid; }
 .folded #hint { margin-top: 3px; }
 
-#tree { flex: 1; min-height: 0; overflow: auto; margin: 0 3px 0 0; padding: 0 9px 6px 17px; outline: 0; }
+#grip { position: absolute; z-index: 2; left: 0; right: 0; bottom: -5px; height: 8px; cursor: ns-resize; }
+#grip::after { content: ''; position: absolute; left: 50%; bottom: 2px; width: 28px; height: 3px; margin-left: -14px; border-radius: 2px; background: var(--quiet); opacity: .45; }
+#grip:hover::after, #grip:active::after { background: var(--vscode-sash-hoverBorder, var(--vscode-focusBorder)); opacity: 1; }
+#tree { flex: 1 0 0; min-height: 46px; overflow: auto; margin: 0 3px 0 0; padding: 0 9px 6px 17px; outline: 0; }
 .row { display: flex; align-items: center; width: max-content; min-width: 100%; height: 22px; padding-right: 8px; border-radius: 4px; white-space: pre; cursor: default; scroll-margin: 4px; }
 .row.on { background: var(--row); }
 #tree:focus .row.on { background: var(--vscode-list-inactiveSelectionBackground); }
@@ -78,4 +82,26 @@ footer span { flex: 1; }
 .pop .item.on { background: var(--vscode-editorSuggestWidget-selectedBackground); color: var(--vscode-editorSuggestWidget-selectedForeground, inherit); }
 .pop.whole { padding: 8px 10px; max-width: calc(100vw - 24px); max-height: 60vh; font-family: var(--code-font); font-size: var(--code-size); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
 @media (prefers-reduced-motion: reduce) { .turn svg { transition: none; } }
-@media (max-height: 420px) { body:not(.folded) #field { height: 90px; } }
+@media (max-height: 420px) { #field { flex-basis: var(--tall, 90px); } }
+
+/* In Run and Debug: the same as the window, only tighter. */
+.docked #caption { margin: 2px 10px 3px; }
+.docked #field, .docked.folded #field { margin: 0 8px; }
+.docked:not(.folded) #field { flex-basis: var(--tall, clamp(46px, 34vh, 160px)); }
+.docked #hint { margin: 2px 10px 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.docked #answer { margin: 2px 10px 0; }
+.docked #tree { margin: 0; padding: 0 8px 4px 6px; min-height: 26px; }
+.docked footer { height: 36px; padding: 0 8px; gap: 8px; }
+.docked #evaluate { min-width: 76px; }
+.docked .pop.whole { max-height: calc(100vh - 16px); }
+/* Lower, the hint stands beside "Result:"; at the lowest the editor allows, both give their line to the result. */
+@media (max-height: 230px) {
+  .docked #hint { order: 1; margin: 3px 10px -18px 58px; height: 18px; line-height: 18px; }
+  .docked #answer { order: 2; } .docked #tree { order: 3; } .docked footer { order: 4; height: 32px; }
+}
+@media (max-height: 160px) {
+  .docked #hint, .docked #answer { display: none; }
+  .docked:not(.folded) #field { min-height: 42px; }
+  .docked #tree { margin-top: 2px; padding-bottom: 0; min-height: 22px; }
+  .docked footer { height: 30px; }
+}

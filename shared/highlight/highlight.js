@@ -70,8 +70,9 @@ function index() {
     for (const g of grammars) {
       if (!g.scopeName || !g.path || !/\.(json|tmLanguage|plist)$/i.test(g.path)) continue;
       const file = path.join(ext.extensionPath, g.path);
-      if (!byScope.has(g.scopeName)) byScope.set(g.scopeName, { file, injectTo: g.injectTo || [] });
-      if (g.language && !byLang.has(g.language)) byLang.set(g.language, g.scopeName);
+      // As in the editor: an extension installed later replaces the grammar that came with it.
+      byScope.set(g.scopeName, { file, injectTo: g.injectTo || [] });
+      if (g.language) byLang.set(g.language, g.scopeName);
       if (g.injectTo && g.injectTo.length) injections.push({ scope: g.scopeName, injectTo: g.injectTo });
     }
   }
@@ -135,12 +136,14 @@ function loadThemeFile(file) {
   const t = readJson(file);
   let colors = {};
   let tokenColors = [];
+  let semantic = {};
   if (t.include) {
-    try { const parent = loadThemeFile(path.join(path.dirname(file), t.include)); colors = parent.colors; tokenColors = parent.tokenColors; } catch {}
+    try { const parent = loadThemeFile(path.join(path.dirname(file), t.include)); colors = parent.colors; tokenColors = parent.tokenColors; semantic = parent.semantic; } catch {}
   }
   colors = { ...colors, ...(t.colors || {}) };
   if (Array.isArray(t.tokenColors)) tokenColors = [...tokenColors, ...t.tokenColors];
-  return { colors, tokenColors, type: t.type };
+  semantic = { enabled: t.semanticHighlighting ?? semantic.enabled, rules: { ...semantic.rules, ...(t.semanticTokenColors || {}) } };
+  return { colors, tokenColors, semantic, type: t.type };
 }
 
 const SHORTHAND = {
@@ -165,18 +168,32 @@ function customRules(block) {
   return rules;
 }
 
+/** The name of the theme in use, also when the editor follows the light and dark of the system. */
+function themeName() {
+  const { kind } = vscode.window.activeColorTheme, light = kind === vscode.ColorThemeKind.Light || kind === vscode.ColorThemeKind.HighContrastLight;
+  const w = vscode.workspace.getConfiguration('workbench');
+  return (vscode.workspace.getConfiguration('window').get('autoDetectColorScheme') && w.get(light ? 'preferredLightColorTheme' : 'preferredDarkColorTheme')) || w.get('colorTheme');
+}
+
+/** A setting with parts for single themes, `"[One Dark*][Monokai]": {}`: the common part first, then those for this theme. */
+function forTheme(setting, name) {
+  const fits = (key) => /^(\[[^\]]+\])+$/.test(key) && key.slice(1, -1).split('][').some((x) => new RegExp(`^${x.split('*').map((y) => y.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*')}$`).test(name));
+  return [setting, ...Object.keys(setting).filter(fits).map((key) => setting[key])];
+}
+
 function currentTheme() {
-  const name = vscode.workspace.getConfiguration('workbench').get('colorTheme');
+  const name = themeName();
   const file = themeFile(name);
-  let base = { colors: {}, tokenColors: [], type: 'dark' };
+  let base = { colors: {}, tokenColors: [], semantic: {}, type: 'dark' };
   if (file) { try { base = loadThemeFile(file); } catch {} }
-  const wc = vscode.workspace.getConfiguration('workbench').get('colorCustomizations') || {};
-  base.colors = { ...base.colors, ...wc, ...(wc[`[${name}]`] || {}) };
-  const custom = vscode.workspace.getConfiguration('editor').get('tokenColorCustomizations') || {};
-  const tokenColors = [...base.tokenColors, ...customRules(custom), ...customRules(custom[`[${name}]`])];
-  const fg = base.colors['editor.foreground'] || '#bbbbbb';
-  const bg = base.colors['editor.background'] || '#282c34';
-  return { name: 'ide-kit-merge', type: base.type === 'light' ? 'light' : 'dark', colors: base.colors, fg, bg, tokenColors: [{ settings: { foreground: fg, background: bg } }, ...tokenColors] };
+  const editor = vscode.workspace.getConfiguration('editor');
+  const colors = Object.assign({}, base.colors, ...forTheme(vscode.workspace.getConfiguration('workbench').get('colorCustomizations') || {}, name));
+  const tokenColors = [...base.tokenColors, ...forTheme(editor.get('tokenColorCustomizations') || {}, name).flatMap(customRules)];
+  const own = forTheme(editor.get('semanticTokenColorCustomizations') || {}, name);
+  const semantic = { enabled: own.map((x) => x.enabled).filter((x) => x !== undefined).at(-1) ?? !!base.semantic.enabled, rules: [base.semantic.rules || {}, ...own.map((x) => x.rules || {})] };
+  const fg = colors['editor.foreground'] || '#bbbbbb';
+  const bg = colors['editor.background'] || '#282c34';
+  return { name: 'ide-kit-merge', type: base.type === 'light' ? 'light' : 'dark', colors, fg, bg, semantic, tokenColors: [{ settings: { foreground: fg, background: bg } }, ...tokenColors] };
 }
 
 async function scopeFor(uri) {
@@ -187,16 +204,18 @@ async function scopeFor(uri) {
 
 const scopeOf = (lang) => index().byLang.get(lang) || null;
 
-async function tokenize(text, scope) {
+/** Lines of `[text, color, style]`. With `scopes`, each piece also has the names the grammar gives it. */
+async function tokenize(text, scope, { scopes = false } = {}) {
   const lines = text.split(/\r?\n/);
   if (!scope) return lines.map((l) => [[l, '', 0]]);
   const hl = await highlighter();
   const theme = currentTheme();
-  const key = JSON.stringify(theme.tokenColors).length + ':' + theme.fg;
+  const key = JSON.stringify(theme.tokenColors) + theme.fg;
   if (themeKey !== key) { await hl.loadTheme(theme); themeKey = key; }
   if (!(await loadScope(hl, scope))) return lines.map((l) => [[l, '', 0]]);
   try {
-    const res = hl.codeToTokensBase(text, { lang: scope, theme: 'ide-kit-merge' });
+    const res = hl.codeToTokensBase(text, { lang: scope, theme: 'ide-kit-merge', includeExplanation: scopes && 'scopeName' });
+    if (scopes) return res.map((line) => line.flatMap((t) => t.explanation.map((x) => [x.content, t.color || '', t.fontStyle || 0, x.scopes.map((y) => y.scopeName)])));
     return res.map((line) => line.map((t) => [t.content, t.color || '', t.fontStyle || 0]));
   } catch {
     return lines.map((l) => [[l, '', 0]]);

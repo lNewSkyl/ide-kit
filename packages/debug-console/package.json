@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Evaluate Expression & Debug Console",
   "description": "Evaluate Expression in a window of its own, as in RubyMine and IntelliJ IDEA: several lines, completion, history and a result you can open. Plus scroll buttons for the Debug Console.",
   "icon": "icon.png",
-  "version": "0.3.0",
+  "version": "0.3.10",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -35,8 +35,86 @@
     "scroll"
   ],
   "main": "./extension.js",
-  "activationEvents": [],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "contributes": {
+    "breakpoints": [
+      {
+        "language": "ruby"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "procfile",
+        "label": "Procfile (overmind, foreman)",
+        "languages": [
+          "ruby"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "properties": {
+              "command": {
+                "type": "string",
+                "description": "Starts the Procfile. Runs in your login shell.",
+                "default": "overmind start"
+              },
+              "debug": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Names from the Procfile whose Ruby processes get a debugger. All of them when left out."
+              },
+              "cwd": {
+                "type": "string",
+                "description": "Folder with the Procfile.",
+                "default": "${workspaceFolder}"
+              },
+              "env": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": "Environment variables to add. null removes one."
+              }
+            }
+          }
+        },
+        "configurationSnippets": [
+          {
+            "label": "Procfile: Overmind",
+            "description": "Start everything in the Procfile with breakpoints in its Ruby processes",
+            "body": {
+              "type": "procfile",
+              "name": "Procfile",
+              "request": "launch",
+              "command": "overmind start",
+              "debug": [
+                "web"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "ide-kit-ruby",
+        "label": "Ruby process of a Procfile"
+      }
+    ],
+    "configuration": {
+      "title": "IDE Kit: Debug Console",
+      "properties": {
+        "ideKit.debugConsole.stopServersOnExit": {
+          "type": "boolean",
+          "default": true,
+          "description": "When the editor closes, reloads or crashes, stop the servers and programs that debugging started in this window. macOS and Linux."
+        }
+      }
+    },
     "commands": [
       {
         "command": "ideKit.debugConsole.evaluate",
@@ -103,12 +181,12 @@
       "webview/context": [
         {
           "command": "ideKit.debugConsole.copyValue",
-          "when": "webviewId == 'ideKit.evaluate' && webviewSection == 'value'",
+          "when": "webviewId =~ /^ideKit\\.evaluate/ && webviewSection == 'value'",
           "group": "1_copy@1"
         },
         {
           "command": "ideKit.debugConsole.copyName",
-          "when": "webviewId == 'ideKit.evaluate' && webviewSection == 'value'",
+          "when": "webviewId =~ /^ideKit\\.evaluate/ && webviewSection == 'value'",
           "group": "1_copy@2"
         }
       ]
@@ -153,6 +231,18 @@
           "highContrastLight": "button.background"
         }
       }
-    ]
+    ],
+    "views": {
+      "debug": [
+        {
+          "type": "webview",
+          "id": "ideKit.evaluateView",
+          "name": "Evaluate",
+          "icon": "$(debug-alt)",
+          "visibility": "collapsed",
+          "when": "ideKit.evaluateView && debugUx == 'default'"
+        }
+      ]
+    }
   }
 }

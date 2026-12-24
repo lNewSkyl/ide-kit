@@ -1,4 +1,6 @@
 const vscode = require('vscode');
+const fs = require('fs');
+const path = require('path');
 const { errorText, rows, result, summary } = require('./values');
 
 const PAGE = 100;
@@ -10,7 +12,9 @@ const HELD = '::DEBUGGER__.instance_variable_get(:@ide_kit_evaluate)';
 const keep = (code) => `begin; ${STORE}[true, begin; ${code}\nend]); rescue ::Exception; ${STORE}[false, $!]); end; nil`;
 const base64 = (code) => `"${Buffer.from(code).toString('base64')}".unpack1("m").force_encoding("UTF-8")`;
 
-const isRuby = (session) => /^(rdbg|ruby_lsp)$/.test(session.type);
+const PAST_BREAKPOINTS = fs.readFileSync(path.join(__dirname, 'ruby/evaluate.rb'), 'utf8');
+
+const isRuby = (session) => /^(rdbg|ruby_lsp|ide-kit-ruby)$/.test(session.type);
 
 /** The frame chosen in the Call Stack, or the top one of the chosen thread. */
 async function stopped() {
@@ -23,6 +27,14 @@ async function stopped() {
   } catch {
     return null;
   }
+}
+
+/** The names of the local variables in the chosen frame. */
+async function localsAt({ session, frameId }) {
+  const { scopes } = await session.customRequest('scopes', { frameId }), own = scopes.find((s) => s.presentationHint === 'locals') || scopes[0];
+  if (!own?.variablesReference) return [];
+  const { variables } = await session.customRequest('variables', { variablesReference: own.variablesReference });
+  return variables.map((v) => v.name).filter((n) => /^[a-z_]\w*$/.test(n) && n !== 'self');
 }
 
 const ask = (at, expression) => at.session.customRequest('evaluate', { expression, frameId: at.frameId, context: 'repl' });
@@ -75,6 +87,7 @@ class Evaluator {
 
   /** Newer versions of rdbg count the class of a hash as one of its entries. */
   async kind(at) {
+    if (!this.kinds.has(at.session)) await ask(at, `::Kernel.eval(${base64(PAST_BREAKPOINTS)})`);
     if (!this.kinds.has(at.session)) this.kinds.set(at.session, { more: (await ask(at, '{}')).namedVariables || 0 });
     return this.kinds.get(at.session);
   }
@@ -142,4 +155,4 @@ class Evaluator {
   }
 }
 
-module.exports = { Evaluator, stopped, isRuby };
+module.exports = { Evaluator, localsAt, stopped, isRuby };
