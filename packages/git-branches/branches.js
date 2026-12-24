@@ -2,6 +2,7 @@ const vscode = require('vscode');
 const fs = require('fs');
 const path = require('path');
 const { root, git, out, refreshScm, gitUri } = require('./gitutil');
+const { shortcuts } = require('./keys');
 
 let context;
 let statusItem;
@@ -157,13 +158,14 @@ async function showBranches() {
     qp.title = `Git Branches — ${doing || cur}`;
     const byName = new Map(local.map((b) => [b.name, b]));
     const localSorted = [...local].sort((a, b) => (b.name === cur) - (a.name === cur) || favs.has(b.name) - favs.has(a.name));
+    const keys = shortcuts(context, ['ideKit.updateProject', 'ideKit.changes.focusMessage', 'ideKit.push']);
     const opItems = (await require('./gitops').conflicts().operationItems()).map((i) => ({ label: i.label, run: i.run }));
     qp.items = [
       ...opItems,
       ...(opItems.length ? [{ label: '', kind: SEP }] : []),
-      { label: '$(arrow-down) Update Project…', description: '⌘T', action: 'update' },
-      { label: '$(check) Commit…', description: '⌘K', action: 'commit' },
-      { label: '$(arrow-up) Push…', description: '⇧⌘K', action: 'push' },
+      { label: '$(arrow-down) Update Project…', description: keys['ideKit.updateProject'], action: 'update' },
+      { label: '$(check) Commit…', description: keys['ideKit.changes.focusMessage'], action: 'commit' },
+      { label: '$(arrow-up) Push…', description: keys['ideKit.push'], action: 'push' },
       { label: '', kind: SEP },
       { label: '$(add) New Branch…', action: 'new' },
       { label: '$(tag) Checkout Tag or Revision…', action: 'revision' },

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7 (2026-12-24)
+
+- The description is up to date. Nothing changed in the extension pack.
+
 ## 0.2.6 (2026-12-17)
 
 - The description names Cursor only.

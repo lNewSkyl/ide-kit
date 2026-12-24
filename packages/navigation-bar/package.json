@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Navigation Bar",
   "description": "File path and symbol breadcrumbs in the status bar with a Navigate to popup, like the JetBrains navigation bar.",
   "icon": "icon.png",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {

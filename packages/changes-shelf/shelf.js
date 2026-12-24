@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { root, git, out, refreshScm, mergeResult, mergeTabs } = require('./gitutil');
 const core = require('./shelfcore');
+const { filesOf } = core;
 
 const SCHEME = 'rmshelf';
 const MERGE_SCHEME = 'rmshelf-merge';
@@ -90,7 +91,7 @@ function shelfNode(shelf) {
   const files = readFiles(shelf);
   const item = new vscode.TreeItem(shelf.description || shelf.name, vscode.TreeItemCollapsibleState.Collapsed);
   item.description = `${files.length} file${files.length === 1 ? '' : 's'}  ${fmtDate(shelf.date)}`;
-  item.tooltip = `${shelf.name}\n${fmtDate(shelf.date)}${shelf.binaries ? `\n${shelf.binaries} binary file(s) are not supported` : ''}`;
+  item.tooltip = `${shelf.name}\n${fmtDate(shelf.date)}${shelf.binaries ? `\nNot supported: ${filesOf(shelf.binaries, 'binary ')}` : ''}`;
   item.iconPath = new vscode.ThemeIcon(shelf.recycled ? 'archive' : 'package');
   item.contextValue = shelf.recycled ? 'shelfRecycled' : 'shelf';
   return { item, shelf };
@@ -212,7 +213,7 @@ async function copyPatch(node) {
   const t = patchFiles(node);
   if (!t || !t.files.length) return;
   await vscode.env.clipboard.writeText(core.gitPatch(t.files));
-  vscode.window.setStatusBarMessage(`$(check) Copied a patch of ${t.files.length} file(s)`, 3000);
+  vscode.window.setStatusBarMessage(`$(check) Copied a patch of ${filesOf(t.files.length)}`, 3000);
 }
 
 async function importPatches(arg) {
@@ -426,10 +427,10 @@ async function unshelve(node) {
   pending = pending.filter((p) => !conflicts.some((c) => c.f.path === p.f.path)).concat(conflicts);
   savePending();
   if (failed.length) {
-    vscode.window.showWarningMessage(`${failed.length} file(s) from "${shelf.description || shelf.name}" were not applied. The shelf is kept.`, { modal: true, detail: failed.map((r) => `${r.f.path}: ${r.message}`).join('\n') });
+    vscode.window.showWarningMessage(`${filesOf(failed.length)} from "${shelf.description || shelf.name}" could not be applied. The shelf is kept.`, { modal: true, detail: failed.map((r) => `${r.f.path}: ${r.message}`).join('\n') });
   }
-  if (conflicts.length) return require('./conflicts').show(`${conflicts.length} file(s) from "${shelf.description || shelf.name}" conflict with your local changes.`);
-  if (!failed.length) vscode.window.showInformationMessage(node.file ? `Unshelved ${path.basename(files[0].path)}` : `Unshelved ${results.length} file(s) from "${shelf.description || shelf.name}". The shelf moved to Recycled.`);
+  if (conflicts.length) return require('./conflicts').show(`Conflicts with your local changes in ${filesOf(conflicts.length)} from "${shelf.description || shelf.name}".`);
+  if (!failed.length) vscode.window.showInformationMessage(node.file ? `Unshelved ${path.basename(files[0].path)}` : `Unshelved ${filesOf(results.length)} from "${shelf.description || shelf.name}". The shelf moved to Recycled.`);
 }
 
 function stillConflicted(c) {
@@ -527,7 +528,8 @@ async function shelve() {
   if (!r) return;
   const changes = parseStatus(await out(['status', '--porcelain=v1', '-z', '-uall', '--no-renames']));
   if (!changes.length) return vscode.window.showInformationMessage('No local changes to shelve.');
-  const picked = await vscode.window.showQuickPick(changes.map((c) => ({ label: path.basename(c.file), description: `${c.code.trim() || 'M'}  ${path.dirname(c.file)}`, picked: true, change: c })), { canPickMany: true, title: 'Shelve Changes', placeHolder: 'Files to shelve' });
+  const { isTicked } = require('./changes');
+  const picked = await vscode.window.showQuickPick(changes.map((c) => ({ label: path.basename(c.file), description: `${c.code.trim() || 'M'}  ${path.dirname(c.file)}`, picked: isTicked(c.file, c.code === '??'), change: c })), { canPickMany: true, title: 'Shelve Changes', placeHolder: 'Files to shelve' });
   if (!picked || !picked.length) return;
   const description = await vscode.window.showInputBox({ title: 'Shelve Changes', prompt: 'Comment', value: 'Changes' });
   if (!description) return;
@@ -556,7 +558,7 @@ async function shelve() {
   for (const f of [...untracked, ...added]) fs.rmSync(path.join(r, f), { force: true });
   await refreshScm();
   provider.refresh();
-  vscode.window.showInformationMessage(`Shelved ${picked.length} file(s) as "${description}" (${path.basename(saved.patchPath, '.patch')} in .idea/shelf).`);
+  vscode.window.showInformationMessage(`Shelved ${filesOf(picked.length)} as "${description}" (.idea/shelf/${saved.name}).`);
 }
 
 function activate(context) {

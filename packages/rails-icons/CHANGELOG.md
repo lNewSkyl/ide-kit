@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 (2026-12-24)
+
+- The description is up to date. Nothing changed in the extension.
+
 ## 0.2.4 (2026-12-23)
 
 - Terraform files (`.tf`, `.tfvars`) have their own icon.

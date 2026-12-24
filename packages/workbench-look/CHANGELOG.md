@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.16 (2026-12-24)
+
+- Messages and settings name the editor you use instead of always Cursor.
+- The colored bars also work with Claude Usage Limits, the name of Claude Usage in the VS Code Marketplace.
+- Removing the extension from one editor no longer takes the patch out of Cursor as well.
+
 ## 0.2.15 (2026-12-20)
 
 - Colors the ↓ (to pull) and ↑ (to push) arrows in the Git Branches popup blue and green.

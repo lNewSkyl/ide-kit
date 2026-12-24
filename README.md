@@ -2,13 +2,13 @@
 
 # IDE Kit
 
-Small Cursor extensions for developers moving from RubyMine, IntelliJ IDEA, PyCharm, WebStorm and other JetBrains IDEs. Each one brings back a single JetBrains habit: the branches popup, the Changes view and Shelf, Search Files, Find in Files, the navigation bar and more. Rails developers get Rails-aware navigation, Slim / Haml support, i18n and file icons on top.
+Small extensions for Cursor and VS Code, for developers moving from RubyMine, IntelliJ IDEA, PyCharm, WebStorm and other JetBrains IDEs. Each one brings back a single JetBrains habit: the branches popup, the Changes view and Shelf, Search Files, Find in Files, the navigation bar and more. Rails developers get Rails-aware navigation, Slim / Haml support, i18n and file icons on top.
 
-Built for Cursor on macOS.
+Built and tested on macOS, in Cursor and in VS Code.
 
 <p align="center"><img src="docs/screenshots/hero.png" alt="Cursor with IDE Kit: Rails file icons, test folders and the navigation bar"></p>
 
-> This is an independent project. It is not affiliated with, endorsed or sponsored by JetBrains s.r.o. or Anysphere, Inc. JetBrains, IntelliJ IDEA, RubyMine, PyCharm and WebStorm are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc. The names are used only to describe compatibility and the workflow these extensions imitate.
+> This is an independent project. It is not affiliated with, endorsed or sponsored by JetBrains s.r.o., Anysphere, Inc. or Microsoft Corporation. JetBrains, IntelliJ IDEA, RubyMine, PyCharm and WebStorm are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.; Visual Studio Code is a trademark of Microsoft Corporation. The names are used only to describe compatibility and the workflow these extensions imitate.
 
 ## Contents
 
@@ -38,10 +38,12 @@ Built for Cursor on macOS.
 
 Every extension works on its own: install only the ones you want. A few of them cooperate when both are installed, as noted in their sections.
 
+Shortcuts named below are those of the [keymap](#keymap), which you add yourself: an extension does not take keys from your editor. Only Option+F8 for Evaluate Expression and the keys inside the lists and windows of the extensions work right away.
+
 | Extension | ID | What it adds | For |
 | --- | --- | --- | --- |
 | [Changes & Shelf](#changes--shelf) | `ide-kit.changes-shelf` | Changes view with commit and rollback, Shelf, merge conflict flow with a JetBrains-style merge window, whitespace trim on changed lines | everyone |
-| [Evaluate Expression](#evaluate-expression) | `ide-kit.debug-console` | The Evaluate window of JetBrains IDEs for any debugger, and Scroll to Top / Bottom buttons in the Debug Console | everyone |
+| [Evaluate Expression](#evaluate-expression) | `ide-kit.debug-console` | The Evaluate window of JetBrains IDEs for any debugger, debugging of a whole Procfile, and Scroll to Top / Bottom buttons in the Debug Console | everyone |
 | [Find in Files](#find-in-files) | `ide-kit.find-in-files` | Find in Files popup with live preview | everyone |
 | [Git Blame](#git-blame) | `ide-kit.git-blame` | Annotate with Git Blame and Select in Git Log from the line number menu | everyone, needs GitLens |
 | [Git Branches](#git-branches) | `ide-kit.git-branches` | Branches popup in the status bar (or the title bar), Push, Update Project | everyone |
@@ -52,7 +54,7 @@ Every extension works on its own: install only the ones you want. A few of them 
 | [Search Files](#search-files) | `ide-kit.search-files` | Search Files popup (Shift Shift) with preview | everyone |
 | [Slim, Haml & js.erb](#slim-haml--jserb) | `ide-kit.slim-haml` | Ruby highlighting in Haml and js.erb, view outline, haml-lint | Rails |
 | [Test Folders](#test-folders) | `ide-kit.test-folders` | Test sources in green, excluded folders in grey, with their own VCS colors | everyone |
-| [Workbench Look](#workbench-look) | `ide-kit.workbench-look` | Optional JetBrains-like workbench patch with a setting per tweak; modifies Cursor's files, not in the packs | everyone |
+| [Workbench Look](#workbench-look) | `ide-kit.workbench-look` | Optional JetBrains-like workbench patch with a setting per tweak; modifies the editor's files, not in the packs | everyone |
 
 ### Changes & Shelf
 
@@ -79,7 +81,7 @@ Every extension works on its own: install only the ones you want. A few of them 
   - Prev and Next (F7, Shift+F7) jump between changes;
   - the Result can be edited by hand, with its own Undo (Cmd+Z);
   - code is colored with the editor's grammars and theme, through a bundled [Shiki](https://github.com/shikijs/shiki);
-  - set `ideKit.changes.mergeEditor` to `cursor` to use the merge editor built into Cursor.
+  - set `ideKit.changes.mergeEditor` to `cursor` to use the merge editor built into the editor.
 
 <p align="center"><img src="docs/screenshots/merge.png" width="760" alt="Merge window with Yours, Result and Theirs side by side and arrows on each change"></p>
 
@@ -131,6 +133,7 @@ The same extension **stops what debugging started** when the editor closes, relo
 - **Find in Files** (Cmd+Shift+F); in the selected folder when the explorer has focus.
 - Match case, words and regex toggles.
 - Results are sorted by file path, as in RubyMine, with the current file on top; in a Rails app this puts `spec/` after `app/`, `config/`, `db/` and `lib/`.
+- It shows up to 500 results and skips what is rarely searched: files ignored by git, `log`, `tmp`, `coverage`, `node_modules`, `vendor/bundle`, built assets and `*.lock`.
 - Results [preview the same way as Search Files](#search-files): one reusable tab, Escape returns.
 
 ### Git Blame
@@ -183,7 +186,7 @@ The same extension **stops what debugging started** when the editor closes, relo
 
 - Icon theme **"IDE Kit (Atom Material Icons)"**. After installing, the extension offers once to switch to it; you can also pick it in `Preferences: File Icon Theme`.
 - Specs, migrations, controllers, helpers, mailers, jobs, channels, serializers, services, locales and config files get their own icons by path.
-- The theme is generated for each opened project. To rebuild it, run `IDE Kit: Refresh File Icons for Project`.
+- The theme is generated for each opened project, from the files git knows, so the project has to be a git repository. To rebuild it, run `IDE Kit: Refresh File Icons for Project`.
 
 ### Rails I18n
 
@@ -191,9 +194,10 @@ The same extension **stops what debugging started** when the editor closes, relo
 
 <p align="center"><img src="docs/screenshots/haml-i18n.png" width="700" alt="Haml view where translation keys are shown as their English text"></p>
 
-- Hover over an i18n key to see its translations.
+- Keys show as their English text right in the code; point at one to see the full key, the text and its file.
 - Go to definition jumps to the key in `config/locales`.
-- Create or edit a translation from the editor context menu.
+- Create or edit a translation from the editor context menu, or turn the selected text into one. Keys without a translation are marked.
+- Works with the English locale (`en`) only. It reads the locale files with your project's Ruby, so Ruby has to be installed.
 
 ### Rails Navigation
 
@@ -235,7 +239,7 @@ The same extension **stops what debugging started** when the editor closes, relo
 
 - Ruby highlighting inside Haml filters and `.js.erb`, with template locals colored.
 - A view outline for Slim and Haml.
-- haml-lint diagnostics.
+- haml-lint diagnostics in projects with a `.haml-lint.yml`; it runs through `bundle exec`.
 
 ### Test Folders
 
@@ -254,11 +258,11 @@ The same extension **stops what debugging started** when the editor closes, relo
 
 `ide-kit.workbench-look`
 
-- **An optional workbench patch** that makes Cursor look closer to a JetBrains IDE.
-  - **Read before enabling.** It copies `ide-kit-ui.{js,css}` into Cursor's workbench folder and adds them to `workbench.html`. Cursor's End User License Agreement (section 1.3 "Use Restrictions", shipped as `LICENSE.txt` inside Cursor.app) does not allow modifying the software, so enabling the patch may breach it. The decision and the risk are yours.
+- **An optional workbench patch** that makes the editor look closer to a JetBrains IDE.
+  - **Read before enabling.** It copies `ide-kit-ui.{js,css}` into the workbench folder of the editor and adds them to `workbench.html`. The license of your editor may not allow that: Cursor's, for one, forbids modifying the software (section 1.3 "Use Restrictions", shipped as `LICENSE.txt` inside Cursor.app). The decision and the risk are yours.
   - It is off until you agree: on first start the extension asks, or run `IDE Kit: Apply UI Patch` (it sets `ideKit.uiPatch.enabled`).
-  - Cursor may show a "your installation appears to be corrupt" notice, and a Cursor update removes the patch until the next start.
-  - Run `IDE Kit: Remove UI Patch` to undo it. Uninstalling the extension also removes the patch, once Cursor restarts.
+  - The editor may show a "your installation appears to be corrupt" notice, and its update removes the patch until the next start.
+  - Run `IDE Kit: Remove UI Patch` to undo it. Uninstalling the extension also removes the patch, once the editor restarts.
   - It is not part of the extension packs: install `ide-kit.workbench-look` on its own.
 - **What it adds to the other extensions.**
   - Cmd+click on a method declaration opens [Find Usages](#rails-navigation); a click on a Related gutter icon opens the related file.
@@ -272,7 +276,7 @@ The same extension **stops what debugging started** when the editor closes, relo
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `ideKit.ui.blameColors` | on | Color GitLens blame by commit age with the RubyMine palette |
-| `ideKit.ui.selectionOverDiff` | on | Draw the text selection above the backgrounds of changed lines, which Cursor otherwise draws over it |
+| `ideKit.ui.selectionOverDiff` | on | Draw the text selection above the backgrounds of changed lines, which the editor otherwise draws over it |
 | `ideKit.ui.branchesInTitleBar` | off | Show the Git Branches widget at the top left of the window, in the title bar, like RubyMine, instead of in the status bar |
 | `ideKit.ui.claudeUsageBars` | on | Draw the indicator of the separate [Claude Usage](https://github.com/lNewSkyl/cursor-claude-usage) extension in color: bars under the text, or a colored pie |
 | `ideKit.ui.closeChangePeekOnClickOutside` | on | Close the inline change peek (from a changed-lines marker in the gutter) when you click outside it |
@@ -283,7 +287,7 @@ The same extension **stops what debugging started** when the editor closes, relo
 | `ideKit.ui.panelActionsRow` | on | Panel actions (filters, run configuration, terminal buttons) on their own row under the panel tabs |
 | `ideKit.ui.popupsNearCursor` | on | Popups open next to the click or the status bar item instead of the top of the window |
 | `ideKit.ui.sidebarSeparator` | on | A thin line between the side bar and the editor |
-| `ideKit.ui.terminalTabsOnTop` | on | Terminals as tabs in the panel actions row, like RubyMine; offers once to turn off Cursor's terminal list on the side |
+| `ideKit.ui.terminalTabsOnTop` | on | Terminals as tabs in the panel actions row, like RubyMine; offers once to turn off the editor's own terminal list on the side |
 | `ideKit.ui.testRowHighlight` | on | Green rows for test files in Find in Files, Search Files and usages |
 
 - **Other tweaks.**
@@ -329,6 +333,7 @@ The same extension **stops what debugging started** when the editor closes, relo
 | Ctrl+Cmd+Up / Cmd+Shift+T | Go to Related / Go to Test | [Rails Navigation](#rails-navigation) |
 | Cmd+K | Commit | [Changes & Shelf](#changes--shelf) |
 | Cmd+Shift+K / Cmd+T | Push / Update Project | [Git Branches](#git-branches) |
+| Alt+F8 while debugging | Evaluate Expression (set by the extension itself) | [Evaluate Expression](#evaluate-expression) |
 | Cmd+Up / Cmd+Down in the Debug Console | Scroll to top / bottom | [Evaluate Expression](#evaluate-expression) |
 | Cmd+2 / Cmd+3 / Cmd+4 / Cmd+5 | Changes / Debug / Terminal / side panel | |
 | Cmd+6 | Git log graph ([Git Graph](https://open-vsx.org/extension/mhutchie/git-graph); the GitLens graph needs GitLens Pro on private repositories) | |
@@ -340,7 +345,7 @@ The same extension **stops what debugging started** when the editor closes, relo
 
 ## Install
 
-All extensions are published on [Open VSX](https://open-vsx.org/namespace/ide-kit), the marketplace Cursor uses. Search for `ide-kit` in the Extensions view (Cmd+Shift+X), or install from the terminal:
+**Cursor** and other editors that use [Open VSX](https://open-vsx.org/namespace/ide-kit): all extensions are there. Search for `ide-kit` in the Extensions view (Cmd+Shift+X), or install from the terminal:
 
 ```sh
 cursor --install-extension ide-kit.ide-kit-rails
@@ -348,9 +353,12 @@ cursor --install-extension ide-kit.ide-kit-rails
 
 - [IDE Kit](https://open-vsx.org/extension/ide-kit/ide-kit) and [IDE Kit for Rails](https://open-vsx.org/extension/ide-kit/ide-kit-rails) install a whole set at once; see [Extension packs](#extension-packs).
 - [Workbench Look](https://open-vsx.org/extension/ide-kit/workbench-look) is not in the packs. [Read about it](#workbench-look) before installing.
-- Every release also attaches its `.vsix` to [GitHub Releases](https://github.com/lNewSkyl/ide-kit/releases), for `cursor --install-extension <file>.vsix`.
 
-Restart Cursor after installing Rails File Icons or Workbench Look: the first start generates the project icons and applies the patch, the second shows them.
+**VS Code**: the extensions are in the [VS Code Marketplace](https://marketplace.visualstudio.com/publishers/ide-kit). Search for `IDE Kit` in the Extensions view. Many have a longer ID there, such as `ide-kit.ide-kit-git-branches`, because the short names were taken. Find in Files and the two packs are not there yet.
+
+Every release also attaches its `.vsix` to [GitHub Releases](https://github.com/lNewSkyl/ide-kit/releases), for `cursor --install-extension <file>.vsix`.
+
+Restart the editor after installing Rails File Icons or Workbench Look: the first start generates the project icons and applies the patch, the second shows them.
 
 ## Build from source
 
@@ -358,6 +366,8 @@ Restart Cursor after installing Rails File Icons or Workbench Look: the first st
 ./scripts/build.sh
 for f in $(ls dist/*.vsix | grep -v 'ide-kit\.ide-kit') dist/ide-kit.ide-kit-0*.vsix dist/ide-kit.ide-kit-rails-*.vsix; do cursor --install-extension "$f" --force; done
 ```
+
+`node scripts/check.js` checks the built files: what the READMEs say against the manifests, the links, and that every extension starts. A release runs it before publishing.
 
 `scripts/build.sh` builds one `.vsix` per folder in `packages/` into `dist/`, copying the modules from `shared/` into each. Install the packs last, after the extensions they list. Restart Cursor afterwards: the first start applies the workbench patch and generates the project icons, the second shows them.
 
@@ -368,7 +378,7 @@ Every package has its own version and `CHANGELOG.md`. To release one:
 1. Bump `version` in `packages/<package>/package.json` and add a `## <version> (<date>)` entry to its `CHANGELOG.md`.
 2. Commit, then tag and push: `git tag -a rails-navigation-v0.2.5 -m "rails-navigation 0.2.5" && git push origin main rails-navigation-v0.2.5`. GitHub starts no workflow for a push of more than three tags, so push at most three at a time.
 
-The tag starts the [Release workflow](.github/workflows/release.yml). It checks that the tag matches the version, builds the `.vsix`, attaches it to a GitHub release with the changelog entry as notes, and publishes it to Open VSX through [trusted publishing](https://github.com/eclipse/openvsx/wiki/Trusted-Publishing), without an access token, and to the VS Code Marketplace the same way, except Workbench Look, which changes the files of Cursor. Release a pack after the extensions it lists.
+The tag starts the [Release workflow](.github/workflows/release.yml). It checks that the tag matches the version, builds the `.vsix`, attaches it to a GitHub release with the changelog entry as notes, and publishes it to Open VSX through [trusted publishing](https://github.com/eclipse/openvsx/wiki/Trusted-Publishing), without an access token, and to the VS Code Marketplace the same way. Release a pack after the extensions it lists.
 
 The workflow can also be started by hand from the Actions tab for a package whose tag already exists, with or without publishing to Open VSX.
 

@@ -22,6 +22,6 @@ Annotate with Git Blame and Select in Git Log from the line number context menu,
 | IDE Kit: Close Annotations | `ideKit.closeAnnotations` |
 | IDE Kit: Select in Git Log | `ideKit.selectInGitLog` |
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#git-blame), small extensions that bring JetBrains IDE habits to Cursor. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#git-blame), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6 (2026-12-24)
+
+- The description is up to date. Nothing changed in the extension pack.
+
 ## 0.2.5 (2026-12-16)
 
 - Through the IDE Kit pack it also installs Git Graph.

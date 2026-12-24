@@ -29,6 +29,18 @@ Rails-aware Cmd+click, Find Usages limited to the right model, Choose Declaratio
 | IDE Kit: Go to Test | `ideKit.related.test` |
 | IDE Kit: Find Usages | `ideKit.usages` |
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#rails-navigation), small extensions that bring JetBrains IDE habits to Cursor. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
+## Shortcuts
+
+The extension does not take keys from your editor. To get the JetBrains ones (macOS), run **Preferences: Open Keyboard Shortcuts (JSON)** and add:
+
+```json
+[
+  {"key":"cmd+shift+t","command":"ideKit.related.test","when":"editorTextFocus"},
+  {"key":"ctrl+cmd+up","command":"ideKit.related.goto","when":"editorTextFocus"},
+  {"key":"alt+f7","command":"ideKit.usages","when":"editorTextFocus && editorLangId == 'ruby'"}
+]
+```
+
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#rails-navigation), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

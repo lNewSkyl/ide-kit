@@ -8,7 +8,8 @@ function appRoots() {
   const i = exe.indexOf('.app/Contents/');
   if (i >= 0) roots.push(path.join(exe.slice(0, i + 4), 'Contents', 'Resources', 'app'));
   roots.push(path.join(path.dirname(exe), 'resources', 'app'));
-  if (process.platform === 'darwin') roots.push('/Applications/Cursor.app/Contents/Resources/app');
+  // Only for a copy that Cursor itself installed: another editor must not take the patch out of Cursor.
+  if (process.platform === 'darwin' && __dirname.includes(`${path.sep}.cursor${path.sep}`)) roots.push('/Applications/Cursor.app/Contents/Resources/app');
   return [...new Set(roots)];
 }
 

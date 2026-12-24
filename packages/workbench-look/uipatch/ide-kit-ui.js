@@ -402,7 +402,7 @@
   setInterval(() => { try { markTerms(); } catch (e) {} }, 300);
 
   function markUsage() {
-    const it = document.querySelector('[id$="claude-usage.claudeUsage"]');
+    const it = document.querySelector('[id^="lnewskyl.claude-usage"][id$=".claudeUsage"]');
     if (!it) return;
     const label = it.getAttribute('aria-label') || '';
     const m = /5h (-?\d+)%, 7d (-?\d+)%/.exec(label);

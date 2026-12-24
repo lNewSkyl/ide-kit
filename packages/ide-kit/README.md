@@ -1,6 +1,6 @@
 # IDE Kit
 
-JetBrains-style workflow in Cursor: branches popup, Changes and Shelf, blame, Search Files, Find in Files, navigation bar, test folders and Debug Console scroll buttons.
+JetBrains-style workflow: branches popup, Changes and Shelf, blame, Search Files, Find in Files, Evaluate Expression, navigation bar and test folders.
 
 ## What it installs
 
@@ -15,8 +15,10 @@ JetBrains-style workflow in Cursor: branches popup, Changes and Shelf, blame, Se
 - [GitLens](https://open-vsx.org/extension/eamodio/gitlens): blame, history and the git log that Git Blame opens
 - [Git Graph](https://open-vsx.org/extension/mhutchie/git-graph): the git log graph that Cmd+6 opens in the keymap
 
-The optional [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look) is not part of the pack: it modifies Cursor's installed files, so install it on its own if you want it.
+The extensions do not take keys from your editor. For the JetBrains shortcuts copy the [keymap](https://github.com/lNewSkyl/ide-kit#keymap).
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#extension-packs), small extensions that bring JetBrains IDE habits to Cursor. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
+The optional [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look) is not part of the pack: it modifies the installed files of the editor, so install it on its own if you want it.
+
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#extension-packs), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

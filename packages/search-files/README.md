@@ -19,6 +19,17 @@ A Search Files popup (Shift Shift) that previews files in one reusable tab and r
 | --- | --- |
 | IDE Kit: Search Files | `ideKit.goToFile` |
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#search-files), small extensions that bring JetBrains IDE habits to Cursor. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
+## Shortcuts
+
+The extension does not take keys from your editor. To get the JetBrains ones (macOS), run **Preferences: Open Keyboard Shortcuts (JSON)** and add:
+
+```json
+[
+  {"key":"shift shift","command":"-workbench.action.quickOpen"},
+  {"key":"shift shift","command":"ideKit.goToFile"}
+]
+```
+
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#search-files), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

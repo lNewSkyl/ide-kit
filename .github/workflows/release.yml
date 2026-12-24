@@ -44,13 +44,13 @@ jobs:
         run: node scripts/release-info.js "$WHAT"
       - run: node scripts/readmes.js --check
       - run: ./scripts/build.sh
+      - run: node scripts/check.js
       - uses: actions/upload-artifact@v4
         with:
           name: vsix
           path: ${{ steps.info.outputs.vsix }}
           if-no-files-found: error
-      - if: steps.info.outputs.name != 'workbench-look'
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: vsix-vscode
           path: dist/vscode/ide-kit.${{ steps.info.outputs.name }}-${{ steps.info.outputs.version }}.vsix
@@ -103,7 +103,8 @@ jobs:
 
   vs-marketplace:
     needs: build
-    if: needs.build.outputs.name != 'workbench-look' && (github.event_name == 'push' || contains(fromJSON('["all", "vs-marketplace"]'), inputs.target))
+    # The Marketplace does not accept Find in Files yet, and the packs need it: their tags skip this store. A run by hand still tries.
+    if: (github.event_name == 'push' && !contains(fromJSON('["find-in-files", "ide-kit", "ide-kit-rails"]'), needs.build.outputs.name)) || contains(fromJSON('["all", "vs-marketplace"]'), inputs.target)
     runs-on: ubuntu-latest
     permissions:
       contents: read

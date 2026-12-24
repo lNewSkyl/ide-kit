@@ -6,6 +6,8 @@ const REPO = 'https://github.com/lNewSkyl/ide-kit';
 const RAW = 'https://raw.githubusercontent.com/lNewSkyl/ide-kit/main';
 const DISCLAIMER = 'Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.';
 
+const KEYS = JSON.parse(fs.readFileSync(path.join(root, 'docs/keybindings.json'), 'utf8'));
+
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/ /g, '-');
 const absolute = (md) => md
   .replace(/\]\(#/g, `](${REPO}#`)
@@ -61,6 +63,15 @@ function tables(pkg, body) {
   return out.join('\n');
 }
 
+/** The part of our keymap that is about this extension, ready to paste. Nothing binds these keys by itself. */
+function shortcuts(pkg) {
+  const own = new Set(((pkg.contributes || {}).commands || []).map((x) => x.command));
+  const mine = KEYS.filter((k) => own.has(k.command)), keys = new Set(mine.map((k) => k.key));
+  if (!mine.length) return '';
+  const rows = KEYS.filter((k) => own.has(k.command) || (k.command.startsWith('-') && keys.has(k.key)));
+  return ['## Shortcuts', '', 'The extension does not take keys from your editor. To get the JetBrains ones (macOS), run **Preferences: Open Keyboard Shortcuts (JSON)** and add:', '', '```json', rows.map((k) => `  ${JSON.stringify(k)}`).join(',\n').replace(/^/, '[\n') + '\n]', '```', ''].join('\n');
+}
+
 function packList(pkg, all) {
   const lines = ['## What it installs', ''];
   for (const id of pkg.extensionPack) {
@@ -85,15 +96,17 @@ function build() {
     const parts = [`# ${pkg.displayName}`, '', pkg.description, ''];
     if (pkg.extensionPack) {
       parts.push(packList(pkg, all));
-      if (!pkg.extensionPack.includes('ide-kit.workbench-look')) parts.push(`The optional [Workbench Look](${REPO}#workbench-look) is not part of the pack: it modifies Cursor's installed files, so install it on its own if you want it.`, '');
+      parts.push(`The extensions do not take keys from your editor. For the JetBrains shortcuts copy the [keymap](${REPO}#keymap).`, '');
+      if (!pkg.extensionPack.includes('ide-kit.workbench-look')) parts.push(`The optional [Workbench Look](${REPO}#workbench-look) is not part of the pack: it modifies the installed files of the editor, so install it on its own if you want it.`, '');
     } else {
       const body = (secs[anchor] || '').split('\n').filter((l) => l.trim() !== `\`ide-kit.${d}\``).join('\n').trim();
       if (!body) throw new Error(`No README section for ${d} (#${anchor})`);
       parts.push('## Features', '', absolute(body), '');
       const t = tables(pkg, body);
       if (t) parts.push(t);
+      parts.push(shortcuts(pkg));
     }
-    parts.push(`Part of [IDE Kit](${REPO}#${anchor}), small extensions that bring JetBrains IDE habits to Cursor. Full documentation, keymap and recommended settings are in the [main README](${REPO}#readme).`, '', DISCLAIMER, '');
+    parts.push(`Part of [IDE Kit](${REPO}#${anchor}), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](${REPO}#readme).`, '', DISCLAIMER, '');
     result[d] = parts.join('\n').replace(/\n{3,}/g, '\n\n');
   }
   return result;

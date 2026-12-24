@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7 (2026-12-24)
+
+- The description is up to date. Nothing changed in the extension.
+
 ## 0.2.6 (2026-12-22)
 
 - A changed file no longer shows its git letter twice ("M, M"): the extension turns off the built-in git decorations, which it replaces. If you set `git.decorations.enabled` to true yourself, the built-in letters are used.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.11 (2026-12-24)
+
+- In VS Code the floating debug toolbar no longer covers the input field of the Evaluate window.
+
 ## 0.3.10 (2026-12-24)
 
 - **Debug a whole Procfile** with overmind or foreman: a `procfile` entry in `launch.json` starts everything in it, with breakpoints in every Ruby process you name. The output of all of them is in the Debug Console, and Stop ends them all. Cmd+click opens the files that Rails names in it.

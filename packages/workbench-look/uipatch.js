@@ -4,6 +4,7 @@ const path = require('path');
 const { FILES, TAGS, workbenchDir, unpatch } = require('./unpatch');
 
 const [CSS_TAG, JS_TAG] = TAGS;
+const EDITOR = vscode.env.appName || 'the editor';
 const LEGACY = ['rubymine-ui.css', 'rubymine-ui.js'];
 
 function dir() {
@@ -83,7 +84,7 @@ function terminalTabs(context) {
   if (context.globalState.get('ideKit.terminalTabs.offered')) return;
   context.globalState.update('ideKit.terminalTabs.offered', true);
   vscode.window.showInformationMessage(
-    'Show terminal tabs on top, like RubyMine? This turns off Cursor\'s terminal list on the side of the panel (terminal.integrated.tabs.enabled).',
+    'Show terminal tabs on top, like RubyMine? This turns off the editor\'s own terminal list on the side of the panel (terminal.integrated.tabs.enabled).',
     'Tabs on Top', 'Not Now',
   ).then((a) => a === 'Tabs on Top' && term.update('tabs.enabled', false, vscode.ConfigurationTarget.Global));
 }
@@ -97,7 +98,7 @@ function activate(context) {
       vscode.commands.executeCommand('workbench.action.reloadWindow');
     }),
     vscode.commands.registerCommand('ideKit.uiPatch.remove', async () => {
-      const ok = await vscode.window.showWarningMessage('Remove the IDE Kit UI patch from Cursor?', { modal: true, detail: 'Green test rows, status bar layout, search tweaks, merge arrows and tab double-click go away after reload.' }, 'Remove');
+      const ok = await vscode.window.showWarningMessage(`Remove the IDE Kit UI patch from ${EDITOR}?`, { modal: true, detail: 'Green test rows, status bar layout, search tweaks, merge arrows and tab double-click go away after reload.' }, 'Remove');
       if (ok !== 'Remove') return;
       await context.globalState.update('ideKit.uiPatch.disabled', true);
       await vscode.workspace.getConfiguration('ideKit').update('uiPatch.enabled', false, vscode.ConfigurationTarget.Global);
@@ -122,7 +123,7 @@ function activate(context) {
     if (context.globalState.get('ideKit.uiPatch.asked')) return;
     context.globalState.update('ideKit.uiPatch.asked', true);
     vscode.window.showInformationMessage(
-      'IDE Kit can patch the Cursor workbench (panel actions row, popup placement, green test rows, blame colors). It copies two files into the Cursor installation, so Cursor may report it as corrupted, and Cursor\'s license (EULA section 1.3) does not allow modifying the software. Enable it at your own risk?',
+      `IDE Kit can patch the workbench of ${EDITOR} (panel actions row, popup placement, green test rows, blame colors). It copies two files into the installation, so ${EDITOR} may report it as corrupted, and the license of the editor may not allow modifying it${/cursor|grok/i.test(EDITOR) ? ' (here it does not: EULA section 1.3)' : ''}. Enable it at your own risk?`,
       'Enable UI Patch', 'Not Now',
     ).then((a) => a === 'Enable UI Patch' && vscode.commands.executeCommand('ideKit.uiPatch.apply'));
     return;
@@ -133,7 +134,7 @@ function activate(context) {
     return;
   }
   if (changed) {
-    vscode.window.showInformationMessage('IDE Kit UI patch was (re)applied to Cursor. Reload the window to see it.', 'Reload Window').then((a) => a && vscode.commands.executeCommand('workbench.action.reloadWindow'));
+    vscode.window.showInformationMessage(`IDE Kit UI patch was (re)applied to ${EDITOR}. Reload the window to see it.`, 'Reload Window').then((a) => a && vscode.commands.executeCommand('workbench.action.reloadWindow'));
   }
 }
 

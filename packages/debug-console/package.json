@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Evaluate Expression & Debug Console",
   "description": "Evaluate Expression in a window of its own, as in RubyMine and IntelliJ IDEA: several lines, completion, history and a result you can open. Plus scroll buttons for the Debug Console.",
   "icon": "icon.png",
-  "version": "0.3.10",
+  "version": "0.3.11",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {

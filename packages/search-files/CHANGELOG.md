@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6 (2026-12-24)
+
+- The list of files was empty in VS Code, VSCodium and Devin Desktop, and on Intel Macs, unless ripgrep was installed with Homebrew. The one inside the editor is found now.
+
 ## 0.2.5 (2026-12-17)
 
 - Each file in the popup shows its icon from the current file icon theme, like in JetBrains IDEs.

@@ -25,7 +25,7 @@ JetBrains-style Changes view with commit, rollback and diff, a Shelf for parked 
   - Prev and Next (F7, Shift+F7) jump between changes;
   - the Result can be edited by hand, with its own Undo (Cmd+Z);
   - code is colored with the editor's grammars and theme, through a bundled [Shiki](https://github.com/shikijs/shiki);
-  - set `ideKit.changes.mergeEditor` to `cursor` to use the merge editor built into Cursor.
+  - set `ideKit.changes.mergeEditor` to `cursor` to use the merge editor built into the editor.
 
 <p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/merge.png" width="760" alt="Merge window with Yours, Result and Theirs side by side and arrows on each change"></p>
 
@@ -52,6 +52,18 @@ JetBrains-style Changes view with commit, rollback and diff, a Shelf for parked 
 | IDE Kit: Abort Rebase / Merge / Cherry-Pick | `ideKit.conflicts.abort` |
 | IDE Kit: Import Patches… | `ideKit.shelf.importPatches` |
 
-Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#changes--shelf), small extensions that bring JetBrains IDE habits to Cursor. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
+## Shortcuts
+
+The extension does not take keys from your editor. To get the JetBrains ones (macOS), run **Preferences: Open Keyboard Shortcuts (JSON)** and add:
+
+```json
+[
+  {"key":"cmd+k","command":"-git.commitAll"},
+  {"key":"cmd+2","command":"ideKit.changes.show","when":"activeViewlet != 'workbench.view.scm'"},
+  {"key":"cmd+k","command":"ideKit.changes.focusMessage","when":"!terminalFocus"}
+]
+```
+
+Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#changes--shelf), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 
 Not affiliated with JetBrains s.r.o. or Anysphere, Inc. JetBrains and RubyMine are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.

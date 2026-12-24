@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.10 (2026-12-24)
+
+- The description is up to date. Nothing changed in the extension.
+
 ## 0.2.9 (2026-12-23)
 
 - Cmd+click on a class, constant, method or scope where it is declared always shows its usages, also while Ruby LSP is still starting or finds none. Workbench Look is no longer needed for it.

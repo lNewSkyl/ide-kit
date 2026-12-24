@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Rails I18n",
   "description": "Hover, go to definition, and create or edit translations for Rails i18n keys from the editor.",
   "icon": "icon.png",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -49,23 +49,27 @@
     "menus": {
       "commandPalette": [
         {
+          "command": "ideKit.i18n.reload",
+          "when": "ideKit.i18n"
+        },
+        {
           "command": "ideKit.i18n.create",
-          "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb"
+          "when": "ideKit.i18n && editorLangId =~ /^(ruby|haml|slim|erb|js-erb)$/"
         },
         {
           "command": "ideKit.i18n.edit",
-          "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb"
+          "when": "ideKit.i18n && editorLangId =~ /^(ruby|haml|slim|erb|js-erb)$/"
         }
       ],
       "editor/context": [
         {
           "command": "ideKit.i18n.create",
-          "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb",
+          "when": "ideKit.i18n && editorLangId =~ /^(ruby|haml|slim|erb|js-erb)$/",
           "group": "1_modification@90"
         },
         {
           "command": "ideKit.i18n.edit",
-          "when": "editorLangId == ruby || editorLangId == haml || editorLangId == slim || editorLangId == erb || editorLangId == js-erb",
+          "when": "ideKit.i18n && editorLangId =~ /^(ruby|haml|slim|erb|js-erb)$/",
           "group": "1_modification@91"
         }
       ]

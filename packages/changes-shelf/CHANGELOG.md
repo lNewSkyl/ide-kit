@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.17 (2026-12-24)
+
+- Shelve Changes starts with the files that are ticked in Changes. Before, new files were ticked as well, so one Enter moved them to the shelf too.
+- In a project without JetBrains files the shelf no longer shows up among the unversioned files.
+- Messages say "1 file" and "3 files" instead of "file(s)".
+- On Windows and Linux, Rollback works with Ctrl+Alt+Z and the buttons name the keys used there.
+
 ## 0.2.16 (2026-12-23)
 
 - When a commit fails, for example because of a hook, the files are no longer left staged, so the change bars in the gutter stay. What you had staged yourself is kept.

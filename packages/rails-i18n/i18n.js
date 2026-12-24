@@ -546,6 +546,8 @@ function activate(context) {
   const folder = vscode.workspace.workspaceFolders && vscode.workspace.workspaceFolders[0];
   if (!folder || !fs.existsSync(path.join(folder.uri.fsPath, 'config/locales'))) return;
   root = folder.uri.fsPath;
+  // The commands exist only here, so only here the menus offer them.
+  vscode.commands.executeCommand('setContext', 'ideKit.i18n', true);
   const selector = LANGS.map((language) => ({ language, scheme: 'file' }));
   let timer = null;
   const reload = () => {

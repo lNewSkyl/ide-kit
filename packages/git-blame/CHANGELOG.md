@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 (2026-12-24)
+
+- The description is up to date. Nothing changed in the extension.
+
 ## 0.3.0 (2026-12-23)
 
 - The blame column is as wide as the longest name in the file, with no gap before the code, and shows last names, like in JetBrains IDEs. Lines you have not committed stay empty, and the column keeps up while you type.

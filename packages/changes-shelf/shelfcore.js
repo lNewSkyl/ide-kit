@@ -199,7 +199,10 @@ function shelfName(description, root) {
 function writeShelf(root, description, patchText) {
   const dir = path.join(root, '.idea/shelf');
   const name = shelfName(description, root);
+  const first = !fs.existsSync(dir);
   fs.mkdirSync(path.join(dir, name), { recursive: true });
+  // JetBrains IDEs keep the shelf out of Git with the .gitignore of a project they made. Without one it would show up among the changes.
+  if (first && !fs.existsSync(path.join(root, '.idea/.gitignore'))) fs.writeFileSync(path.join(dir, '.gitignore'), '*\n');
   const patchPath = path.join(dir, name, 'shelved.patch');
   fs.writeFileSync(patchPath, patchText);
   const xmlPath = path.join(dir, name.replace(/[^A-Za-z0-9._-]/g, '_') + '.xml');
@@ -257,4 +260,7 @@ function tmpFile(content) {
   return p;
 }
 
-module.exports = { listShelves, parsePatch, applyHunks, applyHunksFuzzy, writeShelf, setRecycled, setDescription, gitPatch, toIdeaPatch, tmpFile, splitText };
+/** "1 file", "3 files". */
+const filesOf = (n, kind = '') => `${n} ${kind}file${n === 1 ? '' : 's'}`;
+
+module.exports = { filesOf, listShelves, parsePatch, applyHunks, applyHunksFuzzy, writeShelf, setRecycled, setDescription, gitPatch, toIdeaPatch, tmpFile, splitText };

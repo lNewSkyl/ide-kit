@@ -3,6 +3,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { root, git, out, refreshScm, gitUri } = require('./gitutil');
+const { filesOf } = require('./shelfcore');
 const { rollbackFiles } = require('./rollbackcore');
 const { parse } = require('./gitstatus');
 const { isTestPath } = require('./testpath');
@@ -174,7 +175,7 @@ async function confirmRollback(list, title) {
 
 async function rollback(arg) {
   const list = targets(arg).filter((f) => f.status !== '?' && f.status !== 'C');
-  if (list.length) await confirmRollback(list, `Rollback changes in ${list.length} file(s)?`);
+  if (list.length) await confirmRollback(list, `Rollback changes in ${filesOf(list.length)}?`);
 }
 
 async function rollbackAll() {
@@ -186,7 +187,7 @@ async function rollbackAll() {
     return;
   }
   const conflicts = files.filter((f) => f.status === 'C').length;
-  await confirmRollback(list, `Rollback ALL changes (${list.length} file${list.length === 1 ? '' : 's'})?${conflicts ? ` ${conflicts} file(s) with merge conflicts are skipped.` : ''}`);
+  await confirmRollback(list, `Rollback ALL changes (${filesOf(list.length)})?${conflicts ? ` Files with merge conflicts are skipped: ${conflicts}.` : ''}`);
 }
 
 async function addToVcs(arg) {
@@ -201,7 +202,7 @@ async function addToVcs(arg) {
 async function deleteFiles(arg) {
   const list = targets(arg).filter((f) => f.status !== 'D');
   if (!list.length) return;
-  const choice = await vscode.window.showWarningMessage(`Delete ${list.length} file(s)?`, { modal: true, detail: list.map((f) => f.path).join('\n') + '\n\nFiles go to the Trash.' }, 'Delete');
+  const choice = await vscode.window.showWarningMessage(`Delete ${filesOf(list.length)}?`, { modal: true, detail: list.map((f) => f.path).join('\n') + '\n\nFiles go to the Trash.' }, 'Delete');
   if (choice !== 'Delete') return;
   for (const f of list) await vscode.workspace.fs.delete(vscode.Uri.file(path.join(root(), f.path)), { useTrash: true });
   await reload();
@@ -263,7 +264,7 @@ async function commit({ message, amend, push }) {
   await context.workspaceState.update('ideKit.commitMessage', '');
   await refreshScm();
   await reload();
-  vscode.window.showInformationMessage(op === 'merge' ? `Merge committed: ${head}` : `${list.length} file(s) committed: ${head}`);
+  vscode.window.showInformationMessage(op === 'merge' ? `Merge committed: ${head}` : `${filesOf(list.length)} committed: ${head}`);
   if (push) {
     const branches = peer('git-branches');
     if (branches) await branches.pushCurrent();
@@ -346,6 +347,7 @@ button{font-family:inherit;font-size:inherit;padding:4px 14px;border-radius:3px;
 </div>
 <script nonce="${nonce}">
 const vscode=acquireVsCodeApi();
+const MAC=/Mac/.test(navigator.platform);
 const st=vscode.getState()||{collapsed:{},commitH:150};
 const tree=document.getElementById('tree'),msg=document.getElementById('msg'),amend=document.getElementById('amend'),commitBox=document.getElementById('commit');
 commitBox.style.height=st.commitH+'px';
@@ -407,7 +409,7 @@ function render(){
       const act=(g,t,type)=>{const a=el('span','act',g);a.title=t;a.addEventListener('click',e=>{e.stopPropagation();select(i,false,false);vscode.postMessage({type,path:r.f.path});});acts.appendChild(a);};
       if(r.f.status==='S')act(MERGE,'Merge…','merge');
       else if(r.f.status==='C')act(MERGE,'Merge…','merge');
-      else{act(DIFF,'Show Diff (⌘D)','diff');if(r.f.status==='?')act(ADD,'Add to VCS','add');else act(DISCARD,'Rollback (⌥⌘Z)','rollback');}
+      else{act(DIFF,MAC?'Show Diff (⌘D)':'Show Diff (Ctrl+D)','diff');if(r.f.status==='?')act(ADD,'Add to VCS','add');else act(DISCARD,MAC?'Rollback (⌥⌘Z)':'Rollback (Ctrl+Alt+Z)','rollback');}
       d.appendChild(acts);
       d.dataset.vscodeContext=JSON.stringify({webviewSection:'rmFile',rmStatus:r.f.label,path:r.f.path,preventDefaultContextMenuItems:true});
     }else if(r.kind==='dir'){
@@ -466,7 +468,7 @@ tree.addEventListener('keydown',e=>{
   else if(e.key==='Enter'&&r){e.preventDefault();if(r.kind==='file')vscode.postMessage({type:'open',path:r.f.path});else toggle(r);}
   else if(e.key===' '&&r){e.preventDefault();const ps=selPaths();const all=rows.filter(x=>sel.has(x.key)).flatMap(x=>x.files);vscode.postMessage({type:'check',paths:ps,on:!all.every(f=>f.checked)});}
   else if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='d'){e.preventDefault();vscode.postMessage({type:'diff'});}
-  else if(e.metaKey&&e.altKey&&(e.key.toLowerCase()==='z'||e.code==='KeyZ')){e.preventDefault();vscode.postMessage({type:'rollback'});}
+  else if((e.metaKey||e.ctrlKey)&&e.altKey&&(e.key.toLowerCase()==='z'||e.code==='KeyZ')){e.preventDefault();vscode.postMessage({type:'rollback'});}
   else if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='a'){e.preventDefault();sel=new Set(rows.map(x=>x.key));render();sendSel();}
   else if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();msg.focus();}
   else if((e.key==='Delete'||e.key==='Backspace')&&!e.altKey&&!e.shiftKey&&r){e.preventDefault();vscode.postMessage({type:'delete'});}
@@ -588,4 +590,7 @@ function activate(ctx) {
   reload();
 }
 
-module.exports = { activate, parse, onDidChangeFiles: changeEmitter.event, getFiles: () => files };
+/** Whether the panel has the file ticked. It may not have seen the newest files yet: those start like all others, without new ones. */
+const isTicked = (rel, untracked) => (seen.has(rel) ? checked.has(rel) : !untracked);
+
+module.exports = { activate, isTicked, parse, onDidChangeFiles: changeEmitter.event, getFiles: () => files };

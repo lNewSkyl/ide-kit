@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.15 (2026-12-24)
+
+- The branches popup names the shortcuts you really have for Update Project, Commit and Push. Before, it always showed those of JetBrains IDEs, even where they did something else.
+
 ## 0.2.14 (2026-12-23)
 
 - The Push window fits light themes: file names take their colors from the theme, test files have a light green background. Its checkbox fits dark ones.

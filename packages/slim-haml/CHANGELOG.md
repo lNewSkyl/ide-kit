@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4 (2026-12-24)
+
+- The description is up to date. Nothing changed in the extension.
+
 ## 0.2.3 (2026-12-16)
 
 - The package keywords now show as tags on Open VSX.

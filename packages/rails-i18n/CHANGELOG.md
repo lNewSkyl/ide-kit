@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.10 (2026-12-24)
+
+- The commands are offered only in projects with `config/locales`. Elsewhere they were in the menus of Ruby files and failed with "command not found".
+- The README says that only the English locale is supported.
+
 ## 0.2.9 (2026-12-23)
 
 - Inline translations are light gray in light themes instead of dark.

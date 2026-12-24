@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7 (2026-12-24)
+
+- The search answered "ripgrep not found" in VS Code, VSCodium and Devin Desktop, and on Intel Macs, unless ripgrep was installed with Homebrew. The one inside the editor is found now.
+
 ## 0.2.6 (2026-12-23)
 
 - Results show up in VS Code and Devin Desktop too. There the list used to stay empty.
