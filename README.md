@@ -215,7 +215,7 @@ The same extension **stops what debugging started** when the editor closes, relo
 - **Find Usages** (Alt+F7).
   - Results are grouped by file, line and code, with test files highlighted in green and listed after the app code.
   - Usages of a scope or class method are limited to its own model: calls on other models with the same method name are skipped.
-- **Go to Related** (Ctrl+Cmd+Up) and **Go to Test** (Cmd+Shift+T), with gutter icons linking controllers and views; clicking an icon needs [Workbench Look](#workbench-look).
+- **Go to Related** (Ctrl+Cmd+Up) and **Go to Test** (Cmd+Shift+T) for RSpec and Minitest, with gutter icons linking controllers and views; clicking an icon needs [Workbench Look](#workbench-look).
 - The popups preview the same way as [Search Files](#search-files).
 
 ### Search Files

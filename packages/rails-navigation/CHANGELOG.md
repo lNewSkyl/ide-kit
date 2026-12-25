@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.11 (2026-12-25)
+
+- Go to Test, Go to Related and Find Usages of a controller action also know Minitest: `test/models/user_test.rb`, `test/controllers`, `test/integration`. Before, only RSpec files were found, and in a project with a `test` folder Create Test made a spec.
+
 ## 0.2.10 (2026-12-24)
 
 - The description is up to date. Nothing changed in the extension.

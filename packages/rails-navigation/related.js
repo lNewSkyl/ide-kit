@@ -95,31 +95,39 @@ function publicActions(doc) {
   return out;
 }
 
+const TEST_RE = /^(?:spec\/.+_spec|test\/.+_test)\.rb$/;
+
+/** Rails makes a `test` folder unless the project chose RSpec. */
+function usesMinitest(root) {
+  return fs.existsSync(path.join(root, 'test')) && !fs.existsSync(path.join(root, 'spec'));
+}
+
 function specFor(root, r) {
-  if (/_spec\.rb$/.test(r)) return [];
+  if (TEST_RE.test(r)) return [];
   const base = r.replace(/\.rb$/, '');
   const out = [];
-  const add = (p) => out.push(path.join(root, 'spec', `${p}_spec.rb`));
+  const add = (p) => out.push(p);
   let m;
   if ((m = /^app\/(.+)$/.exec(base))) {
     add(m[1]);
     const c = /^controllers\/(.+)_controller$/.exec(m[1]);
-    if (c) add(`requests/${c[1]}`);
+    if (c) add(`requests/${c[1]}`), add(`integration/${c[1]}`);
   } else if (base.startsWith('lib/')) {
     add(base);
     add(base.slice(4));
   } else {
     add(base);
   }
-  return [...new Set(out)];
+  const files = (dir) => [...new Set(out)].map((p) => path.join(root, dir, `${p}_${dir}.rb`));
+  return usesMinitest(root) ? [...files('test'), ...files('spec')] : [...files('spec'), ...files('test')];
 }
 
 function sourceFor(root, r) {
-  const m = /^spec\/(.+)_spec\.rb$/.exec(r);
+  const m = /^(spec|test)\/(.+)_\1\.rb$/.exec(r);
   if (!m) return [];
-  const p = m[1];
+  const p = m[2];
   const out = [path.join(root, 'app', `${p}.rb`), path.join(root, `${p}.rb`), path.join(root, 'lib', `${p}.rb`)];
-  const req = /^requests\/(.+)$/.exec(p);
+  const req = /^(?:requests|integration)\/(.+)$/.exec(p);
   if (req) out.push(path.join(root, 'app/controllers', `${req[1]}_controller.rb`));
   return [...new Set(out)];
 }
@@ -198,7 +206,9 @@ function className(r) {
 async function createTest(root, r, file) {
   const choice = await vscode.window.showInformationMessage(`No test found for ${path.basename(r)}.`, 'Create Test');
   if (choice !== 'Create Test') return;
-  const body = `# frozen_string_literal: true\n\nrequire 'rails_helper'\n\nRSpec.describe ${className(r)} do\nend\n`;
+  const body = /_test\.rb$/.test(file)
+    ? `# frozen_string_literal: true\n\nrequire 'test_helper'\n\nclass ${className(r)}Test < ActiveSupport::TestCase\nend\n`
+    : `# frozen_string_literal: true\n\nrequire 'rails_helper'\n\nRSpec.describe ${className(r)} do\nend\n`;
   fs.mkdirSync(path.dirname(file), { recursive: true });
   if (!exists(file)) fs.writeFileSync(file, body);
   await open(file, 4);
@@ -210,7 +220,7 @@ async function gotoTest() {
   const root = folder(ed.document.uri);
   if (!root) return;
   const r = rel(root, ed.document.uri.fsPath);
-  if (/_spec\.rb$/.test(r)) {
+  if (TEST_RE.test(r)) {
     if (!(await pick(root, 'Choose Tested Class', sourceFor(root, r).map((file) => ({ group: 'Tested Class', file }))))) vscode.window.setStatusBarMessage('No tested class found', 3000);
     return;
   }

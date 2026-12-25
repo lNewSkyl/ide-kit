@@ -116,14 +116,14 @@ async function methodScope(root, file, doc) {
   if (!m || /^(application|concerns\/)/.test(m[1]) || !doc) return ['.'];
   const chain = namespaceAt(doc, 0);
   const klass = chain[chain.length - 1];
-  const scope = [rel, `app/views/${m[1]}`, `spec/controllers/${m[1]}_controller_spec.rb`, `spec/requests/${m[1]}`, `spec/requests/${m[1]}_spec.rb`];
+  const scope = [rel, `app/views/${m[1]}`, `spec/controllers/${m[1]}_controller_spec.rb`, `spec/requests/${m[1]}`, `spec/requests/${m[1]}_spec.rb`, `test/controllers/${m[1]}_controller_test.rb`, `test/integration/${m[1]}`, `test/integration/${m[1]}_test.rb`];
   if (klass) {
     const subs = await rg(root, `<\\s*(?:\\w+::)*${escape(klass)}\\b`, ['app/controllers']);
     for (const h of subs) {
       const r = path.relative(root, h.file).split(path.sep).join('/');
       scope.push(r);
       const s = /^app\/controllers\/(.+)_controller\.rb$/.exec(r);
-      if (s) scope.push(`app/views/${s[1]}`, `spec/controllers/${s[1]}_controller_spec.rb`);
+      if (s) scope.push(`app/views/${s[1]}`, `spec/controllers/${s[1]}_controller_spec.rb`, `test/controllers/${s[1]}_controller_test.rb`);
     }
   }
   return [...new Set(scope)].filter((p) => fs.existsSync(path.join(root, p)));
