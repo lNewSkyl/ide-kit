@@ -23,6 +23,8 @@ const words = (s) => s
 
 edit('package.json', (text) => {
   const p = JSON.parse(words(text));
+  // The Marketplace refuses this one as "suspicious content" and names no reason. Others got past that by dropping all keywords.
+  if (p.name === 'find-in-files') delete p.keywords;
   p.name = nameOf(p.name);
   for (const key of ['extensionPack', 'extensionDependencies']) if (p[key]) p[key] = p[key].map(idOf);
   return JSON.stringify(p, null, 2) + '\n';
