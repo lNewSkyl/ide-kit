@@ -245,26 +245,44 @@ function decorate(ed) {
     const names = new Set(listDir(c.viewsDir).filter((n) => VIEW_EXT.test(n)).map(viewName));
     for (const a of publicActions(ed.document)) {
       if (names.has(a.name)) {
-        views.push({ range: new vscode.Range(a.line, 0, a.line, 0), hoverMessage: `Go to view of #${a.name}` });
+        views.push({ range: new vscode.Range(a.line, 0, a.line, 0) });
         lines.set(a.line, { kind: 'view', action: a.name });
       }
     }
   } else {
     const v = viewOwner(root, r);
     if (v && v.action && actionLine(v.file, v.action) > 0) {
-      ctrls.push({ range: new vscode.Range(0, 0, 0, 0), hoverMessage: `Go to #${v.action}` });
+      ctrls.push({ range: new vscode.Range(0, 0, 0, 0) });
       lines.set(0, { kind: 'ctrl' });
     }
   }
   marks.set(ed.document.uri.toString(), lines);
+  if (ed === vscode.window.activeTextEditor) vscode.commands.executeCommand('setContext', 'ideKit.related.lines', [...lines.keys()].map((l) => l + 1));
   ed.setDecorations(viewDeco, views);
   ed.setDecorations(ctrlDeco, ctrls);
 }
 
-async function gutterClick() {
+/** The editor does not tell an extension about a click on its icon, so the way there is also in a popup over the line. */
+const hover = {
+  provideHover(doc, pos) {
+    const mark = (marks.get(doc.uri.toString()) || new Map()).get(pos.line);
+    const root = mark && folder(doc.uri);
+    if (!root) return undefined;
+    const r = rel(root, doc.uri.fsPath);
+    const v = mark.kind === 'ctrl' && viewOwner(root, r);
+    const to = mark.kind === 'view' ? viewsFor(root, r, mark.action).map((file) => ({ file, line: 0, name: path.basename(file) })) : v ? [{ file: v.file, line: actionLine(v.file, v.action), name: `${path.basename(v.file)} #${v.action}` }] : [];
+    if (!to.length) return undefined;
+    const text = new vscode.MarkdownString(to.map((t) => `$(arrow-right) [${t.name.replace(/[\\[\]_*`]/g, '\\$&')}](command:ideKit.related.open?${encodeURIComponent(JSON.stringify([t.file, t.line]))})`).join('\n\n'), true);
+    text.isTrusted = { enabledCommands: ['ideKit.related.open'] };
+    return new vscode.Hover(text);
+  },
+};
+
+/** `at` comes from the menu of the line numbers. Without it the line is where Workbench Look has just clicked. */
+async function gutterClick(at) {
   const ed = vscode.window.activeTextEditor;
   if (!ed) return;
-  const line = ed.selection.start.line;
+  const line = at && at.lineNumber ? at.lineNumber - 1 : ed.selection.start.line;
   const pos = new vscode.Position(line, ed.document.lineAt(line).firstNonWhitespaceCharacterIndex);
   ed.selection = new vscode.Selection(pos, pos);
   const mark = (marks.get(ed.document.uri.toString()) || new Map()).get(line);
@@ -290,6 +308,9 @@ function activate(context) {
     viewDeco,
     ctrlDeco,
     vscode.window.onDidChangeVisibleTextEditors(refresh),
+    vscode.window.onDidChangeActiveTextEditor(refresh),
+    vscode.languages.registerHoverProvider(['ruby', 'erb', 'html.erb', 'slim', 'haml'].map((language) => ({ scheme: 'file', language })), hover),
+    vscode.commands.registerCommand('ideKit.related.open', open),
     vscode.workspace.onDidSaveTextDocument(refresh),
     vscode.workspace.onDidChangeTextDocument((e) => { if (vscode.window.visibleTextEditors.some((ed) => ed.document === e.document)) refresh(); }),
     vscode.commands.registerCommand('ideKit.related.goto', gotoRelated),

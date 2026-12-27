@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.17 (2026-12-28)
+
+- Selected text stays readable in VS Code. It used to disappear behind its own background.
+- Uninstalling the extension takes its patch out as soon as extensions restart. It used to take up to two full restarts of the editor.
+
 ## 0.2.16 (2026-12-24)
 
 - Messages and settings name the editor you use instead of always Cursor.

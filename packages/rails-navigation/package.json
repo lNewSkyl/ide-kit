@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Rails Navigation",
   "description": "Rails-aware Cmd+click, Find Usages limited to the right model, Choose Declaration, Go to Related and Go to Test.",
   "icon": "icon.png",
-  "version": "0.2.11",
+  "version": "0.2.12",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -41,7 +41,12 @@
       },
       {
         "command": "ideKit.related.gutterClick",
-        "title": "Open Related File from Gutter",
+        "title": "Go to View or Action",
+        "category": "IDE Kit"
+      },
+      {
+        "command": "ideKit.related.open",
+        "title": "Open Related File",
         "category": "IDE Kit"
       },
       {
@@ -62,10 +67,35 @@
           "when": "false"
         },
         {
+          "command": "ideKit.related.open",
+          "when": "false"
+        },
+        {
           "command": "ideKit.cmdClick",
           "when": "false"
         }
+      ],
+      "editor/lineNumber/context": [
+        {
+          "command": "ideKit.related.gutterClick",
+          "when": "editorLineNumber in ideKit.related.lines",
+          "group": "0_ideKit"
+        }
       ]
+    },
+    "configuration": {
+      "title": "IDE Kit: Rails Navigation",
+      "properties": {
+        "ideKit.railsCalls.color": {
+          "type": ["string", "object"],
+          "default": "",
+          "properties": {
+            "dark": { "type": "string" },
+            "light": { "type": "string" }
+          },
+          "markdownDescription": "Color of calls that Rails and RSpec give a meaning, such as `before_action`, `has_many`, `describe` and `link_to`. For example `#61afef`, or `{ \"dark\": \"#61afef\", \"light\": \"#4078f2\" }`. Empty: the same as other calls."
+        }
+      }
     },
     "keybindings": [
       {

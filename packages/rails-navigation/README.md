@@ -18,7 +18,9 @@ Rails-aware Cmd+click, Find Usages limited to the right model, Choose Declaratio
 - **Find Usages** (Alt+F7).
   - Results are grouped by file, line and code, with test files highlighted in green and listed after the app code.
   - Usages of a scope or class method are limited to its own model: calls on other models with the same method name are skipped.
-- **Go to Related** (Ctrl+Cmd+Up) and **Go to Test** (Cmd+Shift+T) for RSpec and Minitest, with gutter icons linking controllers and views; clicking an icon needs [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look).
+- **Go to Related** (Ctrl+Cmd+Up) and **Go to Test** (Cmd+Shift+T) for RSpec and Minitest, with gutter icons linking controllers and views. To follow one, point at the line and click the file in the popup, or right-click the icon. A plain click on the icon needs [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look).
+- **RSpec from the editor**, also without the `ruby-lsp-rspec` gem: run and debug a file, a group or one example, with failures next to the line. Add `"rubyLsp.featureFlags": { "fullTestDiscovery": false }` to your settings, or Ruby LSP shows its own button, which starts Minitest.
+- **Color for Rails calls.** Set `ideKit.railsCalls.color`, for example to `#61afef`, and `before_action`, `has_many`, `describe` or `link_to` stand out from your own methods.
 - The popups preview the same way as [Search Files](https://github.com/lNewSkyl/ide-kit#search-files).
 
 ## Commands

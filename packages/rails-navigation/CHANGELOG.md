@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.12 (2026-12-28)
+
+- Runs and debugs RSpec from the editor in projects without the `ruby-lsp-rspec` gem. There Ruby LSP takes specs for Minitest, so its run button starts the wrong command. Works once `rubyLsp.featureFlags` has `"fullTestDiscovery": false`, which also ends the long scan of all test files.
+- New setting `ideKit.railsCalls.color`: calls such as `before_action`, `has_many`, `describe` and `link_to` get a color of their own, as in RubyMine. Off by default.
+- The way from an action to its view and back no longer needs Workbench Look: point at the line and click the file in the popup, or right-click the icon and pick Go to View or Action.
+
 ## 0.2.11 (2026-12-25)
 
 - Go to Test, Go to Related and Find Usages of a controller action also know Minitest: `test/models/user_test.rb`, `test/controllers`, `test/integration`. Before, only RSpec files were found, and in a project with a `test` folder Create Test made a spec.

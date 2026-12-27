@@ -215,7 +215,9 @@ The same extension **stops what debugging started** when the editor closes, relo
 - **Find Usages** (Alt+F7).
   - Results are grouped by file, line and code, with test files highlighted in green and listed after the app code.
   - Usages of a scope or class method are limited to its own model: calls on other models with the same method name are skipped.
-- **Go to Related** (Ctrl+Cmd+Up) and **Go to Test** (Cmd+Shift+T) for RSpec and Minitest, with gutter icons linking controllers and views; clicking an icon needs [Workbench Look](#workbench-look).
+- **Go to Related** (Ctrl+Cmd+Up) and **Go to Test** (Cmd+Shift+T) for RSpec and Minitest, with gutter icons linking controllers and views. To follow one, point at the line and click the file in the popup, or right-click the icon. A plain click on the icon needs [Workbench Look](#workbench-look).
+- **RSpec from the editor**, also without the `ruby-lsp-rspec` gem: run and debug a file, a group or one example, with failures next to the line. Add `"rubyLsp.featureFlags": { "fullTestDiscovery": false }` to your settings, or Ruby LSP shows its own button, which starts Minitest.
+- **Color for Rails calls.** Set `ideKit.railsCalls.color`, for example to `#61afef`, and `before_action`, `has_many`, `describe` or `link_to` stand out from your own methods.
 - The popups preview the same way as [Search Files](#search-files).
 
 ### Search Files
@@ -262,7 +264,7 @@ The same extension **stops what debugging started** when the editor closes, relo
   - **Read before enabling.** It copies `ide-kit-ui.{js,css}` into the workbench folder of the editor and adds them to `workbench.html`. The license of your editor may not allow that: Cursor's, for one, forbids modifying the software (section 1.3 "Use Restrictions", shipped as `LICENSE.txt` inside Cursor.app). The decision and the risk are yours.
   - It is off until you agree: on first start the extension asks, or run `IDE Kit: Apply UI Patch` (it sets `ideKit.uiPatch.enabled`).
   - The editor may show a "your installation appears to be corrupt" notice, and its update removes the patch until the next start.
-  - Run `IDE Kit: Remove UI Patch` to undo it. Uninstalling the extension also removes the patch: the editor cleans up when it starts, so it may take two restarts.
+  - Run `IDE Kit: Remove UI Patch` to undo it. Uninstalling the extension also removes the patch: press Restart Extensions, then restart the editor.
   - It is not part of the extension packs: install `ide-kit.workbench-look` on its own.
 - **What it adds to the other extensions.**
   - Cmd+click on a method declaration opens [Find Usages](#rails-navigation); a click on a Related gutter icon opens the related file.
