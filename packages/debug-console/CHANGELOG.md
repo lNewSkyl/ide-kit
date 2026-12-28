@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.13 (2026-12-28)
+
+- The Evaluate button and the names in a result have their colors at once in a folder you have just trusted, not only after a reload of the window.
+
 ## 0.3.12 (2026-12-28)
 
 - The Evaluate window stays above the editor by itself. It was brought to the front again and again before, so the editor flickered and lost the focus while you selected code there.

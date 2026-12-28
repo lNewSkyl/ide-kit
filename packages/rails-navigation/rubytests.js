@@ -1,9 +1,18 @@
 const vscode = require('vscode');
 
+// Ruby LSP can miss the first request for its tests. A project where it has none is not asked again and again.
+const TRIES = 3;
+let asked = 0;
 let busy = false;
 
 const isTest = (uri) => /_(spec|test)\.rb$/.test(uri.fsPath);
 
+async function found() {
+  const ids = await vscode.commands.executeCommand('vscode.testing.getControllersWithTests');
+  return (ids || []).includes('rubyTests');
+}
+
+/** The run icons of an open file appear when its editor is opened again. */
 async function reattach() {
   for (const ed of vscode.window.visibleTextEditors) {
     if (!isTest(ed.document.uri) || !ed.viewColumn) continue;
@@ -17,17 +26,19 @@ async function reattach() {
 }
 
 async function ensure() {
-  if (busy) return;
+  if (busy || asked >= TRIES) return;
+  // Then the specs are run by this extension, see rspec.js.
+  if ((vscode.workspace.getConfiguration('rubyLsp').get('featureFlags') || {}).fullTestDiscovery === false) return;
   const ext = vscode.extensions.getExtension('Shopify.ruby-lsp');
   if (!ext || !ext.isActive) return;
   busy = true;
   try {
-    const ids = (await vscode.commands.executeCommand('vscode.testing.getControllersWithTests')) || [];
-    if (!ids.includes('rubyTests')) {
-      await vscode.commands.executeCommand('testing.refreshTests');
-      await new Promise((r) => setTimeout(r, 500));
-      await reattach();
-    }
+    if (await found()) { asked = TRIES; return; }
+    asked += 1;
+    await vscode.commands.executeCommand('testing.refreshTests');
+    await new Promise((r) => setTimeout(r, 500));
+    // Shows the neighbor tab for a moment, so only once and only when there is something to draw.
+    if (await found()) { asked = TRIES; await reattach(); }
   } catch {
   } finally {
     busy = false;

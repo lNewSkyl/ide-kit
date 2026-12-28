@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.14 (2026-12-28)
+
+- Opening a test no longer jumps to another tab and back half a second later.
+
 ## 0.2.13 (2026-12-28)
 
 - Cmd+click on the name of a class or method in its own declaration shows the usages at once. The editor used to wait for Ruby LSP, which reads every file of the project for them.

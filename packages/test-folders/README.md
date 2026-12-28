@@ -26,6 +26,16 @@ Override them under `workbench.colorCustomizations`.
 | `ideKit.testDeleted` | Deleted test file |
 | `ideKit.testUnversioned` | Unversioned test file |
 | `ideKit.testConflict` | Conflicted test file |
+| `gitDecoration.addedResourceForeground` | Color for added resources. |
+| `gitDecoration.modifiedResourceForeground` | Color for modified resources. |
+| `gitDecoration.deletedResourceForeground` | Color for deleted resources. |
+| `gitDecoration.renamedResourceForeground` | Color for renamed or copied resources. |
+| `gitDecoration.untrackedResourceForeground` | Color for untracked resources. |
+| `gitDecoration.ignoredResourceForeground` | Color for ignored resources. |
+| `gitDecoration.stageModifiedResourceForeground` | Color for modified resources which have been staged. |
+| `gitDecoration.stageDeletedResourceForeground` | Color for deleted resources which have been staged. |
+| `gitDecoration.conflictingResourceForeground` | Color for resources with conflicts. |
+| `gitDecoration.submoduleResourceForeground` | Color for submodule resources. |
 
 Part of [IDE Kit](https://github.com/lNewSkyl/ide-kit#test-folders), small extensions that bring JetBrains IDE habits to Cursor and VS Code. Full documentation, keymap and recommended settings are in the [main README](https://github.com/lNewSkyl/ide-kit#readme).
 

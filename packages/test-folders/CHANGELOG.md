@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.8 (2026-12-28)
+
+- Files get their colors at once in a folder you have just trusted. VS Code reads the colors of an extension only at the start of a window, so until a reload the names stayed white. The extension now also works before you trust the folder: it colors the test and excluded folders, and starts git only after that.
+- A closed folder with changed files inside keeps its color. It was lost a few seconds after the window opened.
+
 ## 0.2.7 (2026-12-24)
 
 - The description is up to date. Nothing changed in the extension.

@@ -47,6 +47,13 @@ function activate(context) {
     },
   };
 
+  // Asked to forget everything, the editor asks again only about the files on screen. A closed folder gets its color
+  // from the changed files inside, so they are named as well.
+  const redraw = () => {
+    emitter.fire(undefined);
+    if (status.size) emitter.fire([...status.keys()].map((f) => vscode.Uri.file(f)));
+  };
+
   // Every repository of the window, by the path the explorer uses: git resolves symlinks, the explorer does not.
   const repositories = async () => {
     const roots = new Map();
@@ -64,6 +71,8 @@ function activate(context) {
     return [...roots.values()].sort((a, b) => a.length - b.length);
   };
   const read = async () => {
+    // A repository can make git run its own commands, so nothing is started in a folder the person does not trust yet.
+    if (!vscode.workspace.isTrusted) return;
     const nextStatus = new Map();
     const nextIgnored = new Set();
     const repos = await repositories();
@@ -109,22 +118,28 @@ function activate(context) {
     vscode.workspace.onDidChangeConfiguration((e) => {
       const git = e.affectsConfiguration('git.decorations.enabled');
       if (git) native = vscode.workspace.getConfiguration('git').get('decorations.enabled');
-      if (git || affects(e)) emitter.fire(undefined);
+      if (git || affects(e)) redraw();
     }),
     vscode.workspace.onDidSaveTextDocument(reload),
     vscode.workspace.onDidChangeWorkspaceFolders(reload),
   );
-  const git = vscode.extensions.getExtension('vscode.git');
-  if (git) {
+  let hooked = false;
+  const hookGit = () => {
+    const git = !hooked && vscode.extensions.getExtension('vscode.git');
+    if (!git) return;
+    hooked = true;
     Promise.resolve(git.isActive ? git.exports : git.activate()).then((e) => {
       api = e.getAPI(1);
       const hook = (repo) => { context.subscriptions.push(repo.state.onDidChange(reload)); reload(); };
       api.repositories.forEach(hook);
       context.subscriptions.push(api.onDidOpenRepository(hook), api.onDidCloseRepository(reload));
     }, () => {});
-  }
+  };
+  // The git extension is off, and not even listed, until the folder is trusted.
+  context.subscriptions.push(vscode.extensions.onDidChange(hookGit), vscode.workspace.onDidGrantWorkspaceTrust(() => { hookGit(); reload(); }));
+  hookGit();
   reload();
-  for (const ms of [1500, 5000, 12000]) setTimeout(() => emitter.fire(undefined), ms);
+  for (const ms of [1500, 5000, 12000]) setTimeout(redraw, ms);
 }
 
 module.exports = { activate };

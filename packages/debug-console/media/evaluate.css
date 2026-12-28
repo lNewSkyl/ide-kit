@@ -4,7 +4,7 @@
   --quiet: color-mix(in srgb, var(--vscode-foreground) 68%, var(--window));
   --line: var(--vscode-panel-border, var(--vscode-widget-border, rgba(128, 128, 128, .3)));
   --row: var(--vscode-list-inactiveSelectionBackground);
-  --name: var(--vscode-ideKit-evaluateNameForeground);
+  --name: var(--vscode-ideKit-evaluateNameForeground, var(--vscode-debugTokenExpression-name));
   --number: #4dc9da; --list: #d8b85c; --object: #cf8264; --glass: #57965c;
 }
 .vscode-light { --number: #1593a5; --list: #9a7400; --object: #b3552f; --glass: #3d8b43; }
@@ -70,7 +70,7 @@ footer span { flex: 1; }
 #close, #evaluate { height: 24px; border-radius: 3px; cursor: pointer; }
 #close { width: 72px; border: 1px solid var(--line); background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); }
 #close:hover { background: var(--vscode-button-secondaryHoverBackground); }
-#evaluate { min-width: 82px; background: var(--vscode-ideKit-evaluateButtonBackground); color: #fff; font-weight: 600; }
+#evaluate { min-width: 82px; background: var(--vscode-ideKit-evaluateButtonBackground, #3574f0); color: #fff; font-weight: 600; }
 #evaluate:hover { filter: brightness(1.08); }
 .vscode-high-contrast #evaluate { color: var(--vscode-button-foreground); border: 1px solid var(--vscode-contrastBorder); }
 #help:focus-visible, #close:focus-visible, #evaluate:focus-visible { outline-offset: 1px; }
