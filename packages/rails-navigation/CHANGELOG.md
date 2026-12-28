@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.16 (2026-12-28)
+
+- With Workbench Look, Cmd+click on a translation key in a locale file shows its usages in the same popup as for methods. Needs Rails I18n 0.2.11.
+
 ## 0.2.15 (2026-12-28)
 
 - Cmd+click on a `let`, `subject` or helper method of the same spec goes to it at once, also without the `ruby-lsp-rspec` gem. It used to search every gem of the project first and find nothing.

@@ -110,7 +110,7 @@
   }
 
   let anchor = null;
-  const USAGES = /^(Method|Class|Module) .*\s\d+ usages?$|^Choose Declaration of /;
+  const USAGES = /^(Method|Class|Module|Translation) .*\s\d+ usages?$|^Choose Declaration of /;
   const POPUP = /^(Navigate to$|Views of #|Choose Related File|Choose Test|Choose Tested Class|Git Branches|Local branch |Remote branch |Create |Compare |Rename |Checkout Tag)/;
   const COMPACT = /^(Navigate to$|Views of #|Choose Related File|Choose Test|Choose Tested Class)/;
   const caretAnchor = () => {

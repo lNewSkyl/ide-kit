@@ -228,7 +228,7 @@ function usageItems(hits, root, len) {
       description: text + (isTest(h.file) ? TEST_MARK : ''),
       iconPath: vscode.ThemeIcon.File,
       resourceUri: vscode.Uri.file(h.file),
-      highlights: { description: [[start, Math.min(text.length, start + len)]] },
+      highlights: { description: [[start, Math.min(text.length, start + (h.len ?? len))]] },
       hit: h,
     };
   });
@@ -417,6 +417,27 @@ function settle(origin) {
   });
 }
 
+/** A key of a locale file. Rails I18n knows where it is used; one place the editor opens by itself. */
+async function keyUsages(doc, pos, root) {
+  const origin = { uri: doc.uri.toString(), line: pos.line };
+  const links = ((await vscode.commands.executeCommand('vscode.executeDefinitionProvider', doc.uri, pos)) || []).filter((l) => l.targetUri && l.originSelectionRange);
+  if (links.length < 2) return;
+  const cache = new Map();
+  const hits = links.map((l) => {
+    const r = l.targetSelectionRange || l.targetRange;
+    return { file: l.targetUri.fsPath, line: r.start.line, col: r.start.character, len: r.end.character - r.start.character, text: lineOf(l.targetUri.fsPath, r.start.line, cache) };
+  });
+  // The editor shows a list of its own or goes to the first place. Only the popup is needed.
+  await new Promise((r) => setTimeout(r, 250));
+  await vscode.commands.executeCommand('closeReferenceSearch').then(undefined, () => {});
+  const back = async () => {
+    if (!moved(origin)) return;
+    const ed = await vscode.window.showTextDocument(doc.uri, { preview: false, selection: new vscode.Selection(pos, pos) });
+    ed.revealRange(new vscode.Range(pos, pos), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
+  };
+  pick(`Translation ${doc.getText(links[0].originSelectionRange)}   ${hits.length} usages`, usageItems(hits, root, 0), 0, back);
+}
+
 async function cmdClick() {
   const ed = vscode.window.activeTextEditor;
   if (!ed) return;
@@ -424,10 +445,11 @@ async function cmdClick() {
   const pos = ed.selection.active;
   const sym = doc.languageId === 'ruby' ? symbolAt(doc, pos) : null;
   if (sym && sym.decl) return showUsages(landed(ed, sym.range, 4000));
-  const range = doc.getWordRangeAtPosition(pos, WORD);
-  if (!range) return;
   const folder = vscode.workspace.getWorkspaceFolder(doc.uri);
   const root = folder ? folder.uri.fsPath : path.dirname(doc.uri.fsPath);
+  if (/^config\/locales\/.*\.ya?ml$/.test(path.relative(root, doc.uri.fsPath).split(path.sep).join('/'))) return keyUsages(doc, pos, root);
+  const range = doc.getWordRangeAtPosition(pos, WORD);
+  if (!range) return;
   const origin = { uri: doc.uri.toString(), line: pos.line };
   const rel = await require('./navigate').relationTarget(doc, pos).catch(() => null);
   if (rel && rel.length === 1) {

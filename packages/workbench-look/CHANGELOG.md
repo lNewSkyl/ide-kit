@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.20 (2026-12-28)
+
+- The list of places where a translation key is used looks like the one for methods and opens next to the cursor.
+
 ## 0.2.19 (2026-12-28)
 
 - After an update of the extension, reloading the window is enough to see the new look. Before, VS Code could keep the old one until it was quit and started again.

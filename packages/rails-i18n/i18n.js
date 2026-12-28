@@ -47,7 +47,7 @@ function yamlEntries(text) {
     while (stack.length && stack[stack.length - 1].indent >= indent) stack.pop();
     stack.push({ indent, key });
     const hasValue = rest !== '' && !rest.startsWith('#') && !rest.startsWith('&');
-    entries.push({ line: i, indent, path: stack.map((s) => s.key), key, hasValue, rest });
+    entries.push({ line: i, indent, path: stack.map((s) => s.key), key, quoted: m[3] !== undefined, hasValue, rest });
     if (/^[|>][-+0-9]*\s*(#.*)?$/.test(rest)) blockIndent = indent;
   });
   return entries;
@@ -217,6 +217,13 @@ function findCalls(document) {
   const text = document.getText();
   const cached = callCache.get(document.uri.toString());
   if (cached && cached.version === document.version && cached.loaded === loaded && cached.text === text) return cached.calls;
+  const calls = parseCalls(document);
+  callCache.set(document.uri.toString(), { version: document.version, loaded, text, calls });
+  return calls;
+}
+
+function parseCalls(document) {
+  const text = document.getText();
   const calls = [];
   const rel = vscode.workspace.asRelativePath(document.uri, false);
   const bareAllowed = !/^\s*def\s+(?:self\.)?(?:t|translate)\b/m.test(text) && (document.languageId !== 'ruby' || /^app\/(views|controllers|helpers|mailers)\//.test(rel));
@@ -255,7 +262,6 @@ function findCalls(document) {
       full: key ? LOCALE + '.' + key : null,
     });
   }
-  callCache.set(document.uri.toString(), { version: document.version, loaded, text, calls });
   return calls;
 }
 
@@ -640,6 +646,7 @@ function activate(context) {
       if (editor) return edit(editor).catch((e) => vscode.window.showErrorMessage(e.message));
     }),
     vscode.commands.registerCommand('ideKit.i18n.reload', () => load(context)),
+    ...require('./keyusages').register(root, folder, { yamlEntries, parseCalls, resolveKey }),
   );
   load(context);
 }
@@ -667,4 +674,4 @@ function status(call) {
   return 'missing';
 }
 
-module.exports = { activate, yamlEntries, yamlScalar, planInsert, _test: { setStore, findCalls, status, targetFile, setFiles: (r, files) => { root = r; projectFiles = files; fileKeys = new Map(files.map((f) => [f, new Set(yamlEntries(fs.readFileSync(f, 'utf8')).map((e) => e.path.join('.')))])); } } };
+module.exports = { activate, yamlEntries, yamlScalar, planInsert, _test: { setStore, findCalls, parseCalls, resolveKey, status, targetFile, setFiles: (r, files) => { root = r; projectFiles = files; fileKeys = new Map(files.map((f) => [f, new Set(yamlEntries(fs.readFileSync(f, 'utf8')).map((e) => e.path.join('.')))])); } } };

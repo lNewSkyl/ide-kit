@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.11 (2026-12-28)
+
+- Cmd+click on a key in a locale file goes to the place where it is used, or lists the places when there are several. Go to References on a key does the same.
+
 ## 0.2.10 (2026-12-24)
 
 - The commands are offered only in projects with `config/locales`. Elsewhere they were in the menus of Ruby files and failed with "command not found".
