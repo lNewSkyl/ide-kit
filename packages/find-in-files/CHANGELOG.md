@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.8 (2026-12-28)
+
+- A second click on a result opens it. Before, only Enter did, unless Workbench Look was installed.
+- The description and its picture show the extension on its own, without Workbench Look.
+
 ## 0.2.7 (2026-12-24)
 
 - The search answered "ripgrep not found" in VS Code, VSCodium and Devin Desktop, and on Intel Macs, unless ripgrep was installed with Homebrew. The one inside the editor is found now.

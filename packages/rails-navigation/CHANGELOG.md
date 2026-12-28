@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.15 (2026-12-28)
+
+- Cmd+click on a `let`, `subject` or helper method of the same spec goes to it at once, also without the `ruby-lsp-rspec` gem. It used to search every gem of the project first and find nothing.
+- A second click on a usage opens it. Before, only Enter did, unless Workbench Look was installed.
+- The description no longer promises green rows for tests in the list of usages: those come with Workbench Look.
+
 ## 0.2.14 (2026-12-28)
 
 - Opening a test no longer jumps to another tab and back half a second later.

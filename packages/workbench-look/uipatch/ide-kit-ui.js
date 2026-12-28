@@ -299,7 +299,11 @@
       titleBranch.dataset.rmKey = key;
       const text = document.createElement('span');
       text.className = 'rm-tb-text';
-      if (label) for (const n of Array.from(label.childNodes)) text.appendChild(n.cloneNode(true));
+      if (label) for (const n of Array.from(label.childNodes)) {
+        const copy = n.nodeType === Node.TEXT_NODE ? document.createElement('span') : n.cloneNode(true);
+        if (n.nodeType === Node.TEXT_NODE) { copy.className = 'rm-tb-name'; copy.textContent = n.textContent; }
+        text.appendChild(copy);
+      }
       const chevron = document.createElement('span');
       chevron.className = 'codicon codicon-chevron-down';
       titleBranch.replaceChildren(text, chevron);
@@ -312,6 +316,12 @@
     const base = titleBranch.getBoundingClientRect().left - margin;
     const want = Math.max(10, clear - base);
     if (Math.abs(want - margin) > 0.5) titleBranch.style.marginLeft = want + 'px';
+    // A long branch ends before whatever is in the middle of the title bar.
+    const middle = left.parentElement.querySelector('.titlebar-center');
+    const next = middle && Array.from(middle.querySelectorAll('.window-title, .command-center .action-item')).map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0);
+    const start = next && next.length ? Math.min(...next.map((r) => r.left)) : 0;
+    const room = start ? Math.max(60, Math.floor(start - base - want - 8)) + 'px' : '';
+    if (titleBranch.style.maxWidth !== room) titleBranch.style.maxWidth = room;
   }
 
   function tick() {
@@ -443,8 +453,10 @@
     const [fb, wb] = bars.children;
     fb.firstChild.style.width = five + '%';
     wb.firstChild.style.width = week + '%';
-    fb.classList.toggle('warn', five >= 75 && five < 90);
-    fb.classList.toggle('crit', five >= 90);
+    for (const [bar, used] of [[fb, five], [wb, week]]) {
+      bar.classList.toggle('warn', used >= 75 && used < 90);
+      bar.classList.toggle('crit', used >= 90);
+    }
   }
   setInterval(() => { try { markUsage(); } catch (e) {} }, 1000);
 
@@ -538,7 +550,7 @@
     if (!row) return;
     const index = row.getAttribute('data-index');
     const now = Date.now();
-    confirm = lastDown.index === index && now - lastDown.t < 500 && row.classList.contains('focused');
+    confirm = lastDown.index === index && now - lastDown.t < 5000 && row.classList.contains('focused');
     lastDown.index = index;
     lastDown.t = confirm ? 0 : now;
     if (confirm || row.classList.contains('focused')) {

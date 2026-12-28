@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 (2026-12-28)
+
+- The column is colored by commit age, like in JetBrains IDEs. Workbench Look is not needed for it. `ideKit.blame.colors` turns the colors off.
+- GitLens shows the changed files of a commit as a tree.
+
 ## 0.3.1 (2026-12-24)
 
 - The description is up to date. Nothing changed in the extension.

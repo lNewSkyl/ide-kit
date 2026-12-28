@@ -4,7 +4,7 @@ JetBrains-style branches popup in the status bar: checkout, new branch, merge, r
 
 ## Features
 
-<p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/git-branches.png" width="750" alt="Git Branches popup with actions, recent, local and remote branches"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/git-branches.png" width="600" alt="Git Branches popup with actions, recent, local and remote branches"></p>
 
 - **Branches popup.** It opens from the branch in the status bar, or at the top left of the window with the `ideKit.ui.branchesInTitleBar` setting of [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look), and lists recent, local and remote branches. It supports:
   - Smart Checkout;

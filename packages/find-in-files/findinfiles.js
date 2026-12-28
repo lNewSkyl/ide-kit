@@ -174,7 +174,11 @@ async function findInFiles(resource) {
   qp.onDidAccept(async () => {
     const item = qp.activeItems[0];
     if (!item || !item.result) return;
-    if (Date.now() - activeAt < 50) return;
+    if (Date.now() - activeAt < 50) {
+      // The first click only previews. The editor reports the next click on the same row only when the row is not selected.
+      qp.selectedItems = [];
+      return;
+    }
     accepted = item.uri;
     qp.hide();
     const { line, col, len } = item.result;

@@ -6,7 +6,7 @@ File path and symbol breadcrumbs in the status bar with a Navigate to popup, lik
 
 - Breadcrumbs of the current file and symbol sit in the status bar.
 - Clicking them opens a "Navigate to" popup with every folder, the file and the symbols of the path: a symbol jumps to its code, a folder or the file is revealed in the explorer.
-- Pairs well with the [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look) settings that hide the top breadcrumbs.
+- To hide the path the editor shows above the code, set `breadcrumbs.enabled` to `false`.
 
 ## Commands
 

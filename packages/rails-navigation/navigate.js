@@ -381,6 +381,46 @@ async function resolve(doc, pos) {
   return methodTarget(root, doc, name, recv);
 }
 
+const HELPER = 'let_it_be|let|subject|def';
+
+/**
+ * A helper of RSpec used in the same file. Ruby LSP knows `let` only with the ruby-lsp-rspec gem, and without an answer
+ * the search used to go on through every gem. Blocks are told by indentation: a helper counts only inside its own block.
+ */
+function helperTarget(doc, pos) {
+  if (!/_spec\.rb$/.test(doc.uri.fsPath)) return null;
+  const range = doc.getWordRangeAtPosition(pos, WORD);
+  if (!range) return null;
+  const name = doc.getText(range);
+  const text = doc.lineAt(pos.line).text;
+  const before = text.slice(0, range.start.character);
+  if (!/^[a-z_]/.test(name) || /[.:@$\w]$/.test(before.replace(/\bself\.$/, '').replace(/\.\.$/, '')) || /^:(?!:)/.test(text.slice(range.end.character))) return null;
+  if (inString(before) && !/#\{[^}]*$/.test(before)) return null;
+  const declared = new RegExp(`^(\\s*)(?:(?:${HELPER})!?[ (]\\s*(?:self\\.)?[:'"]?)(?=${escape(name)}(?![\\w?!=]))`);
+  const depth = (i) => { const t = doc.lineAt(i).text; return /^\s*(#|$)/.test(t) ? Infinity : /^\s*/.exec(t)[0].length; };
+  const around = [];
+  for (let i = pos.line, edge = depth(pos.line); i >= 0 && edge > 0; i -= 1) {
+    const d = depth(i);
+    if (d < edge) { around.push(i); edge = d; }
+  }
+  // From the innermost block outwards. The last helper of a block wins, as it does in RSpec.
+  for (const head of around) {
+    const outer = depth(head);
+    let inner = Infinity;
+    let found = null;
+    for (let i = head + 1; i < doc.lineCount; i += 1) {
+      const d = depth(i);
+      if (d === Infinity) continue;
+      if (d <= outer) break;
+      inner = Math.min(inner, d);
+      const m = d === inner && declared.exec(doc.lineAt(i).text);
+      if (m) found = loc(doc.uri.fsPath, i, m[0].length);
+    }
+    if (found) return [found];
+  }
+  return null;
+}
+
 async function provideDefinition(doc, pos) {
   if (doc.uri.scheme !== 'file') return null;
   if (doc.languageId === 'ruby') {
@@ -388,6 +428,8 @@ async function provideDefinition(doc, pos) {
       const rel = await relationTarget(doc, pos);
       if (rel) return rel;
     } catch {}
+    const helper = helperTarget(doc, pos);
+    if (helper) return helper;
     const usages = require('./usages');
     const sym = usages.symbolAt(doc, pos);
     if (sym && sym.decl) usages.onDeclaration(doc.uri, sym);
@@ -412,4 +454,4 @@ function activate(ctx) {
   }, 30000);
 }
 
-module.exports = { singular, relationTarget, activate, resolve, parseRoutes, loadRoutes, _set: (c) => { context = c; } };
+module.exports = { helperTarget, singular, relationTarget, activate, resolve, parseRoutes, loadRoutes, _set: (c) => { context = c; } };

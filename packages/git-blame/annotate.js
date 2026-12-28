@@ -61,6 +61,28 @@ function dateFormat() {
   return dates;
 }
 
+/** Newest to oldest, as in JetBrains IDEs. */
+const AGES = {
+  dark: [[0x46, 0x4c, 0x43], [0x44, 0x43, 0x42], [0x41, 0x44, 0x4a], [0x48, 0x42, 0x48], [0x4c, 0x39, 0x3a]],
+  light: [[0xea, 0xff, 0xe2], [0xd1, 0xd1, 0xd1], [0xd9, 0xe4, 0xf9], [0xff, 0xfb, 0xcf], [0xff, 0xbf, 0xc3]],
+};
+
+function shade(palette, part) {
+  const at = part * (palette.length - 1);
+  const i = Math.min(palette.length - 2, Math.floor(at));
+  return `#${palette[i].map((v, n) => Math.round(v + (palette[i + 1][n] - v) * (at - i)).toString(16).padStart(2, '0')).join('')}`;
+}
+
+/** Commit -> its background. The place among the commits of the file decides, so a file nobody touched for years has colors too. */
+function ages(lines) {
+  const times = [...new Set(lines.filter(Boolean).map((c) => c.time))].sort((a, b) => b - a);
+  const backgrounds = new Map(times.map((time, i) => {
+    const part = times.length > 1 ? i / (times.length - 1) : 0;
+    return [time, { dark: { before: { backgroundColor: shade(AGES.dark, part) } }, light: { before: { backgroundColor: shade(AGES.light, part) } } }];
+  }));
+  return (commit) => (commit && backgrounds.get(commit.time)) || {};
+}
+
 /** Text for every line. All of them are equally wide, and no wider than the longest name in the file needs. */
 function labels(lines) {
   const texts = new Map();
@@ -77,7 +99,8 @@ function labels(lines) {
 function draw(doc) {
   const state = shown.get(doc.uri.toString());
   const texts = state ? labels(state.lines) : [];
-  const marks = texts.slice(0, doc.lineCount).map((contentText, i) => ({ range: new vscode.Range(i, 0, i, 0), renderOptions: { before: { contentText } } }));
+  const age = state && vscode.workspace.getConfiguration('ideKit.blame').get('colors', true) ? ages(state.lines) : () => ({});
+  const marks = texts.slice(0, doc.lineCount).map((contentText, i) => ({ range: new vscode.Range(i, 0, i, 0), renderOptions: { before: { contentText }, ...age(state.lines[i]) } }));
   for (const editor of vscode.window.visibleTextEditors) if (editor.document === doc) editor.setDecorations(column, marks);
 }
 
@@ -155,7 +178,7 @@ function hover(doc, position) {
 
 function activate(context) {
   column = vscode.window.createTextEditorDecorationType({
-    before: { color: new vscode.ThemeColor('gitlens.gutterForegroundColor'), fontStyle: 'normal', fontWeight: 'normal', margin: '0 1.5ch 0 0' },
+    before: { color: new vscode.ThemeColor('gitlens.gutterForegroundColor'), fontStyle: 'normal', fontWeight: 'normal', height: '100%', margin: '0 1.5ch 0 0' },
     rangeBehavior: vscode.DecorationRangeBehavior.ClosedOpen,
   });
   context.subscriptions.push(
@@ -163,10 +186,11 @@ function activate(context) {
     vscode.workspace.onDidChangeTextDocument(onEdit),
     vscode.workspace.onDidSaveTextDocument((doc) => refresh(doc)),
     vscode.workspace.onDidCloseTextDocument((doc) => close(doc)),
+    vscode.workspace.onDidChangeConfiguration((e) => { if (e.affectsConfiguration('ideKit.blame.colors')) for (const doc of vscode.workspace.textDocuments) if (shown.has(doc.uri.toString())) draw(doc); }),
     vscode.window.onDidChangeActiveTextEditor((editor) => editor && refresh(editor.document)),
     vscode.window.onDidChangeVisibleTextEditors((editors) => { for (const doc of new Set(editors.map((e) => e.document))) if (shown.has(doc.uri.toString())) draw(doc); }),
     vscode.languages.registerHoverProvider({ scheme: 'file' }, { provideHover: hover }),
   );
 }
 
-module.exports = { activate, open, close, gitlensDraws, isOpen: (doc) => shown.has(doc.uri.toString()), lastName, parse, labels };
+module.exports = { activate, open, close, gitlensDraws, isOpen: (doc) => shown.has(doc.uri.toString()), lastName, parse, labels, ages };

@@ -4,7 +4,7 @@ Ruby highlighting inside Haml and .js.erb, template locals coloring, a view outl
 
 ## Features
 
-<p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/slim-i18n.png" width="700" alt="Slim view with syntax highlighting, translated i18n keys and a jump-to-controller icon"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/slim-i18n.png" width="700" alt="Slim view with syntax highlighting, translated i18n keys and an arrow to the controller action"></p>
 
 - Ruby highlighting inside Haml filters and `.js.erb`, with template locals colored.
 - A view outline for Slim and Haml.

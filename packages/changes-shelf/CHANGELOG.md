@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.18 (2026-12-28)
+
+- The description says where the view is and how to hide the list of changes built into the editor. Nothing changed in the extension.
+
 ## 0.2.17 (2026-12-24)
 
 - Shelve Changes starts with the files that are ticked in Changes. Before, new files were ticked as well, so one Enter moved them to the shelf too.

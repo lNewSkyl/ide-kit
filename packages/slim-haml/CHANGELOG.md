@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 (2026-12-28)
+
+- The description and its picture show the extension without Workbench Look. Nothing changed in the extension.
+
 ## 0.2.4 (2026-12-24)
 
 - The description is up to date. Nothing changed in the extension.

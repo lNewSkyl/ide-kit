@@ -37,6 +37,34 @@
 .tabs-container .tab.rm-excl-tab.active {
   background-color: #4a3a2c !important;
 }
+/* The rounded tabs of newer editors: the tab itself is see-through there and a layer inside it has the color. */
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.rm-test-tab > .tab-fill {
+  background-color: #293a24 !important;
+}
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.rm-test-tab:hover > .tab-fill {
+  background-color: #304529 !important;
+}
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.rm-test-tab.active > .tab-fill {
+  background-color: #33492d !important;
+}
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.rm-excl-tab > .tab-fill {
+  background-color: #3d3026 !important;
+}
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.rm-excl-tab:hover > .tab-fill {
+  background-color: #463829 !important;
+}
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.rm-excl-tab.active > .tab-fill {
+  background-color: #4a3a2c !important;
+}
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.rm-plain-tab .tab-label.monaco-decoration-itemColor a.label-name {
+  color: var(--vscode-tab-inactiveForeground) !important;
+}
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.rm-plain-tab.active .tab-label.monaco-decoration-itemColor a.label-name {
+  color: var(--vscode-tab-activeForeground) !important;
+}
+.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab:is(.rm-test-tab, .rm-excl-tab) > .tab-actions {
+  background-color: transparent !important;
+}
 .part.statusbar [id="eamodio.gitlens.gitlens.blame"] {
   order: -1;
 }
@@ -370,10 +398,10 @@
 .rm-usage-bar.week > div {
   background: #4e6589;
 }
-.rm-usage-bar.five.warn > div {
+.rm-usage-bar.warn > div {
   background: #c9822b;
 }
-.rm-usage-bar.five.crit > div {
+.rm-usage-bar.crit > div {
   background: #cc342d;
 }
 
@@ -392,11 +420,12 @@
 }
 
 .part.statusbar .statusbar-item.rm-branch-moved { display: none !important; }
-.rm-title-branch { order: 4; flex-shrink: 0; position: relative; z-index: 2500; pointer-events: auto; -webkit-app-region: no-drag; display: flex; align-items: center; gap: 4px; height: 22px; margin: auto 0 auto 10px; padding: 0 6px 0 8px; border-radius: 5px; font-size: 12px; font-weight: 600; color: var(--vscode-titleBar-activeForeground); cursor: pointer; white-space: nowrap; max-width: 40vw; }
+.rm-title-branch { order: 4; box-sizing: border-box; flex-shrink: 0; position: relative; z-index: 2500; pointer-events: auto; -webkit-app-region: no-drag; display: flex; align-items: center; gap: 4px; height: 22px; margin: auto 0 auto 10px; padding: 0 6px 0 8px; border-radius: 5px; font-size: 12px; font-weight: 600; color: var(--vscode-titleBar-activeForeground); cursor: pointer; white-space: nowrap; max-width: 40vw; }
 .rm-title-branch:hover { background: var(--vscode-toolbar-hoverBackground); }
 .rm-title-branch * { pointer-events: none; }
 .rm-title-branch .rm-tb-text { display: flex; align-items: center; gap: 4px; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.rm-title-branch .codicon { font-size: 14px; }
+.rm-title-branch .rm-tb-name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.rm-title-branch .codicon { font-size: 14px; flex-shrink: 0; }
 .rm-title-branch .codicon-chevron-down { font-size: 12px; opacity: 0.7; }
 
 /* Raised above the colors of a diff, but never above the text. */

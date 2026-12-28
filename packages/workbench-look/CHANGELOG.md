@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.18 (2026-12-28)
+
+- Terminals are no longer listed twice, as tabs on top and on the side: the extension turns the list on the side off itself.
+- Tabs of test files are green in the rounded tabs of VS Code too, not only their names.
+- A long branch in the title bar ends with three dots before the search field instead of running over it.
+- The weekly bar of Claude Usage turns amber from 75% and red from 90%, like the 5-hour one.
+- In Find in Files and usages a slow second click on a result opens it too, not only a double click.
+- The description no longer lists that click: the popups open results this way themselves now.
+
 ## 0.2.17 (2026-12-28)
 
 - Selected text stays readable in VS Code. It used to disappear behind its own background.

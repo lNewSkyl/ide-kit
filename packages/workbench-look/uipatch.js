@@ -40,6 +40,22 @@ function remove() {
 
 const FLAGS = ['hideBreadcrumbsInViews', 'hideBreadcrumbsInRuby', 'panelActionsRow', 'popupsNearCursor', 'testRowHighlight', 'blameColors', 'hideRubyCodeLens', 'closeChangePeekOnClickOutside', 'sidebarSeparator', 'diffRuler', 'terminalTabsOnTop', 'claudeUsageBars', 'branchesInTitleBar', 'selectionOverDiff'];
 
+const LIST_OFF = 'ideKit.terminalTabs.listOff';
+/** With the tabs on top the editor's own list of terminals on the side repeats them. A choice someone has made stays. */
+function ownTabsOnly(context) {
+  const kit = vscode.workspace.getConfiguration('ideKit');
+  const on = kit.get('uiPatch.enabled') && !context.globalState.get('ideKit.uiPatch.disabled') && kit.get('ui.terminalTabsOnTop', true) && kit.get('ui.panelActionsRow', true);
+  const term = vscode.workspace.getConfiguration('terminal.integrated');
+  const chosen = (term.inspect('tabs.enabled') || {}).globalValue;
+  if (on && chosen === undefined && !context.globalState.get(LIST_OFF)) {
+    context.globalState.update(LIST_OFF, true);
+    term.update('tabs.enabled', false, vscode.ConfigurationTarget.Global);
+  } else if (!on && context.globalState.get(LIST_OFF)) {
+    context.globalState.update(LIST_OFF, undefined);
+    if (chosen === false) term.update('tabs.enabled', undefined, vscode.ConfigurationTarget.Global);
+  }
+}
+
 function terminalTabs(context) {
   const data = vscode.window.createStatusBarItem('ideKit.terms', vscode.StatusBarAlignment.Left, -20002);
   data.name = 'IDE Kit Terminals';
@@ -79,14 +95,8 @@ function terminalTabs(context) {
     vscode.window.onDidChangeTerminalState(sync),
   );
   sync();
-  const term = vscode.workspace.getConfiguration('terminal.integrated');
-  if (!vscode.workspace.getConfiguration('ideKit.ui').get('terminalTabsOnTop', true) || term.get('tabs.enabled') === false) return;
-  if (context.globalState.get('ideKit.terminalTabs.offered')) return;
-  context.globalState.update('ideKit.terminalTabs.offered', true);
-  vscode.window.showInformationMessage(
-    'Show terminal tabs on top, like RubyMine? This turns off the editor\'s own terminal list on the side of the panel (terminal.integrated.tabs.enabled).',
-    'Tabs on Top', 'Not Now',
-  ).then((a) => a === 'Tabs on Top' && term.update('tabs.enabled', false, vscode.ConfigurationTarget.Global));
+  ownTabsOnly(context);
+  context.subscriptions.push(vscode.workspace.onDidChangeConfiguration((e) => { if (e.affectsConfiguration('ideKit')) ownTabsOnly(context); }));
 }
 
 function activate(context) {
@@ -101,6 +111,7 @@ function activate(context) {
       const ok = await vscode.window.showWarningMessage(`Remove the IDE Kit UI patch from ${EDITOR}?`, { modal: true, detail: 'Green test rows, status bar layout, search tweaks, merge arrows and tab double-click go away after reload.' }, 'Remove');
       if (ok !== 'Remove') return;
       await context.globalState.update('ideKit.uiPatch.disabled', true);
+      ownTabsOnly(context);
       await vscode.workspace.getConfiguration('ideKit').update('uiPatch.enabled', false, vscode.ConfigurationTarget.Global);
       remove();
       vscode.commands.executeCommand('workbench.action.reloadWindow');

@@ -6,7 +6,9 @@ Small extensions for Cursor and VS Code, for developers moving from RubyMine, In
 
 Built and tested on macOS, in Cursor and in VS Code.
 
-<p align="center"><img src="docs/screenshots/hero.png" alt="Cursor with IDE Kit: Rails file icons, test folders and the navigation bar"></p>
+<p align="center"><img src="docs/screenshots/hero.png" alt="VS Code with IDE Kit: Rails file icons, test folders and the navigation bar"></p>
+
+The pictures here show VS Code with the [recommended settings](#recommended-setup) and without the optional [Workbench Look](#workbench-look).
 
 > This is an independent project. It is not affiliated with, endorsed or sponsored by JetBrains s.r.o., Anysphere, Inc. or Microsoft Corporation. JetBrains, IntelliJ IDEA, RubyMine, PyCharm and WebStorm are trademarks of JetBrains s.r.o.; Cursor is a trademark of Anysphere, Inc.; Visual Studio Code is a trademark of Microsoft Corporation. The names are used only to describe compatibility and the workflow these extensions imitate.
 
@@ -68,6 +70,8 @@ Shortcuts named below are those of the [keymap](#keymap), which you add yourself
   - Add to VCS for a file, a folder or the whole Unversioned Files group;
   - delete with the Delete key;
   - Commit and Push, through [Git Branches](#git-branches) when it is installed.
+
+  The editor has a list of its own, also called Changes, at the top of Source Control. Ours is below it and closed at first: click its title to open it. To keep only ours, right-click the title of the upper one and hide it.
 - **Shelf.** Shelve and unshelve changes, with a recycle bin. The menu of a shelf or a file in it, like in JetBrains IDEs:
   - Unshelve (Shift+Cmd+U) and Restore for a recycled shelf;
   - Show Diff (Cmd+D), Show Diff in a New Window, Compare with Local; on a whole shelf they open one multi-file diff with all its files;
@@ -106,7 +110,7 @@ Stop at a breakpoint, right-click and choose **Evaluate Expression…**, or pres
 
 The same extension adds **Scroll to Top** and **Scroll to Bottom** buttons to the Debug Console toolbar. The [keymap](#keymap) binds them to Cmd+Up and Cmd+Down while the Debug Console has focus.
 
-<p align="center"><img src="docs/screenshots/debug-console.png" width="480" alt="Debug Console with scroll to top and bottom buttons"></p>
+<p align="center"><img src="docs/screenshots/debug-console.png" width="700" alt="Debug Console with scroll to top and bottom buttons"></p>
 
 The same extension **debugs a whole Procfile**. With this in `launch.json` one start brings up everything overmind runs, with breakpoints in Rails, Sidekiq and the other Ruby processes at once:
 
@@ -146,13 +150,13 @@ The same extension **stops what debugging started** when the editor closes, relo
 - **Select in Git Log** opens the commit of the current line in GitLens Commit Details (message, author, changed files) and, next to it, the diff of this file in that commit at that line. It works on private repositories without GitLens Pro. The diff opens in one tab that is replaced by the next one; set `ideKit.diff.singleTab` to `false` to open each in its own tab.
 - The blame column shows the date and the last name of the author, like in RubyMine, and is no wider than the names in the file need. Point at a date to see the commit message.
 - GitLens draws the column instead if you turned on its colors by age or avatars, or wrote your own `gitlens.blame.format`.
-- The column can be colored by commit age (setting `ideKit.ui.blameColors` of [Workbench Look](#workbench-look)).
+- The column is colored by commit age, newest to oldest, like in RubyMine. Set `ideKit.blame.colors` to `false` for a plain one.
 
 ### Git Branches
 
 `ide-kit.git-branches`
 
-<p align="center"><img src="docs/screenshots/git-branches.png" width="750" alt="Git Branches popup with actions, recent, local and remote branches"></p>
+<p align="center"><img src="docs/screenshots/git-branches.png" width="600" alt="Git Branches popup with actions, recent, local and remote branches"></p>
 
 - **Branches popup.** It opens from the branch in the status bar, or at the top left of the window with the `ideKit.ui.branchesInTitleBar` setting of [Workbench Look](#workbench-look), and lists recent, local and remote branches. It supports:
   - Smart Checkout;
@@ -176,7 +180,7 @@ The same extension **stops what debugging started** when the editor closes, relo
 
 - Breadcrumbs of the current file and symbol sit in the status bar.
 - Clicking them opens a "Navigate to" popup with every folder, the file and the symbols of the path: a symbol jumps to its code, a folder or the file is revealed in the explorer.
-- Pairs well with the [Workbench Look](#workbench-look) settings that hide the top breadcrumbs.
+- To hide the path the editor shows above the code, set `breadcrumbs.enabled` to `false`.
 
 ### Rails File Icons
 
@@ -203,7 +207,7 @@ The same extension **stops what debugging started** when the editor closes, relo
 
 `ide-kit.rails-navigation` · works best with Ruby LSP
 
-<p align="center"><img src="docs/screenshots/usages.png" width="700" alt="Find Usages popup for a model method"></p>
+<p align="center"><img src="docs/screenshots/usages.png" width="600" alt="Find Usages popup for a model method"></p>
 
 - **Cmd+click that understands Rails.**
   - Routes helpers (`*_path`, `*_url`) jump to `config/routes.rb`.
@@ -213,9 +217,9 @@ The same extension **stops what debugging started** when the editor closes, relo
   - Cmd+click on a declaration shows its usages without waiting for other extensions: in the editor's own list, or in the Find Usages popup with [Workbench Look](#workbench-look).
 - **Choose Declaration popup.** When a method has several definitions, the one on the receiver's model wins: `Order.paid(...).recent`, `orders.paid`, `current_user.admin?`. Otherwise a RubyMine-style list opens.
 - **Find Usages** (Alt+F7).
-  - Results are grouped by file, line and code, with test files highlighted in green and listed after the app code.
+  - Results are grouped by file, line and code, with test files after the app code.
   - Usages of a scope or class method are limited to its own model: calls on other models with the same method name are skipped.
-- **Go to Related** (Ctrl+Cmd+Up) and **Go to Test** (Cmd+Shift+T) for RSpec and Minitest, with a small arrow at the end of the line that links an action and its view: Cmd+click it, or point at the line and click the file in the popup. With [Workbench Look](#workbench-look) it is an icon next to the line number, as in RubyMine, and opens with a plain click.
+- **Go to Related** (Ctrl+Cmd+Up) and **Go to Test** (Cmd+Shift+T) for RSpec and Minitest, with a small arrow at the end of the line that links an action and its view: Cmd+click it, or point at the line and click the file in the popup. The arrow is an inlay hint, so `editor.inlayHints.enabled` has to stay on. With [Workbench Look](#workbench-look) it is an icon next to the line number, as in RubyMine, and opens with a plain click.
 - **RSpec from the editor**, also without the `ruby-lsp-rspec` gem: run and debug a file, a group or one example, with failures next to the line. Add `"rubyLsp.featureFlags": { "fullTestDiscovery": false }` to your settings, or Ruby LSP shows its own button, which starts Minitest.
 - **Color for Rails calls.** Set `ideKit.railsCalls.color`, for example to `#61afef`, and `before_action`, `has_many`, `describe` or `link_to` stand out from your own methods.
 - The popups preview the same way as [Search Files](#search-files).
@@ -224,11 +228,11 @@ The same extension **stops what debugging started** when the editor closes, relo
 
 `ide-kit.search-files`
 
-<p align="center"><img src="docs/screenshots/search-files.png" width="700" alt="Search Files popup with test files highlighted"></p>
+<p align="center"><img src="docs/screenshots/search-files.png" width="600" alt="Search Files popup with files and their icons"></p>
 
 - **Search Files** (Shift Shift). Each file shows its icon from the current file icon theme; themes that draw icons with a font, like Seti, get a plain file icon.
 - Its popup, like those of [Find in Files](#find-in-files) and [Rails Navigation](#rails-navigation), behaves the JetBrains way:
-  - one click or the arrow keys preview the result in the background, and double click or Enter opens it;
+  - one click or the arrow keys preview the result in the background, and a second click or Enter opens it;
   - previews reuse one tab and never evict your open tabs;
   - clicking into the previewed file keeps you there;
   - Escape, or a click anywhere else, returns to where you started.
@@ -237,7 +241,7 @@ The same extension **stops what debugging started** when the editor closes, relo
 
 `ide-kit.slim-haml`
 
-<p align="center"><img src="docs/screenshots/slim-i18n.png" width="700" alt="Slim view with syntax highlighting, translated i18n keys and a jump-to-controller icon"></p>
+<p align="center"><img src="docs/screenshots/slim-i18n.png" width="700" alt="Slim view with syntax highlighting, translated i18n keys and an arrow to the controller action"></p>
 
 - Ruby highlighting inside Haml filters and `.js.erb`, with template locals colored.
 - A view outline for Slim and Haml.
@@ -268,8 +272,7 @@ The same extension **stops what debugging started** when the editor closes, relo
   - It is not part of the extension packs: install `ide-kit.workbench-look` on its own.
 - **What it adds to the other extensions.**
   - Cmd+click on a method declaration opens [Find Usages](#rails-navigation); a click on a Related gutter icon opens the related file.
-  - In the Find in Files and usages popups one click previews a result and a second click opens it.
-  - Green rows for test files in the popups, and blame colored by commit age.
+  - Green rows for test files in the popups.
   - The [Git Branches](#git-branches) widget can move to the top left of the window, in the title bar, like RubyMine.
   - In the branches popup the ↓ (to pull) and ↑ (to push) arrows are blue and green, like in JetBrains IDEs, and so are the arrows on the branch button.
   - The indicator of the separate [Claude Usage](https://github.com/lNewSkyl/cursor-claude-usage) extension is drawn in color.
@@ -277,7 +280,7 @@ The same extension **stops what debugging started** when the editor closes, relo
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `ideKit.ui.blameColors` | on | Color GitLens blame by commit age with the RubyMine palette |
+| `ideKit.ui.blameColors` | on | Color the blame column that GitLens draws with the RubyMine palette. The column of [Git Blame](#git-blame) needs no patch for it |
 | `ideKit.ui.selectionOverDiff` | on | Draw the text selection above the backgrounds of changed lines, which the editor otherwise draws over it |
 | `ideKit.ui.branchesInTitleBar` | off | Show the Git Branches widget at the top left of the window, in the title bar, like RubyMine, instead of in the status bar |
 | `ideKit.ui.claudeUsageBars` | on | Draw the indicator of the separate [Claude Usage](https://github.com/lNewSkyl/cursor-claude-usage) extension in color: bars under the text, or a colored pie |
@@ -289,7 +292,7 @@ The same extension **stops what debugging started** when the editor closes, relo
 | `ideKit.ui.panelActionsRow` | on | Panel actions (filters, run configuration, terminal buttons) on their own row under the panel tabs |
 | `ideKit.ui.popupsNearCursor` | on | Popups open next to the click or the status bar item instead of the top of the window |
 | `ideKit.ui.sidebarSeparator` | on | A thin line between the side bar and the editor |
-| `ideKit.ui.terminalTabsOnTop` | on | Terminals as tabs in the panel actions row, like RubyMine; offers once to turn off the editor's own terminal list on the side |
+| `ideKit.ui.terminalTabsOnTop` | on | Terminals as tabs in the panel actions row, like RubyMine, instead of the editor's own terminal list on the side (it is turned off with `terminal.integrated.tabs.enabled`, unless you have set that yourself) |
 | `ideKit.ui.testRowHighlight` | on | Green rows for test files in Find in Files, Search Files and usages |
 
 - **Other tweaks.**
@@ -314,7 +317,7 @@ The same extension **stops what debugging started** when the editor closes, relo
    - [Bookmarks](https://open-vsx.org/extension/alefragnani/Bookmarks), used by F3 in the [keymap](#keymap).
 3. Merge [`docs/recommended-settings.jsonc`](docs/recommended-settings.jsonc) into your user `settings.json`. It is grouped by topic:
    - look and fonts: One Dark Pro with RubyMine Darcula colors for git status, the gutter, diffs, the merge editor, brackets and Ruby syntax;
-   - tabs, and double-click on a tab to maximize the editor;
+   - tabs; a double-click on a tab maximizes the editor with [Workbench Look](#workbench-look);
    - explorer, breadcrumbs and editor behavior;
    - navigation and Ruby LSP test discovery, so run icons sit in the gutter instead of "Run | Run in terminal | Debug" lines above every test;
    - Rails file associations and search excludes;

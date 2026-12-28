@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 (2026-12-28)
+
+- The description says how to hide the path above the code. Nothing changed in the extension.
+
 ## 0.2.4 (2026-12-24)
 
 - The description is up to date. Nothing changed in the extension.

@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Git Blame",
   "description": "Annotate with Git Blame and Select in Git Log from the line number context menu, like in JetBrains IDEs. Uses GitLens.",
   "icon": "icon.png",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -28,7 +28,18 @@
       "gitlens.blame.dateFormat": "short",
       "gitlens.blame.avatars": false,
       "gitlens.blame.compact": false,
-      "gitlens.blame.separateLines": false
+      "gitlens.blame.separateLines": false,
+      "gitlens.views.commitDetails.files.layout": "tree"
+    },
+    "configuration": {
+      "title": "IDE Kit: Git Blame",
+      "properties": {
+        "ideKit.blame.colors": {
+          "type": "boolean",
+          "default": true,
+          "description": "Color the blame column by commit age, newest to oldest, like in JetBrains IDEs."
+        }
+      }
     },
     "commands": [
       {

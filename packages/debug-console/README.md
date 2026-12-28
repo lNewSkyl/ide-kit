@@ -19,7 +19,7 @@ Stop at a breakpoint, right-click and choose **Evaluate Expression…**, or pres
 
 The same extension adds **Scroll to Top** and **Scroll to Bottom** buttons to the Debug Console toolbar. The [keymap](https://github.com/lNewSkyl/ide-kit#keymap) binds them to Cmd+Up and Cmd+Down while the Debug Console has focus.
 
-<p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/debug-console.png" width="480" alt="Debug Console with scroll to top and bottom buttons"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/debug-console.png" width="700" alt="Debug Console with scroll to top and bottom buttons"></p>
 
 The same extension **debugs a whole Procfile**. With this in `launch.json` one start brings up everything overmind runs, with breakpoints in Rails, Sidekiq and the other Ruby processes at once:
 

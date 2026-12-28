@@ -12,8 +12,7 @@ Optional workbench patch for a JetBrains-like layout: panel actions row, popups 
   - It is not part of the extension packs: install `ide-kit.workbench-look` on its own.
 - **What it adds to the other extensions.**
   - Cmd+click on a method declaration opens [Find Usages](https://github.com/lNewSkyl/ide-kit#rails-navigation); a click on a Related gutter icon opens the related file.
-  - In the Find in Files and usages popups one click previews a result and a second click opens it.
-  - Green rows for test files in the popups, and blame colored by commit age.
+  - Green rows for test files in the popups.
   - The [Git Branches](https://github.com/lNewSkyl/ide-kit#git-branches) widget can move to the top left of the window, in the title bar, like RubyMine.
   - In the branches popup the ↓ (to pull) and ↑ (to push) arrows are blue and green, like in JetBrains IDEs, and so are the arrows on the branch button.
   - The indicator of the separate [Claude Usage](https://github.com/lNewSkyl/cursor-claude-usage) extension is drawn in color.
@@ -21,7 +20,7 @@ Optional workbench patch for a JetBrains-like layout: panel actions row, popups 
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `ideKit.ui.blameColors` | on | Color GitLens blame by commit age with the RubyMine palette |
+| `ideKit.ui.blameColors` | on | Color the blame column that GitLens draws with the RubyMine palette. The column of [Git Blame](https://github.com/lNewSkyl/ide-kit#git-blame) needs no patch for it |
 | `ideKit.ui.selectionOverDiff` | on | Draw the text selection above the backgrounds of changed lines, which the editor otherwise draws over it |
 | `ideKit.ui.branchesInTitleBar` | off | Show the Git Branches widget at the top left of the window, in the title bar, like RubyMine, instead of in the status bar |
 | `ideKit.ui.claudeUsageBars` | on | Draw the indicator of the separate [Claude Usage](https://github.com/lNewSkyl/cursor-claude-usage) extension in color: bars under the text, or a colored pie |
@@ -33,7 +32,7 @@ Optional workbench patch for a JetBrains-like layout: panel actions row, popups 
 | `ideKit.ui.panelActionsRow` | on | Panel actions (filters, run configuration, terminal buttons) on their own row under the panel tabs |
 | `ideKit.ui.popupsNearCursor` | on | Popups open next to the click or the status bar item instead of the top of the window |
 | `ideKit.ui.sidebarSeparator` | on | A thin line between the side bar and the editor |
-| `ideKit.ui.terminalTabsOnTop` | on | Terminals as tabs in the panel actions row, like RubyMine; offers once to turn off the editor's own terminal list on the side |
+| `ideKit.ui.terminalTabsOnTop` | on | Terminals as tabs in the panel actions row, like RubyMine, instead of the editor's own terminal list on the side (it is turned off with `terminal.integrated.tabs.enabled`, unless you have set that yourself) |
 | `ideKit.ui.testRowHighlight` | on | Green rows for test files in Find in Files, Search Files and usages |
 
 - **Other tweaks.**
