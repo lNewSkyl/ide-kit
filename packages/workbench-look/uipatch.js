@@ -1,9 +1,9 @@
 const vscode = require('vscode');
 const fs = require('fs');
 const path = require('path');
-const { FILES, TAGS, workbenchDir, unpatch } = require('./unpatch');
+const { createHash } = require('crypto');
+const { FILES, tags, without, workbenchDir, unpatch } = require('./unpatch');
 
-const [CSS_TAG, JS_TAG] = TAGS;
 const EDITOR = vscode.env.appName || 'the editor';
 const LEGACY = ['rubymine-ui.css', 'rubymine-ui.js'];
 
@@ -16,8 +16,10 @@ function apply(context) {
   const html = path.join(d, 'workbench.html');
   if (!fs.existsSync(html)) return false;
   let changed = false;
+  const hash = createHash('sha256');
   for (const f of FILES) {
     const src = fs.readFileSync(path.join(context.extensionPath, 'uipatch', f), 'utf8');
+    hash.update(src);
     const dst = path.join(d, f);
     if (!fs.existsSync(dst) || fs.readFileSync(dst, 'utf8') !== src) { fs.writeFileSync(dst, src); changed = true; }
   }
@@ -28,8 +30,8 @@ function apply(context) {
   let text = fs.readFileSync(html, 'utf8');
   const orig = text;
   text = text.split('\n').filter((l) => !LEGACY.some((f) => l.includes(f))).join('\n');
-  if (!text.includes(CSS_TAG)) text = text.replace('</head>', `\t${CSS_TAG}\n\t</head>`);
-  if (!text.includes(JS_TAG)) text = text.replace('</html>', `\t${JS_TAG}\n</html>`);
+  const [css, js] = tags(hash.digest('hex').slice(0, 12));
+  if (!text.includes(css) || !text.includes(js)) text = without(text).replace('</head>', `\t${css}\n\t</head>`).replace('</html>', `\t${js}\n</html>`);
   if (text !== orig) { fs.writeFileSync(html, text); changed = true; }
   return changed;
 }

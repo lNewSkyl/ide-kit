@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.9 (2026-12-28)
+
+- An unchanged file with a warning inside no longer looks like a changed one. The editor colored its name in the explorer and on the tab by the problems in it; the extension turns that off, unless you have set `problems.decorations.enabled` yourself.
+
 ## 0.2.8 (2026-12-28)
 
 - Files get their colors at once in a folder you have just trusted. VS Code reads the colors of an extension only at the start of a window, so until a reload the names stayed white. The extension now also works before you trust the folder: it colors the test and excluded folders, and starts git only after that.

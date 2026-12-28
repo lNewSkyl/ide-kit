@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.19 (2026-12-28)
+
+- After an update of the extension, reloading the window is enough to see the new look. Before, VS Code could keep the old one until it was quit and started again.
+
 ## 0.2.18 (2026-12-28)
 
 - Terminals are no longer listed twice, as tabs on top and on the side: the extension turns the list on the side off itself.

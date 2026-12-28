@@ -386,7 +386,7 @@
         },
         {
           "name": "RubyMine views: HAML filter",
-          "scope": "keyword.other.filter.haml.rubymine",
+          "scope": "keyword.other.filter.haml.idekit",
           "settings": {
             "foreground": "#bbbbbb",
             "fontStyle": "bold"
@@ -395,8 +395,8 @@
         {
           "name": "RubyMine views: HAML filter content",
           "scope": [
-            "string.unquoted.filter-content.haml.rubymine",
-            "punctuation.section.interpolation.haml.rubymine"
+            "string.unquoted.filter-content.haml.idekit",
+            "punctuation.section.interpolation.haml.idekit"
           ],
           "settings": {
             "foreground": "#e5c07b"
