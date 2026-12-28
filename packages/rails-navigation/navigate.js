@@ -388,7 +388,9 @@ async function provideDefinition(doc, pos) {
       const rel = await relationTarget(doc, pos);
       if (rel) return rel;
     } catch {}
-    const sym = require('./usages').symbolAt(doc, pos);
+    const usages = require('./usages');
+    const sym = usages.symbolAt(doc, pos);
+    if (sym && sym.decl) usages.onDeclaration(doc.uri, sym);
     if (sym && sym.decl) return [{ originSelectionRange: sym.range, targetUri: doc.uri, targetRange: sym.range, targetSelectionRange: sym.range }];
     const key = `${doc.uri}:${pos.line}:${pos.character}`;
     if (pending.has(key)) return null;

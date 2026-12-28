@@ -470,7 +470,27 @@ async function cmdClick() {
   pick(`Choose Declaration of ${name}   ${hits.length} results`, usageItems(hits, root, name.length), 0, back);
 }
 
-/** Usages for the editor's own "Go to References", which it also runs on Cmd+click on a declaration. */
+/** The declaration that was clicked last. */
+let clicked = null;
+const spot = (uri, sym) => `${uri}:${sym.range.start.line}:${sym.range.start.character}`;
+function onDeclaration(uri, sym) { clicked = { key: spot(uri, sym), at: Date.now() }; }
+
+/**
+ * Cmd+click on a declaration. The editor then goes to the references and waits for every extension that knows some,
+ * and Ruby LSP reads every file of the project for them. Nobody else answers for implementations in Ruby, so the
+ * default settings of this extension send the click here. Asked for on their own, implementations are not usages.
+ */
+async function provideImplementation(doc, pos, token) {
+  const sym = symbolAt(doc, pos);
+  if (!sym || !sym.decl || !clicked || clicked.key !== spot(doc.uri, sym) || Date.now() - clicked.at > 30000) return null;
+  const found = await provideReferences(doc, pos, {}, token);
+  if (!found || found.length) return found;
+  vscode.window.setStatusBarMessage(`No usages of ${sym.name} found`, 4000);
+  // The editor would say that there is no implementation.
+  return [new vscode.Location(doc.uri, sym.range)];
+}
+
+/** Usages for the editor's own "Go to References". */
 async function provideReferences(doc, pos, { includeDeclaration } = {}, token) {
   const folder = vscode.workspace.getWorkspaceFolder(doc.uri);
   const sym = folder && symbolAt(doc, pos);
@@ -487,10 +507,11 @@ async function provideReferences(doc, pos, { includeDeclaration } = {}, token) {
 function activate(context) {
   context.subscriptions.push(
     vscode.languages.registerReferenceProvider({ language: 'ruby', scheme: 'file' }, { provideReferences }),
+    vscode.languages.registerImplementationProvider({ language: 'ruby', scheme: 'file' }, { provideImplementation }),
     highlight,
     vscode.commands.registerCommand('ideKit.usages', showUsages),
     vscode.commands.registerCommand('ideKit.cmdClick', cmdClick),
   );
 }
 
-module.exports = { activate, receiverModel, chainRoot, symbolAt, find, constOk, namespaceAt, TEST_MARK };
+module.exports = { activate, onDeclaration, receiverModel, chainRoot, symbolAt, find, constOk, namespaceAt, TEST_MARK };

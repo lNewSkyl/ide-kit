@@ -329,8 +329,7 @@ $('help').onclick = () => vscode.postMessage({ type: 'help' });
 $('recent').onclick = showHistory;
 $('fold').onclick = () => { closePop(); fold(!folded); code.focus(); vscode.postMessage({ type: 'folded', folded }); };
 addEventListener('mousedown', (e) => { if (pop && !pop.box.contains(e.target) && !$('recent').contains(e.target)) closePop(); });
-addEventListener('blur', () => { if (pop?.kind !== 'whole') closePop(); vscode.postMessage({ type: 'away', away: true }); });
-addEventListener('focus', () => vscode.postMessage({ type: 'away', away: false }));
+addEventListener('blur', () => { if (pop?.kind !== 'whole') closePop(); });
 scroll.addEventListener('mousedown', (e) => { if (e.target === scroll || e.target === paint) { e.preventDefault(); code.focus(); } });
 
 code.addEventListener('input', (e) => {
@@ -465,4 +464,3 @@ addEventListener('message', ({ data: m }) => {
   }
 });
 vscode.postMessage({ type: 'ready' });
-vscode.postMessage({ type: 'away', away: !document.hasFocus() });

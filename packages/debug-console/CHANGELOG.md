@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.12 (2026-12-28)
+
+- The Evaluate window stays above the editor by itself. It was brought to the front again and again before, so the editor flickered and lost the focus while you selected code there.
+
 ## 0.3.11 (2026-12-24)
 
 - In VS Code the floating debug toolbar no longer covers the input field of the Evaluate window.

@@ -17,11 +17,7 @@ const OWN_WINDOW = -3;
 let context;
 let panel = null;
 let opening = false;
-/** The window is one of its own, and the person works in another window of the editor now. */
-let apart = false;
-let away = false;
-let watch = null;
-/** Whether the editor can keep a window of its own in front. Cursor cannot. */
+/** Whether the editor can keep a window of its own above the others. Cursor cannot. */
 let lifts = false;
 /** It is a view of Run and Debug, as in Cursor, and not a window. */
 let docked = false;
@@ -98,23 +94,6 @@ async function languageOf(at) {
 
 const isOurs = (tab) => tab?.input instanceof vscode.TabInputCustom && tab.input.viewType === VIEW;
 
-/**
- * Keeps the window above the editor, as the dialog of RubyMine stays, but not above other programs.
- * Shown again without the focus, a window comes to the front. macOS says nothing when a click puts
- * the editor above it, so it is asked for again while the person works there.
- */
-function raise() {
-  if (!lifts || !panel || !apart || !away || !vscode.window.state.focused) return;
-  const group = vscode.window.tabGroups.all.find((g) => g.viewColumn === panel.viewColumn);
-  if (isOurs(group?.activeTab) && group.tabs.length === 1) panel.reveal(panel.viewColumn, true);
-}
-function left(now) {
-  away = now;
-  clearInterval(watch);
-  watch = now && lifts && panel && apart ? setInterval(raise, 400) : null;
-  raise();
-}
-
 /** With its window: only the editor closed would leave the window there, empty. */
 async function close() {
   if (!panel) return;
@@ -149,18 +128,15 @@ async function open(args) {
     return;
   }
   opening = true;
-  apart = false;
   try {
     const uri = vscode.Uri.from({ scheme: 'ide-kit-evaluate', path: '/Evaluate' });
     if (lifts) {
       const bounds = { ...SIZE, ...context.globalState.get('evaluate.bounds') };
-      await vscode.commands.executeCommand('_workbench.openWith', uri, VIEW, [OWN_WINDOW, { auxiliary: { bounds, compact: true } }]);
-      apart = true;
+      await vscode.commands.executeCommand('_workbench.openWith', uri, VIEW, [OWN_WINDOW, { auxiliary: { bounds, compact: true, alwaysOnTop: true } }]);
     } else {
       // Cursor puts every new window behind the editor at once, so there it is a view.
       await show();
     }
-    left(away);
   } finally {
     opening = false;
   }
@@ -199,7 +175,6 @@ async function receive(m) {
     case 'bounds': return docked ? undefined : context.globalState.update('evaluate.bounds', m.bounds);
     case 'copy': return vscode.env.clipboard.writeText(m.id ? await evaluator.text(m.id) : m.text);
     case 'help': return vscode.env.openExternal(vscode.Uri.parse(HELP));
-    case 'away': return left(m.away);
     case 'tall': return context.globalState.update(docked ? 'evaluate.view.tall' : 'evaluate.tall', m.tall);
     // Esc. The row of Run and Debug stays there with all that is in it.
     case 'close': return docked ? vscode.commands.executeCommand('workbench.action.focusActiveEditorGroup') : close();
@@ -227,7 +202,7 @@ function attach(view) {
   panel = view;
   view.webview.options = { enableScripts: true, localResourceRoots: [vscode.Uri.file(path.join(context.extensionPath, 'media'))] };
   view.webview.onDidReceiveMessage((m) => receive(m).catch((e) => vscode.window.showErrorMessage(`Evaluate: ${e.message}`)));
-  view.onDidDispose(() => { if (panel === view) { panel = null; left(false); } });
+  view.onDidDispose(() => { if (panel === view) panel = null; });
   view.webview.html = html(view.webview);
 }
 
@@ -236,8 +211,6 @@ const provider = {
   async resolveCustomEditor(_document, view) {
     // Brought back by the editor when it starts: there is nothing to evaluate in yet.
     if (docked || (!opening && !panel && !vscode.debug.activeDebugSession)) return view.dispose();
-    if (!opening) apart = false; // Dragged somewhere else by hand.
-    left(false);
     view.iconPath = new vscode.ThemeIcon('debug-alt');
     attach(view);
   },
@@ -256,7 +229,7 @@ function activate(ctx) {
   context = ctx;
   highlight.activate(ctx);
   known = vscode.commands.getCommands(true).then((all) => {
-    lifts = all.includes('workbench.action.enableCompactAuxiliaryWindow');
+    lifts = all.includes('workbench.action.enableWindowAlwaysOnTop');
     docked = !lifts;
     return vscode.commands.executeCommand('setContext', SIDE_VIEW, docked);
   });
@@ -274,9 +247,6 @@ function activate(ctx) {
       shown.answer = null;
       post({ type: 'answer', answer: null, history: history() });
     }, 200)),
-    vscode.window.onDidChangeWindowState(raise),
-    vscode.window.onDidChangeTextEditorSelection(raise),
-    vscode.debug.onDidChangeActiveStackItem(raise),
     vscode.debug.onDidChangeActiveStackItem(() => { place = null; clearTimeout(moved); moved = setTimeout(restopped, 300); }),
     vscode.window.onDidChangeActiveColorTheme(() => setTimeout(relook, 100)),
     vscode.workspace.onDidChangeConfiguration((e) => { if (e.affectsConfiguration('editor')) relook(); }),

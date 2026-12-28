@@ -4,6 +4,7 @@ const path = require('path');
 
 const VIEW_EXT = /\.(slim|haml|erb|jbuilder|builder|rabl)$/;
 const ACTION_RE = /^(\s*)def\s+([a-z_][a-z0-9_]*[!?]?)\s*(?:$|#|;)/;
+const LANGUAGES = ['ruby', 'erb', 'html.erb', 'slim', 'haml'].map((language) => ({ scheme: 'file', language }));
 let viewDeco;
 let ctrlDeco;
 const marks = new Map();
@@ -256,13 +257,36 @@ function decorate(ed) {
       lines.set(0, { kind: 'ctrl' });
     }
   }
-  marks.set(ed.document.uri.toString(), lines);
+  const key = ed.document.uri.toString();
+  const same = marks.has(key) && JSON.stringify([...marks.get(key)]) === JSON.stringify([...lines]);
+  marks.set(key, lines);
+  if (!same) hintsChanged.fire();
   if (ed === vscode.window.activeTextEditor) vscode.commands.executeCommand('setContext', 'ideKit.related.lines', [...lines.keys()].map((l) => l + 1));
-  ed.setDecorations(viewDeco, views);
-  ed.setDecorations(ctrlDeco, ctrls);
+  const icons = clickableIcons();
+  ed.setDecorations(viewDeco, icons ? views : []);
+  ed.setDecorations(ctrlDeco, icons ? ctrls : []);
 }
 
-/** The editor does not tell an extension about a click on its icon, so the way there is also in a popup over the line. */
+/** The editor tells nobody about a click on an icon next to the line numbers. Only Workbench Look passes it on. */
+const clickableIcons = () => ['ide-kit.workbench-look', 'ide-kit.ide-kit-workbench-look'].some((id) => vscode.extensions.getExtension(id));
+
+/** Without the icon there is an arrow at the end of the line. The editor does take Cmd+click on that. */
+const hintsChanged = new vscode.EventEmitter();
+const hints = {
+  onDidChangeInlayHints: hintsChanged.event,
+  provideInlayHints(doc, range) {
+    if (clickableIcons()) return [];
+    return [...(marks.get(doc.uri.toString()) || [])].filter(([line]) => line < doc.lineCount && line >= range.start.line && line <= range.end.line).map(([line, mark]) => {
+      const part = new vscode.InlayHintLabelPart(mark.kind === 'view' ? '↗ view' : '↗ action');
+      part.command = { title: 'Go to View or Action', command: 'ideKit.related.gutterClick', arguments: [{ lineNumber: line + 1 }] };
+      const hint = new vscode.InlayHint(doc.lineAt(line).range.end, [part]);
+      hint.paddingLeft = true;
+      return hint;
+    });
+  },
+};
+
+/** The names of the files behind the mark. */
 const hover = {
   provideHover(doc, pos) {
     const mark = (marks.get(doc.uri.toString()) || new Map()).get(pos.line);
@@ -278,7 +302,7 @@ const hover = {
   },
 };
 
-/** `at` comes from the menu of the line numbers. Without it the line is where Workbench Look has just clicked. */
+/** `at` comes from the menu of the line numbers or from the arrow in the code. Without it the line is where Workbench Look has just clicked. */
 async function gutterClick(at) {
   const ed = vscode.window.activeTextEditor;
   if (!ed) return;
@@ -309,7 +333,10 @@ function activate(context) {
     ctrlDeco,
     vscode.window.onDidChangeVisibleTextEditors(refresh),
     vscode.window.onDidChangeActiveTextEditor(refresh),
-    vscode.languages.registerHoverProvider(['ruby', 'erb', 'html.erb', 'slim', 'haml'].map((language) => ({ scheme: 'file', language })), hover),
+    vscode.languages.registerHoverProvider(LANGUAGES, hover),
+    hintsChanged,
+    vscode.languages.registerInlayHintsProvider(LANGUAGES, hints),
+    vscode.extensions.onDidChange(() => { hintsChanged.fire(); refresh(); }),
     vscode.commands.registerCommand('ideKit.related.open', open),
     vscode.workspace.onDidSaveTextDocument(refresh),
     vscode.workspace.onDidChangeTextDocument((e) => { if (vscode.window.visibleTextEditors.some((ed) => ed.document === e.document)) refresh(); }),

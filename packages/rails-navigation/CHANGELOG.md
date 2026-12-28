@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.13 (2026-12-28)
+
+- Cmd+click on the name of a class or method in its own declaration shows the usages at once. The editor used to wait for Ruby LSP, which reads every file of the project for them.
+- Without Workbench Look the way from an action to its view is an arrow at the end of the line that opens with Cmd+click. The icon next to the line number, which the editor does not let anyone click, is gone there.
+
 ## 0.2.12 (2026-12-28)
 
 - Runs and debugs RSpec from the editor in projects without the `ruby-lsp-rspec` gem. There Ruby LSP takes specs for Minitest, so its run button starts the wrong command. Works once `rubyLsp.featureFlags` has `"fullTestDiscovery": false`, which also ends the long scan of all test files.

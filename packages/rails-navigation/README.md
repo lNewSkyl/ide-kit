@@ -13,12 +13,12 @@ Rails-aware Cmd+click, Find Usages limited to the right model, Choose Declaratio
   - Relations (`has_many :authors, class_name: 'User'`, `through:`, `source:`) jump to the model class.
   - Constants resolve to the class in the Rails autoload path.
   - It also handles methods, columns, partials, FactoryBot factories and traits, i18n keys and gem methods.
-  - Cmd+click on a declaration shows its usages: in the editor's own references view, or in the Find Usages popup with [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look).
+  - Cmd+click on a declaration shows its usages without waiting for other extensions: in the editor's own list, or in the Find Usages popup with [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look).
 - **Choose Declaration popup.** When a method has several definitions, the one on the receiver's model wins: `Order.paid(...).recent`, `orders.paid`, `current_user.admin?`. Otherwise a RubyMine-style list opens.
 - **Find Usages** (Alt+F7).
   - Results are grouped by file, line and code, with test files highlighted in green and listed after the app code.
   - Usages of a scope or class method are limited to its own model: calls on other models with the same method name are skipped.
-- **Go to Related** (Ctrl+Cmd+Up) and **Go to Test** (Cmd+Shift+T) for RSpec and Minitest, with gutter icons linking controllers and views. To follow one, point at the line and click the file in the popup, or right-click the icon. A plain click on the icon needs [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look).
+- **Go to Related** (Ctrl+Cmd+Up) and **Go to Test** (Cmd+Shift+T) for RSpec and Minitest, with a small arrow at the end of the line that links an action and its view: Cmd+click it, or point at the line and click the file in the popup. With [Workbench Look](https://github.com/lNewSkyl/ide-kit#workbench-look) it is an icon next to the line number, as in RubyMine, and opens with a plain click.
 - **RSpec from the editor**, also without the `ruby-lsp-rspec` gem: run and debug a file, a group or one example, with failures next to the line. Add `"rubyLsp.featureFlags": { "fullTestDiscovery": false }` to your settings, or Ruby LSP shows its own button, which starts Minitest.
 - **Color for Rails calls.** Set `ideKit.railsCalls.color`, for example to `#61afef`, and `before_action`, `has_many`, `describe` or `link_to` stand out from your own methods.
 - The popups preview the same way as [Search Files](https://github.com/lNewSkyl/ide-kit#search-files).
