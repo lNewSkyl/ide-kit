@@ -8,6 +8,7 @@ Test sources in green and excluded folders in grey in the explorer and tabs, wit
 
 - Test sources are green and excluded folders grey in the explorer and tabs, like test roots in JetBrains IDEs.
 - Modified, added and deleted test files get their own colors.
+- Changes color the files, not the folders above them, as in JetBrains IDEs. Turn on `ideKit.testFolders.changedFolders` to color the folders too.
 - It draws the git colors and letters of all files, so it turns off the built-in ones (`git.decorations.enabled`) by default.
 - The color of a name means git or a test folder and nothing else, so names are not colored by errors and warnings inside the file. Set `problems.decorations.enabled` to `true` to have that back.
 - Folders come from the `ideKit.testFolders.folders` setting: each entry has a `path` relative to the workspace root and a `kind`, `test` or `excluded`.

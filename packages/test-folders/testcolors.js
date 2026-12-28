@@ -20,6 +20,8 @@ function activate(context) {
   let api;
   let opened = [];
   let native = vscode.workspace.getConfiguration('git').get('decorations.enabled');
+  const PARENTS = 'ideKit.testFolders.changedFolders';
+  let parents = vscode.workspace.getConfiguration().get(PARENTS);
 
   const isIgnored = (file) => {
     for (let p = file; ; p = path.dirname(p)) {
@@ -38,7 +40,8 @@ function activate(context) {
         const test = hit && hit.color === 'custom1';
         const color = new vscode.ThemeColor(test ? TEST[st] : GIT[st]);
         // The built-in letters, when turned on, cover only the repositories the git extension has opened.
-        return native && opened.some((dir) => within(dir, uri.fsPath)) ? { color, propagate: st !== '?' } : { badge: BADGE[st], tooltip: TIP[st], color, propagate: st !== '?' };
+        const propagate = parents && st !== '?';
+        return native && opened.some((dir) => within(dir, uri.fsPath)) ? { color, propagate } : { badge: BADGE[st], tooltip: TIP[st], color, propagate };
       }
       if (hit && hit.color === 'custom2') return { color: new vscode.ThemeColor('ideKit.excludedSources'), tooltip: hit.tooltip };
       if (isIgnored(uri.fsPath)) return { color: new vscode.ThemeColor('gitDecoration.ignoredResourceForeground'), tooltip: 'Ignored' };
@@ -118,7 +121,9 @@ function activate(context) {
     vscode.workspace.onDidChangeConfiguration((e) => {
       const git = e.affectsConfiguration('git.decorations.enabled');
       if (git) native = vscode.workspace.getConfiguration('git').get('decorations.enabled');
-      if (git || affects(e)) redraw();
+      const up = e.affectsConfiguration(PARENTS);
+      if (up) parents = vscode.workspace.getConfiguration().get(PARENTS);
+      if (git || up || affects(e)) redraw();
     }),
     vscode.workspace.onDidSaveTextDocument(reload),
     vscode.workspace.onDidChangeWorkspaceFolders(reload),

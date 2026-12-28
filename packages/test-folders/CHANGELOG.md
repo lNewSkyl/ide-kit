@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.10 (2026-12-28)
+
+- Only changed files are colored, not the folders above them, as JetBrains IDEs do by default. Turn on `ideKit.testFolders.changedFolders` to color the folders too, like "Highlight directories that contain modified files in the Project tree" in the IDE.
+
 ## 0.2.9 (2026-12-28)
 
 - An unchanged file with a warning inside no longer looks like a changed one. The editor colored its name in the explorer and on the tab by the problems in it; the extension turns that off, unless you have set `problems.decorations.enabled` yourself.
