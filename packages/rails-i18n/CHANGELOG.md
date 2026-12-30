@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.12 (2026-12-30)
+
+- With Workbench Look, the editor's own list no longer opens over the popup after Cmd+click on a key. Needs Rails Navigation 0.2.17.
+
 ## 0.2.11 (2026-12-28)
 
 - Cmd+click on a key in a locale file goes to the place where it is used, or lists the places when there are several. Go to References on a key does the same.

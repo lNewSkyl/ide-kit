@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.21 (2026-12-30)
+
+- When a word has several declarations and Rails Navigation is installed, only its popup opens, not the editor's own list over it. For that the extension sets `editor.gotoLocation.multipleDefinitions` to `goto`, unless you have chosen a value, and takes it back when the patch is removed.
+
 ## 0.2.20 (2026-12-28)
 
 - The list of places where a translation key is used looks like the one for methods and opens next to the cursor.

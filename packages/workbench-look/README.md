@@ -12,6 +12,7 @@ Optional workbench patch for a JetBrains-like layout: panel actions row, popups 
   - It is not part of the extension packs: install `ide-kit.workbench-look` on its own.
 - **What it adds to the other extensions.**
   - Cmd+click on a method declaration opens [Find Usages](https://github.com/lNewSkyl/ide-kit#rails-navigation); a click on a Related gutter icon opens the related file.
+  - When a word has several declarations, only the popup of [Rails Navigation](https://github.com/lNewSkyl/ide-kit#rails-navigation) opens, not the editor's own list over it. For that the extension sets `editor.gotoLocation.multipleDefinitions` to `goto`, unless you have chosen a value yourself, and takes it back when the patch is removed.
   - Green rows for test files in the popups.
   - The [Git Branches](https://github.com/lNewSkyl/ide-kit#git-branches) widget can move to the top left of the window, in the title bar, like RubyMine.
   - In the branches popup the ↓ (to pull) and ↑ (to push) arrows are blue and green, like in JetBrains IDEs, and so are the arrows on the branch button.

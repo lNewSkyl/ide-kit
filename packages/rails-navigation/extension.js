@@ -6,6 +6,7 @@ function activate(context) {
   require('./railscalls').activate(context);
   require('./usages').activate(context);
   require('./navigate').activate(context);
+  return { popupAt: require('./usages').popupAt };
 }
 
 module.exports = { activate, deactivate() {} };

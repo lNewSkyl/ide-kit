@@ -13,7 +13,7 @@ JetBrains-style Changes view with commit, rollback and diff, a Shelf for parked 
   - delete with the Delete key;
   - Commit and Push, through [Git Branches](https://github.com/lNewSkyl/ide-kit#git-branches) when it is installed.
 
-  The editor has a list of its own, also called Changes, at the top of Source Control. Ours is below it and closed at first: click its title to open it. To keep only ours, right-click the title of the upper one and hide it.
+  The editor has a list of its own, also called Changes, at the top of Source Control. Ours is below it and closed at first: click its title to open it. In the `...` menu of Source Control it is called Changes (IDE Kit); to keep only ours, untick the other Changes there.
 - **Shelf.** Shelve and unshelve changes, with a recycle bin. The menu of a shelf or a file in it, like in JetBrains IDEs:
   - Unshelve (Shift+Cmd+U) and Restore for a recycled shelf;
   - Show Diff (Cmd+D), Show Diff in a New Window, Compare with Local; on a whole shelf they open one multi-file diff with all its files;

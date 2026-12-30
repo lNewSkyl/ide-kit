@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.8 (2026-12-30)
+
+- Files come in the order of JetBrains IDEs: how well the name fits, then the alphabet. Of files with the same name, those next to the current file go first, and code goes before tests. Before, shorter names went first, so a short test could stand above the code.
+
 ## 0.2.7 (2026-12-28)
 
 - A second click on a result opens it. Before, only Enter did, unless Workbench Look was installed.

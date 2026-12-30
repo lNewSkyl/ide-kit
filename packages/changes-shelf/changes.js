@@ -504,6 +504,8 @@ vscode.postMessage({type:'ready'});
 const viewProvider = {
   resolveWebviewView(wv) {
     panel = wv;
+    // The menu of Source Control takes the name from package.json, where it has to differ from the editor's own Changes.
+    wv.title = 'Changes';
     const codiconDir = vscode.Uri.file(path.join(vscode.env.appRoot, 'out', 'media'));
     wv.webview.options = { enableScripts: true, localResourceRoots: [vscode.Uri.file(context.extensionPath), ...iconRoots(), codiconDir] };
     wv.webview.html = html(wv.webview);

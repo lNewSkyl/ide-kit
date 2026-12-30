@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.19 (2026-12-30)
+
+- In the menu of Source Control the view is called Changes (IDE Kit), so it is no longer mixed up with the editor's own Changes.
+
 ## 0.2.18 (2026-12-28)
 
 - The description says where the view is and how to hide the list of changes built into the editor. Nothing changed in the extension.

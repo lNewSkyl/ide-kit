@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Changes & Shelf",
   "description": "JetBrains-style Changes view with commit, rollback and diff, a Shelf for parked changes, a merge conflict flow with a JetBrains-style merge window, and trailing whitespace trimmed only on changed lines.",
   "icon": "icon.png",
-  "version": "0.2.18",
+  "version": "0.2.19",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -509,7 +509,7 @@
         {
           "type": "webview",
           "id": "ideKit.changes",
-          "name": "Changes",
+          "name": "Changes (IDE Kit)",
           "icon": "$(git-commit)"
         },
         {

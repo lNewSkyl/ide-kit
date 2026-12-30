@@ -71,7 +71,7 @@ Shortcuts named below are those of the [keymap](#keymap), which you add yourself
   - delete with the Delete key;
   - Commit and Push, through [Git Branches](#git-branches) when it is installed.
 
-  The editor has a list of its own, also called Changes, at the top of Source Control. Ours is below it and closed at first: click its title to open it. To keep only ours, right-click the title of the upper one and hide it.
+  The editor has a list of its own, also called Changes, at the top of Source Control. Ours is below it and closed at first: click its title to open it. In the `...` menu of Source Control it is called Changes (IDE Kit); to keep only ours, untick the other Changes there.
 - **Shelf.** Shelve and unshelve changes, with a recycle bin. The menu of a shelf or a file in it, like in JetBrains IDEs:
   - Unshelve (Shift+Cmd+U) and Restore for a recycled shelf;
   - Show Diff (Cmd+D), Show Diff in a New Window, Compare with Local; on a whole shelf they open one multi-file diff with all its files;
@@ -232,6 +232,7 @@ The same extension **stops what debugging started** when the editor closes, relo
 <p align="center"><img src="docs/screenshots/search-files.png" width="600" alt="Search Files popup with files and their icons"></p>
 
 - **Search Files** (Shift Shift). Each file shows its icon from the current file icon theme; themes that draw icons with a font, like Seti, get a plain file icon.
+- Results come in the order of JetBrains IDEs: how well the name fits, then the alphabet. Of files with the same name, those next to the current file go first, and code goes before tests.
 - Its popup, like those of [Find in Files](#find-in-files) and [Rails Navigation](#rails-navigation), behaves the JetBrains way:
   - one click or the arrow keys preview the result in the background, and a second click or Enter opens it;
   - previews reuse one tab and never evict your open tabs;
@@ -275,6 +276,7 @@ The same extension **stops what debugging started** when the editor closes, relo
   - It is not part of the extension packs: install `ide-kit.workbench-look` on its own.
 - **What it adds to the other extensions.**
   - Cmd+click on a method declaration opens [Find Usages](#rails-navigation); a click on a Related gutter icon opens the related file.
+  - When a word has several declarations, only the popup of [Rails Navigation](#rails-navigation) opens, not the editor's own list over it. For that the extension sets `editor.gotoLocation.multipleDefinitions` to `goto`, unless you have chosen a value yourself, and takes it back when the patch is removed.
   - Green rows for test files in the popups.
   - The [Git Branches](#git-branches) widget can move to the top left of the window, in the title bar, like RubyMine.
   - In the branches popup the ↓ (to pull) and ↑ (to push) arrows are blue and green, like in JetBrains IDEs, and so are the arrows on the branch button.

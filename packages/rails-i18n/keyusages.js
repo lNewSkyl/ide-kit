@@ -3,6 +3,7 @@ const cp = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const { rgPath } = require('./rg');
+const { peer } = require('./peer');
 
 const RUBY = ['rb', 'rake', 'ru', 'jbuilder', 'builder', 'axlsx', 'prawn', 'rabl', 'arb'];
 const SCRIPTS = ['js', 'jsx', 'mjs', 'ts', 'tsx', 'vue', 'coffee'];
@@ -119,6 +120,8 @@ async function find(root, key, { parseCalls, resolveKey }) {
   return [...hits.values()].sort((a, b) => test(a.file) - test(b.file) || a.file.localeCompare(b.file) || a.range.start.line - b.range.start.line).slice(0, LIMIT);
 }
 
+let ask = async () => null;
+
 function register(root, folder, rails) {
   let entries = { uri: null, version: -1, list: [] };
   let recent = null;
@@ -131,22 +134,36 @@ function register(root, folder, rails) {
     if (!recent || recent.key !== key || Date.now() - recent.at > 5000) recent = { key, at: Date.now(), found: find(root, key, rails) };
     return recent.found;
   };
+  // With Workbench Look the click also asks Rails Navigation for its popup. The editor's own list would then open on top of it.
+  const popup = async (document, position) => {
+    await new Promise((r) => setTimeout(r, 40));
+    const navigation = peer('rails-navigation');
+    return !!(navigation && navigation.popupAt && navigation.popupAt(document, position));
+  };
+  ask = async (document, position) => {
+    const on = at(document, position);
+    return on && { range: on.range, hits: await usages(on.key) };
+  };
   const selector = { scheme: 'file', pattern: new vscode.RelativePattern(folder, 'config/locales/**/*.{yml,yaml}') };
   return [
     vscode.languages.registerDefinitionProvider(selector, {
       async provideDefinition(document, position) {
         const on = at(document, position);
         if (!on) return null;
-        return (await usages(on.key)).map((h) => ({ originSelectionRange: on.range, targetUri: vscode.Uri.file(h.file), targetRange: h.range, targetSelectionRange: h.range }));
+        const [found, own] = await Promise.all([usages(on.key), popup(document, position)]);
+        if (own && found.length > 1) return [{ originSelectionRange: on.range, targetUri: document.uri, targetRange: on.range, targetSelectionRange: on.range }];
+        return found.map((h) => ({ originSelectionRange: on.range, targetUri: vscode.Uri.file(h.file), targetRange: h.range, targetSelectionRange: h.range }));
       },
     }),
     vscode.languages.registerReferenceProvider(selector, {
       async provideReferences(document, position) {
         const on = at(document, position);
-        return on ? (await usages(on.key)).map((h) => new vscode.Location(vscode.Uri.file(h.file), h.range)) : null;
+        if (!on) return null;
+        const [found, own] = await Promise.all([usages(on.key), popup(document, position)]);
+        return own && found.length > 1 ? [new vscode.Location(document.uri, on.range)] : found.map((h) => new vscode.Location(vscode.Uri.file(h.file), h.range));
       },
     }),
   ];
 }
 
-module.exports = { register, find, keyAt };
+module.exports = { register, find, keyAt, usagesAt: (document, position) => ask(document, position) };

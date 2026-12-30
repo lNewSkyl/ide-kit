@@ -3,7 +3,7 @@
   "displayName": "IDE Kit: Rails Navigation",
   "description": "Rails-aware Cmd+click, Find Usages limited to the right model, Choose Declaration, Go to Related and Go to Test.",
   "icon": "icon.png",
-  "version": "0.2.16",
+  "version": "0.2.17",
   "publisher": "ide-kit",
   "license": "MIT",
   "repository": {
@@ -25,7 +25,8 @@
     "onLanguage:ruby",
     "onLanguage:haml",
     "onLanguage:slim",
-    "onLanguage:erb"
+    "onLanguage:erb",
+    "workspaceContains:config/application.rb"
   ],
   "contributes": {
     "commands": [

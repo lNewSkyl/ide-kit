@@ -1,4 +1,5 @@
 const vscode = require('vscode');
+const { installed } = require('./peer');
 const fs = require('fs');
 const path = require('path');
 const { createHash } = require('crypto');
@@ -42,20 +43,25 @@ function remove() {
 
 const FLAGS = ['hideBreadcrumbsInViews', 'hideBreadcrumbsInRuby', 'panelActionsRow', 'popupsNearCursor', 'testRowHighlight', 'blameColors', 'hideRubyCodeLens', 'closeChangePeekOnClickOutside', 'sidebarSeparator', 'diffRuler', 'terminalTabsOnTop', 'claudeUsageBars', 'branchesInTitleBar', 'selectionOverDiff'];
 
-const LIST_OFF = 'ideKit.terminalTabs.listOff';
-/** With the tabs on top the editor's own list of terminals on the side repeats them. A choice someone has made stays. */
-function ownTabsOnly(context) {
-  const kit = vscode.workspace.getConfiguration('ideKit');
-  const on = kit.get('uiPatch.enabled') && !context.globalState.get('ideKit.uiPatch.disabled') && kit.get('ui.terminalTabsOnTop', true) && kit.get('ui.panelActionsRow', true);
-  const term = vscode.workspace.getConfiguration('terminal.integrated');
-  const chosen = (term.inspect('tabs.enabled') || {}).globalValue;
-  if (on && chosen === undefined && !context.globalState.get(LIST_OFF)) {
-    context.globalState.update(LIST_OFF, true);
-    term.update('tabs.enabled', false, vscode.ConfigurationTarget.Global);
-  } else if (!on && context.globalState.get(LIST_OFF)) {
-    context.globalState.update(LIST_OFF, undefined);
-    if (chosen === false) term.update('tabs.enabled', undefined, vscode.ConfigurationTarget.Global);
+/** Sets one setting of the editor while `on`, and takes it back after. A choice someone has made stays. */
+function own(context, mark, on, section, key, value) {
+  const config = vscode.workspace.getConfiguration(section);
+  const chosen = (config.inspect(key) || {}).globalValue;
+  if (on && chosen === undefined && !context.globalState.get(mark)) {
+    context.globalState.update(mark, true);
+    config.update(key, value, vscode.ConfigurationTarget.Global);
+  } else if (!on && context.globalState.get(mark)) {
+    context.globalState.update(mark, undefined);
+    if (chosen === value) config.update(key, undefined, vscode.ConfigurationTarget.Global);
   }
+}
+
+/** What the editor would show a second time: its list of terminals next to the tabs on top, its list of declarations over the popup of Rails Navigation. */
+function ownOnly(context) {
+  const kit = vscode.workspace.getConfiguration('ideKit');
+  const on = kit.get('uiPatch.enabled') && !context.globalState.get('ideKit.uiPatch.disabled');
+  own(context, 'ideKit.terminalTabs.listOff', on && kit.get('ui.terminalTabsOnTop', true) && kit.get('ui.panelActionsRow', true), 'terminal.integrated', 'tabs.enabled', false);
+  own(context, 'ideKit.declarations.listOff', on && !!installed('rails-navigation'), 'editor', 'gotoLocation.multipleDefinitions', 'goto');
 }
 
 function terminalTabs(context) {
@@ -97,8 +103,8 @@ function terminalTabs(context) {
     vscode.window.onDidChangeTerminalState(sync),
   );
   sync();
-  ownTabsOnly(context);
-  context.subscriptions.push(vscode.workspace.onDidChangeConfiguration((e) => { if (e.affectsConfiguration('ideKit')) ownTabsOnly(context); }));
+  ownOnly(context);
+  context.subscriptions.push(vscode.workspace.onDidChangeConfiguration((e) => { if (e.affectsConfiguration('ideKit')) ownOnly(context); }));
 }
 
 function activate(context) {
@@ -113,7 +119,7 @@ function activate(context) {
       const ok = await vscode.window.showWarningMessage(`Remove the IDE Kit UI patch from ${EDITOR}?`, { modal: true, detail: 'Green test rows, status bar layout, search tweaks, merge arrows and tab double-click go away after reload.' }, 'Remove');
       if (ok !== 'Remove') return;
       await context.globalState.update('ideKit.uiPatch.disabled', true);
-      ownTabsOnly(context);
+      ownOnly(context);
       await vscode.workspace.getConfiguration('ideKit').update('uiPatch.enabled', false, vscode.ConfigurationTarget.Global);
       remove();
       vscode.commands.executeCommand('workbench.action.reloadWindow');

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.17 (2026-12-30)
+
+- With Workbench Look, the editor's own list no longer opens over the popup after Cmd+click on a declaration or a translation key. For keys this needs Rails I18n 0.2.12.
+
 ## 0.2.16 (2026-12-28)
 
 - With Workbench Look, Cmd+click on a translation key in a locale file shows its usages in the same popup as for methods. Needs Rails I18n 0.2.11.

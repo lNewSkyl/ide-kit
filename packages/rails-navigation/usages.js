@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const cp = require('child_process');
 const previewTabs = require('./previewtabs');
+const { peer } = require('./peer');
 
 const WORD = /[A-Za-z_][A-Za-z0-9_]*[?!]?/;
 const GLOBS = ['*.rb', '*.rake', '*.slim', '*.haml', '*.erb', '*.jbuilder', '*.builder', '*.ru'];
@@ -417,25 +418,23 @@ function settle(origin) {
   });
 }
 
+/** The click that a popup answers. The editor asks about it too, and its own list would open over the popup. */
+let answered = null;
+const answer = (doc, pos) => { answered = { uri: doc.uri.toString(), line: pos.line, at: Date.now() }; };
+const popupAt = (doc, pos) => !!answered && answered.uri === doc.uri.toString() && answered.line === pos.line && Date.now() - answered.at < 3000;
+
 /** A key of a locale file. Rails I18n knows where it is used; one place the editor opens by itself. */
-async function keyUsages(doc, pos, root) {
-  const origin = { uri: doc.uri.toString(), line: pos.line };
-  const links = ((await vscode.commands.executeCommand('vscode.executeDefinitionProvider', doc.uri, pos)) || []).filter((l) => l.targetUri && l.originSelectionRange);
-  if (links.length < 2) return;
+async function keyUsages(ed, pos, root) {
+  const doc = ed.document;
+  const i18n = peer('rails-i18n');
+  if (!i18n || !i18n.usagesAt) return;
+  answer(doc, pos);
+  const used = await i18n.usagesAt(doc, pos);
+  if (!used || used.hits.length < 2) return;
+  await landed(ed, used.range, 4000);
   const cache = new Map();
-  const hits = links.map((l) => {
-    const r = l.targetSelectionRange || l.targetRange;
-    return { file: l.targetUri.fsPath, line: r.start.line, col: r.start.character, len: r.end.character - r.start.character, text: lineOf(l.targetUri.fsPath, r.start.line, cache) };
-  });
-  // The editor shows a list of its own or goes to the first place. Only the popup is needed.
-  await new Promise((r) => setTimeout(r, 250));
-  await vscode.commands.executeCommand('closeReferenceSearch').then(undefined, () => {});
-  const back = async () => {
-    if (!moved(origin)) return;
-    const ed = await vscode.window.showTextDocument(doc.uri, { preview: false, selection: new vscode.Selection(pos, pos) });
-    ed.revealRange(new vscode.Range(pos, pos), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
-  };
-  pick(`Translation ${doc.getText(links[0].originSelectionRange)}   ${hits.length} usages`, usageItems(hits, root, 0), 0, back);
+  const hits = used.hits.map(({ file, range: { start, end } }) => ({ file, line: start.line, col: start.character, len: end.character - start.character, text: lineOf(file, start.line, cache) }));
+  pick(`Translation ${doc.getText(used.range)}   ${hits.length} usages`, usageItems(hits, root, 0), 0);
 }
 
 async function cmdClick() {
@@ -444,10 +443,13 @@ async function cmdClick() {
   const doc = ed.document;
   const pos = ed.selection.active;
   const sym = doc.languageId === 'ruby' ? symbolAt(doc, pos) : null;
-  if (sym && sym.decl) return showUsages(landed(ed, sym.range, 4000));
+  if (sym && sym.decl) {
+    answer(doc, sym.range.start);
+    return showUsages(landed(ed, sym.range, 4000));
+  }
   const folder = vscode.workspace.getWorkspaceFolder(doc.uri);
   const root = folder ? folder.uri.fsPath : path.dirname(doc.uri.fsPath);
-  if (/^config\/locales\/.*\.ya?ml$/.test(path.relative(root, doc.uri.fsPath).split(path.sep).join('/'))) return keyUsages(doc, pos, root);
+  if (/^config\/locales\/.*\.ya?ml$/.test(path.relative(root, doc.uri.fsPath).split(path.sep).join('/'))) return keyUsages(ed, pos, root);
   const range = doc.getWordRangeAtPosition(pos, WORD);
   if (!range) return;
   const origin = { uri: doc.uri.toString(), line: pos.line };
@@ -509,6 +511,8 @@ function onDeclaration(uri, sym) { clicked = { key: spot(uri, sym), at: Date.now
 async function provideImplementation(doc, pos, token) {
   const sym = symbolAt(doc, pos);
   if (!sym || !sym.decl || !clicked || clicked.key !== spot(doc.uri, sym) || Date.now() - clicked.at > 30000) return null;
+  await new Promise((r) => setTimeout(r, 40));
+  if (popupAt(doc, pos)) return [new vscode.Location(doc.uri, sym.range)];
   const found = await provideReferences(doc, pos, {}, token);
   if (!found || found.length) return found;
   vscode.window.setStatusBarMessage(`No usages of ${sym.name} found`, 4000);
@@ -540,4 +544,4 @@ function activate(context) {
   );
 }
 
-module.exports = { activate, onDeclaration, receiverModel, chainRoot, symbolAt, find, constOk, namespaceAt, TEST_MARK };
+module.exports = { activate, popupAt, onDeclaration, receiverModel, chainRoot, symbolAt, find, constOk, namespaceAt, TEST_MARK };

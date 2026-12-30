@@ -7,6 +7,7 @@ A Search Files popup (Shift Shift) that previews files in one reusable tab and r
 <p align="center"><img src="https://raw.githubusercontent.com/lNewSkyl/ide-kit/main/docs/screenshots/search-files.png" width="600" alt="Search Files popup with files and their icons"></p>
 
 - **Search Files** (Shift Shift). Each file shows its icon from the current file icon theme; themes that draw icons with a font, like Seti, get a plain file icon.
+- Results come in the order of JetBrains IDEs: how well the name fits, then the alphabet. Of files with the same name, those next to the current file go first, and code goes before tests.
 - Its popup, like those of [Find in Files](https://github.com/lNewSkyl/ide-kit#find-in-files) and [Rails Navigation](https://github.com/lNewSkyl/ide-kit#rails-navigation), behaves the JetBrains way:
   - one click or the arrow keys preview the result in the background, and a second click or Enter opens it;
   - previews reuse one tab and never evict your open tabs;
